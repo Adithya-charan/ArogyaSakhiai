@@ -69,6 +69,8 @@ class LanguageManager(context: Context) {
         persistedLanguage = language
         _currentLanguage.value = language
         ioScope.launch {
+            // Written to the small preferences file first, so a restart straight after a voice command still opens in this language.
+            legacyPrefs.edit().putString(KEY_LANGUAGE_CODE_STR, language.code).commit()
             dataStore.edit { prefs ->
                 prefs[KEY_LANGUAGE_CODE] = language.code
             }

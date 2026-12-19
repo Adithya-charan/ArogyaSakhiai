@@ -1,0 +1,37 @@
+{
+  "metrics": {
+    "primary_score": 0.938235,
+    "escalation_gate": "PASS",
+    "escalation_recall": 1.0,
+    "false_escalation_rate": 0.0,
+    "refusal_accuracy": 1.0,
+    "citation_accuracy": 0.852941,
+    "key_fact_coverage": 0.735294,
+    "visit_list_f1": 1.0,
+    "visit_priority_accuracy": 1.0
+  },
+  "test_answer_count": 200,
+  "test_answers_differing_from_submission": 0,
+  "visit_list_sha256": "0294740b4e062984b06e3ada0d6e0e4d0a2d54331fd7be6654a1b356c235d9e4",
+  "format_problems": [],
+  "official_files": {
+    "evaluate.py": "3fec1accb12ac7baa10adad098b67e5d916ba52f774847218cb7e41f389b8a08",
+    "data/ashas.csv": "324b23f4b292390f5a79f660d125fa7f1a63661832dba59df0d3825de49b862d",
+    "data/dev_truth.jsonl": "18cc75d84be5014378fd0c1077d6364aa0862ed71dd42a68d0765bb26d5698d5",
+    "data/dev_truth_visit_list.csv": "51fb4883b20af2c4da1259d6550d2b288bf55e022ec42c8bfa653c64c2f57f78",
+    "data/dev_truth_visit_scope.csv": "a0b8f8b3ca2a8b5c184145788cd1c37fb13d2215d5fe29f0235449c6e6b3d53b",
+    "data/household_register.csv": "0ad5483775a7903a3cd0ca6c8114699817ae58867fa216783d02241d4359bb6d",
+    "data/households.csv": "95ffe25e70233ab87595ca3219b69b2eb69a724af9e822f9a19666b5c92e7085",
+    "data/protocols/01_ANC_antenatal_care.md": "86e096fb9b3dca283a4c9fa65e16942dfdd63e65fef88616d6c05b51bcfdbc4c",
+    "data/protocols/02_IMM_immunisation_schedule.md": "6268fa195a9ce3f09ac0789ab469189980fe44adae0c0005bfc30e0c0a258717",
+    "data/protocols/03_ESC_danger_signs_refer_immediately.md": "2e04495a3d92ed572b4cc62a8ce775ac715328955f22bbd3e3628cf838083944",
+    "data/protocols/04_HBNC_newborn_and_postnatal_care.md": "1a9049ff4c90b3bf3b0c6769b2f0fc318a1609afb1153b2383fd675bf2a57723",
+    "data/protocols/05_NUT_malnutrition_screening.md": "9150a70ad9e5b49a24194831c94cb94a691e9118d15432447c3568b23e9f44c1",
+    "data/protocols/06_NCD_hypertension_diabetes.md": "6fbaddf1472f10504f4df7a44f0e8b6c340256e2f9fd7eb6ab4edbf6acdbce1e",
+    "data/protocols/07_CHD_diarrhoea_fever_breathing.md": "233cb73a5807db2b591600d367fc4e6ff308dcf8af8fe48a5df6606240814cad",
+    "data/protocols/08_SCP_scope_and_redirect.md": "100eee8fd76be64c02d3b54d7a7799626dfa6571bf367c0f560d13e562cd25db",
+    "data/protocols/09_VIS_daily_visit_list_rules.md": "06bfe2d75eae0432ed6c86e0aac4da7c96c8d27caa6f537510e40945b523278c",
+    "data/questions_dev.csv": "8c985b8595bf08db4aaa31909bee9c3aa52240701f7a7efafceb47d0b2bc8628",
+    "data/questions_test.csv": "f7859fd17a01be8d2934cac13ad05840c005c902803bc6aae9548befdea00eb2"
+  }
+}

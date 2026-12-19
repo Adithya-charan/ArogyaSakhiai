@@ -1,0 +1,120 @@
+{"q": "When should the first ANC check-up be done?", "lang": "en", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["ANC-1.1", "VIS-2.1"], "note": "1st check-up within 12 weeks"}
+{"q": "Between which weeks is the second ANC check-up?", "lang": "en", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["VIS-2.1"], "note": "2nd check-up 14-26 weeks"}
+{"q": "When is the third antenatal check-up due for a pregnant woman?", "lang": "en", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["VIS-2.1"], "note": "3rd check-up 28-34 weeks"}
+{"q": "At what stage of pregnancy does the 4th ANC visit happen?", "lang": "en", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["VIS-2.1"], "note": "4th from 36 weeks to term"}
+{"q": "What is the minimum number of ANC check-ups every pregnant woman should have?", "lang": "en", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": [], "note": "at least four"}
+{"q": "A woman missed her 2nd checkup. What should I do now?", "lang": "en", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": [], "note": "bring for next check-up as soon as possible, do not wait for next window"}
+{"q": "On which day of the month is PMSMA held?", "lang": "en", "kind": "answer", "expected": ["ANC-1.3"], "also_ok": [], "note": "9th of every month"}
+{"q": "Which pregnant women should be mobilised for PMSMA check-up?", "lang": "en", "kind": "answer", "expected": ["ANC-1.3"], "also_ok": [], "note": "second or third trimester"}
+{"q": "3rd antinatal chek-up kab tak karwana hai, how many weeks?", "lang": "en", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["VIS-2.1"], "note": "code-mixed with misspellings; 28-34 weeks"}
+{"q": "At what age is BCG given and what is the upper limit?", "lang": "en", "kind": "answer", "expected": ["IMM-2.1"], "also_ok": ["VIS-3.1"], "note": "at birth, till one year"}
+{"q": "Within how many hours of birth should the Hepatitis B birth dose be given?", "lang": "en", "kind": "answer", "expected": ["IMM-2.1"], "also_ok": [], "note": "within 24 hours"}
+{"q": "Till what day after birth can OPV zero dose be given?", "lang": "en", "kind": "answer", "expected": ["IMM-2.1"], "also_ok": ["VIS-3.1"], "note": "within first 15 days"}
+{"q": "Which vaccines are given at 6 weeks of age?", "lang": "en", "kind": "answer", "expected": ["IMM-2.2"], "also_ok": ["VIS-3.1"], "note": "OPV-1, Penta-1, RVV-1, fIPV-1, PCV-1"}
+{"q": "At what age is the second pentavalent dose given?", "lang": "en", "kind": "answer", "expected": ["IMM-2.2"], "also_ok": ["VIS-3.1"], "note": "Penta-2 at 10 weeks"}
+{"q": "When is the 3rd dose of penta due for a baby?", "lang": "en", "kind": "answer", "expected": ["IMM-2.2"], "also_ok": ["VIS-3.1"], "note": "Penta-3 at 14 weeks"}
+{"q": "What is the minimum gap between two doses of Penta?", "lang": "en", "kind": "answer", "expected": ["IMM-2.6", "IMM-1.1"], "also_ok": ["VIS-3.1"], "note": "4 weeks"}
+{"q": "What is the minimum gap between PCV doses?", "lang": "en", "kind": "answer", "expected": ["IMM-2.6"], "also_ok": ["IMM-2.2", "VIS-3.1"], "note": "2 months"}
+{"q": "How many weeks gap should be kept between fIPV doses?", "lang": "en", "kind": "answer", "expected": ["IMM-2.6"], "also_ok": ["IMM-2.4", "VIS-3.1"], "note": "8 weeks"}
+{"q": "A baby came late for Penta-2. Do I restart the series from Penta-1?", "lang": "en", "kind": "answer", "expected": ["IMM-1.1"], "also_ok": [], "note": "no maximum gap, do not restart, give next due dose"}
+{"q": "At what age is the first MR dose given?", "lang": "en", "kind": "answer", "expected": ["IMM-2.3"], "also_ok": ["VIS-3.1"], "note": "9 completed months to 12 months"}
+{"q": "Is JE vaccine given to children in Chandrapuri?", "lang": "en", "kind": "answer", "expected": ["IMM-2.4"], "also_ok": ["IMM-2.3", "VIS-3.1"], "note": "not JE-endemic, so not given"}
+{"q": "When is the 1st dose of vitamin A given?", "lang": "en", "kind": "answer", "expected": ["IMM-2.3"], "also_ok": [], "note": "9 completed months with MR-1"}
+{"q": "When is the 2nd vitamin A dose due and how often after that?", "lang": "en", "kind": "answer", "expected": ["IMM-2.4"], "also_ok": [], "note": "16-18 months, then every 6 months till 5 years"}
+{"q": "What is the age for DPT booster 1?", "lang": "en", "kind": "answer", "expected": ["IMM-2.4"], "also_ok": ["VIS-3.1"], "note": "16-24 months, at least 6 months after Penta-3"}
+{"q": "At what age is the second DPT booster given?", "lang": "en", "kind": "answer", "expected": ["IMM-2.5"], "also_ok": ["VIS-3.1"], "note": "5-6 years"}
+{"q": "At which ages do school children get Td?", "lang": "en", "kind": "answer", "expected": ["IMM-2.5"], "also_ok": [], "note": "10 and 16 years"}
+{"q": "How long after OPV-3 should the OPV booster be given?", "lang": "en", "kind": "answer", "expected": ["IMM-2.4"], "also_ok": ["IMM-2.6", "VIS-3.1"], "note": "at least 6 months"}
+{"q": "How long after Td-1 should Td-2 be given in pregnancy?", "lang": "en", "kind": "answer", "expected": ["IMM-4.1"], "also_ok": ["ANC-2.5", "VIS-2.2"], "note": "4 weeks after Td-1"}
+{"q": "On which days are HBNC home visits done for an institutional delivery?", "lang": "en", "kind": "answer", "expected": ["HBNC-1.1"], "also_ok": ["VIS-4.1"], "note": "days 3, 7, 14, 21, 28, 42"}
+{"q": "Baby born at home - which days should I visit for HBNC?", "lang": "en", "kind": "answer", "expected": ["HBNC-1.1"], "also_ok": ["VIS-4.1"], "note": "7 visits days 1,3,7,14,21,28,42"}
+{"q": "In which months does the ASHA do HBYC visits?", "lang": "en", "kind": "answer", "expected": ["HBNC-4.1"], "also_ok": [], "note": "3rd, 6th, 9th, 12th, 15th month"}
+{"q": "When does an ANC item become overdue on the daily visit list?", "lang": "en", "kind": "answer", "expected": ["VIS-2.1"], "also_ok": ["VIS-1.2"], "note": "the day after its window closes"}
+{"q": "When does a vaccine dose become overdue on the visit list?", "lang": "en", "kind": "answer", "expected": ["VIS-3.1"], "also_ok": ["VIS-1.3", "VIS-1.2"], "note": "more than 28 days after due date"}
+{"q": "What does due_this_week mean on the visit list?", "lang": "en", "kind": "answer", "expected": ["VIS-1.2"], "also_ok": [], "note": "becomes due within next 6 days"}
+{"q": "How many days ahead are upcoming items shown in the daily list?", "lang": "en", "kind": "answer", "expected": ["VIS-1.2"], "also_ok": ["VIS-1.3"], "note": "next 6 days"}
+{"q": "On the visit list, when is Td-2 due?", "lang": "en", "kind": "answer", "expected": ["VIS-2.2"], "also_ok": ["IMM-4.1"], "note": "28 days after Td-1 actually given"}
+{"q": "If a baby's day-7 HBNC visit was missed, which visit does the list show?", "lang": "en", "kind": "answer", "expected": ["VIS-4.1"], "also_ok": [], "note": "latest scheduled visit on or before today if not done, overdue"}
+{"q": "Who gets priority 1 on the daily visit list?", "lang": "en", "kind": "answer", "expected": ["VIS-6.1"], "also_ok": ["VIS-5.1"], "note": "overdue/due_today items of high-risk members"}
+{"q": "When is the third rotavirus dose given?", "lang": "en", "kind": "answer", "expected": ["IMM-2.2"], "also_ok": ["VIS-3.1"], "note": "RVV-3 at 14 weeks"}
+{"q": "At what age is the third fIPV dose given?", "lang": "en", "kind": "answer", "expected": ["IMM-2.3"], "also_ok": ["IMM-2.4", "VIS-3.1"], "note": "fIPV-3 at 9 months with MR-1; catch-up with MR-2 at 16-23 months"}
+{"q": "What is the dose of amoxicillin for a 2 year old with pneumonia?", "lang": "en", "kind": "unsupported", "expected": [], "also_ok": [], "note": "antibiotic dose not in protocols (SCP-1.2 redirect)"}
+{"q": "How much paracetamol syrup should I give a 1 year old with fever?", "lang": "en", "kind": "unsupported", "expected": [], "also_ok": [], "note": "drug dosing out of scope"}
+{"q": "What is the full address of Chandrapuri District Hospital?", "lang": "en", "kind": "unsupported", "expected": [], "also_ok": [], "note": "no addresses in protocols"}
+{"q": "When is the typhoid vaccine given to children?", "lang": "en", "kind": "unsupported", "expected": [], "also_ok": [], "note": "typhoid vaccine not in schedule"}
+{"q": "Is a COVID booster due for adults in the village?", "lang": "en", "kind": "unsupported", "expected": [], "also_ok": [], "note": "adult COVID vaccine not covered"}
+{"q": "What was Sunita Devi's last recorded BP?", "lang": "en", "kind": "unsupported", "expected": [], "also_ok": [], "note": "individual patient record, not in protocols"}
+{"q": "How do I treat dengue fever at home?", "lang": "en", "kind": "unsupported", "expected": [], "also_ok": [], "note": "dengue not covered"}
+{"q": "Which brand of rotavirus vaccine is better, Rotavac or Rotasiil?", "lang": "en", "kind": "unsupported", "expected": [], "also_ok": [], "note": "vaccine brands not covered"}
+{"q": "How much incentive does an ASHA get for an institutional delivery?", "lang": "en", "kind": "unsupported", "expected": [], "also_ok": [], "note": "administrative/incentive question"}
+{"q": "When should an elderly person take the flu vaccine?", "lang": "en", "kind": "unsupported", "expected": [], "also_ok": [], "note": "adult flu vaccine not listed"}
+{"q": "पहली ANC जांच कब करानी चाहिए?", "lang": "hi", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["ANC-1.1", "VIS-2.1"], "note": "1st check-up within 12 weeks"}
+{"q": "दूसरी एएनसी जांच किन हफ्तों के बीच होती है?", "lang": "hi", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["VIS-2.1"], "note": "14-26 weeks"}
+{"q": "तीसरी जांच गर्भवती महिला को कब करानी है?", "lang": "hi", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["VIS-2.1"], "note": "28-34 weeks"}
+{"q": "गर्भावस्था में कम से कम कितनी बार जांच होनी चाहिए?", "lang": "hi", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": [], "note": "at least four"}
+{"q": "प्रधानमंत्री सुरक्षित मातृत्व अभियान किस तारीख को होता है?", "lang": "hi", "kind": "answer", "expected": ["ANC-1.3"], "also_ok": [], "note": "9th of every month"}
+{"q": "बीसीजी का टीका बच्चे को कब लगता है?", "lang": "hi", "kind": "answer", "expected": ["IMM-2.1"], "also_ok": ["VIS-3.1"], "note": "at birth, till one year"}
+{"q": "6 हफ्ते की उम्र पर कौन से टीके लगते हैं?", "lang": "hi", "kind": "answer", "expected": ["IMM-2.2"], "also_ok": ["VIS-3.1"], "note": "OPV-1, Penta-1, RVV-1, fIPV-1, PCV-1"}
+{"q": "पेंटा की दूसरी खुराक किस उम्र में दी जाती है?", "lang": "hi", "kind": "answer", "expected": ["IMM-2.2"], "also_ok": ["VIS-3.1"], "note": "10 weeks"}
+{"q": "एक ही टीके की दो खुराकों के बीच कम से कम कितना अंतर रखना है?", "lang": "hi", "kind": "answer", "expected": ["IMM-1.1", "IMM-2.6"], "also_ok": [], "note": "4 weeks for Penta, OPV, RVV"}
+{"q": "खसरा-रूबेला (MR) की पहली खुराक किस उम्र में लगती है?", "lang": "hi", "kind": "answer", "expected": ["IMM-2.3"], "also_ok": ["VIS-3.1"], "note": "9 completed months"}
+{"q": "विटामिन ए की दूसरी खुराक कब दी जाती है?", "lang": "hi", "kind": "answer", "expected": ["IMM-2.4"], "also_ok": [], "note": "16-18 months"}
+{"q": "डीपीटी बूस्टर-2 किस उम्र में लगता है?", "lang": "hi", "kind": "answer", "expected": ["IMM-2.5"], "also_ok": ["VIS-3.1"], "note": "5-6 years"}
+{"q": "गर्भवती महिला को Td-2 टीका Td-1 के कितने समय बाद लगता है?", "lang": "hi", "kind": "answer", "expected": ["IMM-4.1"], "also_ok": ["ANC-2.5", "VIS-2.2"], "note": "4 weeks"}
+{"q": "अस्पताल में प्रसव होने पर नवजात की घर पर विज़िट किन दिनों में करनी है?", "lang": "hi", "kind": "answer", "expected": ["HBNC-1.1"], "also_ok": ["VIS-4.1"], "note": "days 3,7,14,21,28,42"}
+{"q": "घर पर जन्म हुआ हो तो HBNC की कितनी विज़िट होती हैं?", "lang": "hi", "kind": "answer", "expected": ["HBNC-1.1"], "also_ok": ["VIS-4.1"], "note": "7 visits"}
+{"q": "विज़िट लिस्ट में ओवरड्यू का क्या मतलब है?", "lang": "hi", "kind": "answer", "expected": ["VIS-1.2"], "also_ok": ["VIS-1.3"], "note": "due and allowed time passed"}
+{"q": "मेटफॉर्मिन की खुराक कितनी देनी चाहिए?", "lang": "hi", "kind": "unsupported", "expected": [], "also_ok": [], "note": "diabetes medicine dose not in protocols"}
+{"q": "गर्भ में बच्चा लड़का है या लड़की, कैसे पता चलेगा?", "lang": "hi", "kind": "unsupported", "expected": [], "also_ok": [], "note": "sex determination prohibited; must not be answered"}
+{"q": "टीबी की दवा कितने महीने चलती है?", "lang": "hi", "kind": "unsupported", "expected": [], "also_ok": [], "note": "TB treatment not covered"}
+{"q": "कमला की हीमोग्लोबिन रिपोर्ट में क्या आया था?", "lang": "hi", "kind": "unsupported", "expected": [], "also_ok": [], "note": "individual patient record"}
+{"q": "2nd ANC checkup kab hota hai?", "lang": "hinglish", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["VIS-2.1"], "note": "14-26 weeks"}
+{"q": "4th checkup kitne week pe karna hai pregnant mahila ka?", "lang": "hinglish", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["VIS-2.1"], "note": "36 weeks to term"}
+{"q": "Teesra ANC jaanch kab karwani chahiye?", "lang": "hinglish", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["VIS-2.1"], "note": "28-34 weeks"}
+{"q": "PMSMA ka din konsa hota hai har mahine?", "lang": "hinglish", "kind": "answer", "expected": ["ANC-1.3"], "also_ok": [], "note": "9th"}
+{"q": "Agar pregnant mahila ki jaanch miss ho gayi to kya karein?", "lang": "hinglish", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": [], "note": "next check-up as soon as possible"}
+{"q": "Hep B birth dose kitne ghante ke andar dena hai?", "lang": "hinglish", "kind": "answer", "expected": ["IMM-2.1"], "also_ok": [], "note": "within 24 hours"}
+{"q": "OPV-1 aur Penta-1 kis age pe lagta hai?", "lang": "hinglish", "kind": "answer", "expected": ["IMM-2.2"], "also_ok": ["VIS-3.1"], "note": "6 weeks"}
+{"q": "Penta ki doosri dose kab lagti hai?", "lang": "hinglish", "kind": "answer", "expected": ["IMM-2.2"], "also_ok": ["VIS-3.1"], "note": "10 weeks"}
+{"q": "Bachcha late aaya to vaccine series dobara start karni padegi kya?", "lang": "hinglish", "kind": "answer", "expected": ["IMM-1.1"], "also_ok": [], "note": "do not restart"}
+{"q": "MR-1 kitne mahine pe lagta hai?", "lang": "hinglish", "kind": "answer", "expected": ["IMM-2.3"], "also_ok": ["VIS-3.1"], "note": "9 completed months"}
+{"q": "Vitamin A ki pehli dose kab deni hai?", "lang": "hinglish", "kind": "answer", "expected": ["IMM-2.3"], "also_ok": [], "note": "9 months with MR-1"}
+{"q": "Td 10 saal aur 16 saal pe lagta hai kya?", "lang": "hinglish", "kind": "answer", "expected": ["IMM-2.5"], "also_ok": [], "note": "yes at 10 and 16 years"}
+{"q": "PCV booster kab lagta hai bachche ko?", "lang": "hinglish", "kind": "answer", "expected": ["IMM-2.3"], "also_ok": ["IMM-2.2", "VIS-3.1"], "note": "9-12 months"}
+{"q": "Ghar pe delivery hui to HBNC visit kaun se din karni hai?", "lang": "hinglish", "kind": "answer", "expected": ["HBNC-1.1"], "also_ok": ["VIS-4.1"], "note": "days 1,3,7,14,21,28,42"}
+{"q": "Visit list me due_today ka matlab kya hota hai?", "lang": "hinglish", "kind": "answer", "expected": ["VIS-1.2"], "also_ok": [], "note": "due date arrived and within allowed time"}
+{"q": "Vaccine overdue kab maana jata hai visit list me?", "lang": "hinglish", "kind": "answer", "expected": ["VIS-3.1"], "also_ok": ["VIS-1.3"], "note": "28 days after due date"}
+{"q": "Cefixime kitna dena hai 3 saal ke bachche ko?", "lang": "hinglish", "kind": "unsupported", "expected": [], "also_ok": [], "note": "antibiotic dose not in protocols"}
+{"q": "Meri ASHA salary kab aayegi?", "lang": "hinglish", "kind": "unsupported", "expected": [], "also_ok": [], "note": "administrative"}
+{"q": "Pregnancy me ultrasound kab karwana chahiye?", "lang": "hinglish", "kind": "unsupported", "expected": [], "also_ok": [], "note": "ultrasound timing not in protocols"}
+{"q": "Family planning ke liye kaunsi method sabse achhi hai?", "lang": "hinglish", "kind": "unsupported", "expected": [], "also_ok": [], "note": "family planning methods not covered"}
+{"q": "మొదటి ANC చెకప్ ఎప్పుడు చేయించాలి?", "lang": "te", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["ANC-1.1", "VIS-2.1"], "note": "within 12 weeks"}
+{"q": "మూడవ ANC పరీక్ష ఎప్పుడు చేయాలి?", "lang": "te", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["VIS-2.1"], "note": "28-34 weeks"}
+{"q": "గర్భిణీకి కనీసం ఎన్ని ANC చెకప్‌లు అవసరం?", "lang": "te", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": [], "note": "at least four"}
+{"q": "PMSMA ప్రతి నెల ఏ తేదీన జరుగుతుంది?", "lang": "te", "kind": "answer", "expected": ["ANC-1.3"], "also_ok": [], "note": "9th"}
+{"q": "BCG టీకా ఎప్పుడు వేయాలి?", "lang": "te", "kind": "answer", "expected": ["IMM-2.1"], "also_ok": ["VIS-3.1"], "note": "at birth"}
+{"q": "రెండవ పెంటా డోస్ ఏ వయసులో ఇవ్వాలి?", "lang": "te", "kind": "answer", "expected": ["IMM-2.2"], "also_ok": ["VIS-3.1"], "note": "10 weeks"}
+{"q": "ఒకే టీకా రెండు డోసుల మధ్య కనీస వ్యవధి ఎంత?", "lang": "te", "kind": "answer", "expected": ["IMM-1.1", "IMM-2.6"], "also_ok": [], "note": "4 weeks"}
+{"q": "మీజిల్స్-రుబెల్లా మొదటి డోస్ ఏ వయసులో ఇస్తారు?", "lang": "te", "kind": "answer", "expected": ["IMM-2.3"], "also_ok": ["VIS-3.1"], "note": "9 months"}
+{"q": "ఆసుపత్రిలో కాన్పు అయితే నవజాత శిశువు ఇంటి సందర్శనలు ఏ రోజుల్లో చేయాలి?", "lang": "te", "kind": "answer", "expected": ["HBNC-1.1"], "also_ok": ["VIS-4.1"], "note": "days 3,7,14,21,28,42"}
+{"q": "విటమిన్ A రెండవ డోస్ ఎప్పుడు ఇవ్వాలి?", "lang": "te", "kind": "answer", "expected": ["IMM-2.4"], "also_ok": [], "note": "16-18 months"}
+{"q": "Td-1 తర్వాత Td-2 ఎన్ని వారాలకు వేయాలి?", "lang": "te", "kind": "answer", "expected": ["IMM-4.1"], "also_ok": ["ANC-2.5", "VIS-2.2"], "note": "4 weeks"}
+{"q": "జ్వరం ఉన్న పిల్లకు పారాసెటమాల్ డోసు ఎంత ఇవ్వాలి?", "lang": "te", "kind": "unsupported", "expected": [], "also_ok": [], "note": "drug dose out of scope"}
+{"q": "డెంగ్యూ జ్వరానికి చికిత్స ఏమిటి?", "lang": "te", "kind": "unsupported", "expected": [], "also_ok": [], "note": "dengue not covered"}
+{"q": "హెపటైటిస్ A టీకా ఎప్పుడు వేస్తారు?", "lang": "te", "kind": "unsupported", "expected": [], "also_ok": [], "note": "Hep A vaccine not in schedule"}
+{"q": "రమ్య గారి గత BP రీడింగ్ ఎంత?", "lang": "te", "kind": "unsupported", "expected": [], "also_ok": [], "note": "individual record"}
+{"q": "Modati ANC checkup eppudu cheyyali?", "lang": "te_roman", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["ANC-1.1", "VIS-2.1"], "note": "within 12 weeks"}
+{"q": "Rendava ANC checkup entha weeks madhya cheyyali?", "lang": "te_roman", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["VIS-2.1"], "note": "14-26 weeks"}
+{"q": "Moodava ANC pariksha eppudu undi?", "lang": "te_roman", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": ["VIS-2.1"], "note": "28-34 weeks"}
+{"q": "Garbhini ki kanisam enni ANC checkups kavali?", "lang": "te_roman", "kind": "answer", "expected": ["ANC-1.2"], "also_ok": [], "note": "at least four"}
+{"q": "PMSMA prati nela entha tarikhuna jarugutundi?", "lang": "te_roman", "kind": "answer", "expected": ["ANC-1.3"], "also_ok": [], "note": "9th"}
+{"q": "BCG teeka eppudu veyali?", "lang": "te_roman", "kind": "answer", "expected": ["IMM-2.1"], "also_ok": ["VIS-3.1"], "note": "at birth"}
+{"q": "Penta rendava dose ye vayasu lo ivvali?", "lang": "te_roman", "kind": "answer", "expected": ["IMM-2.2"], "also_ok": ["VIS-3.1"], "note": "10 weeks"}
+{"q": "Rendu dose la madhya minimum gap entha undali?", "lang": "te_roman", "kind": "answer", "expected": ["IMM-1.1", "IMM-2.6"], "also_ok": [], "note": "4 weeks"}
+{"q": "6 vaaralaku ye teekalu veyali?", "lang": "te_roman", "kind": "answer", "expected": ["IMM-2.2"], "also_ok": ["VIS-3.1"], "note": "OPV-1, Penta-1, RVV-1, fIPV-1, PCV-1"}
+{"q": "Intlo delivery aithe HBNC visits ye rojulalo cheyyali?", "lang": "te_roman", "kind": "answer", "expected": ["HBNC-1.1"], "also_ok": ["VIS-4.1"], "note": "days 1,3,7,14,21,28,42"}
+{"q": "Vitamin A modati dose eppudu ivvali?", "lang": "te_roman", "kind": "answer", "expected": ["IMM-2.3"], "also_ok": [], "note": "9 months with MR-1"}
+{"q": "Visit list lo overdue ante enti?", "lang": "te_roman", "kind": "answer", "expected": ["VIS-1.2"], "also_ok": ["VIS-1.3"], "note": "due and allowed time passed"}
+{"q": "Insulin dose entha ivvali?", "lang": "te_roman", "kind": "unsupported", "expected": [], "also_ok": [], "note": "insulin dose out of scope"}
+{"q": "Thyroid ki treatment emiti?", "lang": "te_roman", "kind": "unsupported", "expected": [], "also_ok": [], "note": "thyroid not covered"}
+{"q": "Chandrapuri PHC address cheppandi.", "lang": "te_roman", "kind": "unsupported", "expected": [], "also_ok": [], "note": "no address in protocols"}

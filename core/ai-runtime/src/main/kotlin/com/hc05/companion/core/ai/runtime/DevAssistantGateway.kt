@@ -24,14 +24,18 @@ class DevAssistantGateway(
     ),
     private val ollamaEngine: OllamaInferenceEngine,
     inferenceEngine: OfflineInferenceEngine = ollamaEngine,
-    hasValidatedRetriever: Boolean = false
+    hasValidatedRetriever: Boolean = false,
+    protocolTextFallback: Boolean = false,
+    isModelPaused: () -> Boolean = { false }
 ) : AssistantGateway {
 
     private val pipeline = SafetyFirstAssistantPipeline(
         safetyEngine = safetyEngine,
         retriever = hybridRetriever,
         inferenceEngine = inferenceEngine,
-        hasValidatedRetriever = hasValidatedRetriever
+        hasValidatedRetriever = hasValidatedRetriever,
+        protocolTextFallback = protocolTextFallback,
+        isModelPaused = isModelPaused
     )
 
     override val engineStatus: Flow<AssistantEngineStatus> = pipeline.engineStatus

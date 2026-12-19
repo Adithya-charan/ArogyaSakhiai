@@ -169,7 +169,7 @@ class SyntheticDataSeeder(
                     notes = "[Synthetic] Postnatal Day 14 check and breastfeeding counselling.",
                     isSynthetic = true
                 )
-            )
+            ) + generateAdditionalHouseholds(startIndex = 109, endIndex = 600, now = now, day = day)
             database.householdDao().insertHouseholds(households)
 
             val members = listOf(
@@ -268,7 +268,7 @@ class SyntheticDataSeeder(
 
                 HouseholdMemberEntity("M-108-1", "HH-108", "Narasimha Chary", 30, 0, MemberGender.MALE, "Head", ClinicalTag.NONE, "—", "—"),
                 HouseholdMemberEntity("M-108-2", "HH-108", "Divya Chary", 25, 0, MemberGender.FEMALE, "Spouse", ClinicalTag.ANC, "Postnatal Day 14", "Exclusive breastfeeding check")
-            )
+            ) + generateAdditionalMembers(startIndex = 109, endIndex = 600)
             database.householdDao().insertMembers(members)
 
             val visits = listOf(
@@ -426,7 +426,7 @@ class SyntheticDataSeeder(
                     completedAtEpochMillis = now - 6 * hour
                 )
             )
-            database.visitTaskDao().insertVisits(visits)
+            database.visitTaskDao().insertVisits(visits + generateRegisterVisits(households))
 
             val appointments = listOf(
                 AppointmentEntity(
@@ -527,5 +527,141 @@ class SyntheticDataSeeder(
             )
             database.activityLogDao().insertActivityLogs(logs)
         }
+    }
+
+    /**
+     * Today's work drawn from the generated register: overdue ANC and vaccine visits and some blood
+     * pressure and sugar checks, matching the members built by [generateAdditionalMembers].
+     */
+    private fun generateRegisterVisits(households: List<HouseholdEntity>): List<VisitTaskEntity> {
+        val heads = households.associate { it.id to it.headName }
+        var order = 20
+        return (109..190).mapNotNull { idx ->
+            val householdId = "HH-$idx"
+            val (member, type, reason) = when {
+                idx % 10 == 0 -> Triple("ANC Mother ($householdId)", VisitType.ANC_CHECKUP, "ANC check and IFA follow-up")
+                idx % 8 == 0 -> Triple("Infant ($householdId)", VisitType.IMMUNISATION, "Vaccine dose due")
+                idx % 6 == 0 && idx <= 156 ->
+                    Triple("Head ($householdId)", VisitType.GENERAL_FOLLOWUP, "Blood pressure and sugar check")
+                else -> return@mapNotNull null
+            }
+            val overdue = idx % 10 == 0 || idx % 8 == 0
+            VisitTaskEntity(
+                id = "V-R$idx",
+                householdId = householdId,
+                householdHeadName = heads[householdId].orEmpty(),
+                memberName = member,
+                visitType = type,
+                priority = VisitPriority.SCHEDULED,
+                status = VisitStatus.PENDING,
+                scheduledDateLabel = if (overdue) "Overdue" else "Today",
+                scheduledTimeLabel = "",
+                dueOrder = order++,
+                reasonSummary = "[Synthetic] $reason",
+                clinicalNotes = "",
+                recordedBp = "",
+                recordedTempC = "",
+                completedAtEpochMillis = null
+            )
+        }
+    }
+
+    private fun generateAdditionalHouseholds(
+        startIndex: Int,
+        endIndex: Int,
+        now: Long,
+        day: Long
+    ): List<HouseholdEntity> {
+        val firstNames = listOf(
+            "Raju", "Srinivas", "Kiran", "Mohan", "Naveen", "Satish", "Prasad", "harish",
+            "Gopal", "Shiva", "Ravi", "deepak", "Karthik", "Vijay", "Manoj", "Ashok"
+        )
+        val lastNames = listOf(
+            "Reddy", "Goud", "Yadav", "Rao", "Sharma", "Verma", "Naidu", "Chary",
+            "Patel", "Kumar", "Das", "Begum", "Babu", "Murthy"
+        )
+        val landmarks = listOf(
+            "Near Anganwadi Centre", "Opposite Primary School", "Beside Panchayat Office",
+            "Near Handpump", "Behind Dairy", "Near Borewell", "Near Temple", "Near Grain Mill"
+        )
+        return (startIndex..endIndex).map { idx ->
+            val offset = idx - startIndex
+            val head = "${firstNames[offset % firstNames.size].replaceFirstChar { it.uppercase() }} ${lastNames[(offset / 3) % lastNames.size]}"
+            val ward = "Ward ${(offset % 8) + 1} · Sector ${((offset / 8) % 4) + 1}"
+            val risk = when {
+                idx % 7 == 0 -> RiskLevel.HIGH
+                idx % 3 == 0 -> RiskLevel.MODERATE
+                else -> RiskLevel.LOW
+            }
+            val hasPregnant = idx % 5 == 0
+            val hasInfant = idx % 4 == 0
+            val membersCount = 2 + (if (hasPregnant) 1 else 0) + (if (hasInfant) 1 else 0)
+            HouseholdEntity(
+                id = "HH-$idx",
+                headName = head,
+                hamletOrWard = ward,
+                landmark = "${landmarks[offset % landmarks.size]} ${(offset % 5) + 1}",
+                riskLevel = risk,
+                hasPregnantMember = hasPregnant,
+                hasInfantMember = hasInfant,
+                totalMembers = membersCount,
+                lastVisitedEpochMillis = now - ((offset % 14) + 1) * day,
+                notes = "[Synthetic] Registered rural household #$idx for offline field tracking.",
+                isSynthetic = true
+            )
+        }
+    }
+
+    private fun generateAdditionalMembers(
+        startIndex: Int,
+        endIndex: Int
+    ): List<HouseholdMemberEntity> {
+        val list = ArrayList<HouseholdMemberEntity>((endIndex - startIndex + 1) * 3)
+        for (idx in startIndex..endIndex) {
+            val hhId = "HH-$idx"
+            list += HouseholdMemberEntity(
+                id = "M-$idx-1",
+                householdId = hhId,
+                fullName = "Head ($hhId)",
+                ageYears = 30 + (idx % 25),
+                ageMonths = 0,
+                gender = MemberGender.MALE,
+                relationshipToHead = "Head",
+                clinicalTag = if (idx % 6 == 0) ClinicalTag.CHRONIC_CARE else ClinicalTag.NONE,
+                nextDueLabel = if (idx % 6 == 0) "BP & Sugar Check" else "—",
+                notes = if (idx % 6 == 0) "Hypertension/Diabetes follow-up" else "Primary contact",
+                chronicConditions = if (idx % 6 == 0) "Hypertension / Type 2 Diabetes" else ""
+            )
+            if (idx % 5 == 0) {
+                list += HouseholdMemberEntity(
+                    id = "M-$idx-2",
+                    householdId = hhId,
+                    fullName = "ANC Mother ($hhId)",
+                    ageYears = 22 + (idx % 10),
+                    ageMonths = 0,
+                    gender = MemberGender.FEMALE,
+                    relationshipToHead = "Spouse",
+                    clinicalTag = if (idx % 7 == 0) ClinicalTag.HIGH_RISK_ANC else ClinicalTag.ANC,
+                    nextDueLabel = if (idx % 10 == 0) "Overdue ANC" else "ANC Follow-up",
+                    notes = "Trimester ANC & IFA check",
+                    maternalGestationalInfo = "G2P1 · ${(16 + (idx % 20))} weeks"
+                )
+            }
+            if (idx % 4 == 0) {
+                list += HouseholdMemberEntity(
+                    id = "M-$idx-3",
+                    householdId = hhId,
+                    fullName = "Infant ($hhId)",
+                    ageYears = 0,
+                    ageMonths = (idx % 11) + 1,
+                    gender = if (idx % 2 == 0) MemberGender.FEMALE else MemberGender.MALE,
+                    relationshipToHead = "Child",
+                    clinicalTag = ClinicalTag.INFANT_IMMUNISATION,
+                    nextDueLabel = if (idx % 8 == 0) "Overdue Vaccine" else "UIP Due",
+                    notes = "Immunisation & growth check"
+                )
+            }
+        }
+        return list
     }
 }

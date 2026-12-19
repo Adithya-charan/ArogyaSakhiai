@@ -114,13 +114,25 @@ data class VisitTask(
     val clinicalNotes: String,
     val recordedBp: String,
     val recordedTempC: String,
-    val completedAtEpochMillis: Long?
+    val completedAtEpochMillis: Long?,
+    val dueEpochDay: Long? = null
 )
+
+/** The phone's calendar day as a day number, for due dates. */
+fun localEpochDay(millis: Long = System.currentTimeMillis()): Long =
+    Math.floorDiv(millis + java.util.TimeZone.getDefault().getOffset(millis), 86_400_000L)
 
 enum class AppointmentCategory {
     IMMUNISATION,
     ANC,
     CHRONIC_CARE
+}
+
+enum class AppointmentDueStatus {
+    OVERDUE,
+    DUE_TODAY,
+    UPCOMING,
+    COMPLETED
 }
 
 data class AppointmentItem(
@@ -135,7 +147,15 @@ data class AppointmentItem(
     val isDueToday: Boolean,
     val isCompleted: Boolean = false,
     val notes: String = ""
-)
+) {
+    fun dueStatus(): AppointmentDueStatus = when {
+        isCompleted -> AppointmentDueStatus.COMPLETED
+        dueDateLabel.contains("overdue", ignoreCase = true) ||
+            dueDateLabel.contains("yesterday", ignoreCase = true) -> AppointmentDueStatus.OVERDUE
+        isDueToday || dueDateLabel.contains("today", ignoreCase = true) -> AppointmentDueStatus.DUE_TODAY
+        else -> AppointmentDueStatus.UPCOMING
+    }
+}
 
 enum class ActivityType {
     VISIT_COMPLETED,

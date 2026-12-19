@@ -41,6 +41,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -163,10 +165,17 @@ fun HouseholdsScreen(
                     clearContentDescription = hcString(LocR.string.assistant_clear)
                 )
 
+                val chipScroll = rememberScrollState()
+                LaunchedEffect(uiState.selectedFilter) {
+                    withFrameNanos { }
+                    // The two condition chips sit at the far end of the row.
+                    val atEnd = uiState.selectedFilter >= HouseholdFilter.HYPERTENSION
+                    chipScroll.animateScrollTo(if (atEnd) chipScroll.maxValue else 0)
+                }
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .horizontalScroll(rememberScrollState()),
+                        .horizontalScroll(chipScroll),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     HcFilterChip(
@@ -188,6 +197,16 @@ fun HouseholdsScreen(
                         label = hcString(LocR.string.filter_infant),
                         selected = uiState.selectedFilter == HouseholdFilter.INFANT,
                         onClick = { onFilterChange(HouseholdFilter.INFANT) }
+                    )
+                    HcFilterChip(
+                        label = hcString(LocR.string.vn_f_hypertension),
+                        selected = uiState.selectedFilter == HouseholdFilter.HYPERTENSION,
+                        onClick = { onFilterChange(HouseholdFilter.HYPERTENSION) }
+                    )
+                    HcFilterChip(
+                        label = hcString(LocR.string.vn_f_diabetes),
+                        selected = uiState.selectedFilter == HouseholdFilter.DIABETES,
+                        onClick = { onFilterChange(HouseholdFilter.DIABETES) }
                     )
                 }
             }

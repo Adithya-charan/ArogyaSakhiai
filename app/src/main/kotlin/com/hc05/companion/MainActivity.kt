@@ -16,6 +16,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -25,20 +26,36 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.hc05.companion.core.designsystem.HcTheme
 import com.hc05.companion.core.localization.ProvideHcLocalization
 import com.hc05.companion.core.model.ThemePreference
-import com.hc05.companion.ui.launch.HcStartupLaunchOverlay
 import com.hc05.companion.ui.navigation.Hc05Root
-import com.hc05.companion.ui.onboarding.HcOnboardingFlow
+import com.hc05.companion.ui.sakhi.SakhiSplash
+import com.hc05.companion.ui.sakhi.SakhiWelcomeFlow
+import com.hc05.companion.ui.sakhi.keepDarkScreenIcons
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 
 class MainActivity : ComponentActivity() {
+    private var darkBars = false
+
+    private fun applySystemBars() {
+        val style = if (darkBars) {
+            SystemBarStyle.dark(Color.TRANSPARENT)
+        } else {
+            SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+        }
+        enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+        keepDarkScreenIcons(window, lightOtherwise = !darkBars)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         val splashScreen = installSplashScreen()
         super.onCreate(savedInstanceState)
@@ -60,17 +77,22 @@ class MainActivity : ComponentActivity() {
         var isFirstFramePrepared = false
         splashScreen.setKeepOnScreenCondition { !isFirstFramePrepared }
 
-        // Instant handoff: OS splash shares identical #F7F8F4 canvas and 48dp cross with Compose frame 0.
+        // The OS splash uses the same green as the Compose splash that follows it.
         splashScreen.setOnExitAnimationListener { splashViewProvider ->
             splashViewProvider.remove()
+            // Removing the system splash puts the theme's bar colours back, so set ours again.
+            applySystemBars()
         }
 
+        com.hc05.companion.anm.AccountBootstrap.run(applicationContext)
         setContent {
             val scope = rememberCoroutineScope()
             val currentLanguage by container.languageManager.currentLanguage.collectAsStateWithLifecycle()
             val themePreference by container.themePreferences.themePreference.collectAsStateWithLifecycle()
             val systemDark = isSystemInDarkTheme()
-            val useDarkTheme = when (themePreference) {
+            // The ANM control centre is always light: it is read in daylight and an alarm screen must not follow the phone's dark mode.
+            val anmAccount by com.hc05.companion.anm.AccountStore.role.collectAsStateWithLifecycle()
+            val useDarkTheme = if (anmAccount == com.hc05.companion.core.p2p.Role.ANM) false else when (themePreference) {
                 ThemePreference.SYSTEM -> systemDark
                 ThemePreference.LIGHT -> false
                 ThemePreference.DARK -> true
@@ -83,7 +105,6 @@ class MainActivity : ComponentActivity() {
             var homeResetSignal by remember { mutableIntStateOf(0) }
 
             var showLaunchOverlay by remember { mutableStateOf(shouldPlayColdIntro) }
-            var startIntroTimeline by remember { mutableStateOf(!shouldPlayColdIntro) }
 
             LaunchedEffect(Unit) {
                 // Hydrate persisted language and onboarding status from Jetpack DataStore offline.
@@ -101,21 +122,22 @@ class MainActivity : ComponentActivity() {
                 withFrameNanos { }
                 isFirstFramePrepared = true
                 if (shouldPlayColdIntro) {
-                    startIntroTimeline = true
+                    // Returning workers see the splash briefly; a new one gets the Start button.
+                    if (completed) delay(900L)
+                    showLaunchOverlay = false
                 }
             }
 
             val darkSystemBars = useDarkTheme && !showLaunchOverlay
             LaunchedEffect(darkSystemBars) {
-                val style = if (darkSystemBars) {
-                    SystemBarStyle.dark(Color.TRANSPARENT)
-                } else {
-                    SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
-                }
-                enableEdgeToEdge(
-                    statusBarStyle = style,
-                    navigationBarStyle = style
-                )
+                darkBars = darkSystemBars
+                applySystemBars()
+            }
+
+            val bigText by container.fieldPreferences.bigText.collectAsStateWithLifecycle()
+            val density = LocalDensity.current
+            val textDensity = remember(density, bigText) {
+                if (bigText) Density(density.density, density.fontScale * 1.2f) else density
             }
 
             ProvideHcLocalization(language = currentLanguage) {
@@ -123,6 +145,7 @@ class MainActivity : ComponentActivity() {
                     darkTheme = useDarkTheme,
                     reduceMotion = reduceMotion
                 ) {
+                    CompositionLocalProvider(LocalDensity provides textDensity) {
                     Box(modifier = Modifier.fillMaxSize()) {
                         if (initialStateLoaded) {
                             val showOnboarding = !onboardingCompleted || isDemoOnboardingActive
@@ -156,9 +179,7 @@ class MainActivity : ComponentActivity() {
                                             }
                                         }
                                     }
-                                    HcOnboardingFlow(
-                                        selectedLanguage = currentLanguage,
-                                        reduceMotion = reduceMotion,
+                                    SakhiWelcomeFlow(
                                         onSelectLanguage = { lang ->
                                             if (isDemoOnboardingActive) {
                                                 container.languageManager.setTemporaryPreviewLanguage(lang)
@@ -166,10 +187,14 @@ class MainActivity : ComponentActivity() {
                                                 container.languageManager.setLanguage(lang)
                                             }
                                         },
-                                        onSkip = finishOnboarding,
                                         onComplete = finishOnboarding
                                     )
                                 } else {
+                                    // The signed-in account decides the whole experience: an ANM account never gets the ASHA household screens.
+                                    val accountRole by com.hc05.companion.anm.AccountStore.role.collectAsStateWithLifecycle()
+                                    if (accountRole == com.hc05.companion.core.p2p.Role.ANM) {
+                                        com.hc05.companion.anm.AnmRoot()
+                                    } else {
                                     Hc05Root(
                                         container = container,
                                         homeResetSignal = homeResetSignal,
@@ -177,16 +202,17 @@ class MainActivity : ComponentActivity() {
                                             isDemoOnboardingActive = true
                                         }
                                     )
+                                    // Notices from the ANM pop up over whatever screen the ASHA is on.
+                                    com.hc05.companion.network.NoticeHost()
+                                    }
                                 }
                             }
                         }
 
-                        if (showLaunchOverlay) {
-                            HcStartupLaunchOverlay(
-                                startAnimation = startIntroTimeline,
-                                onCompleted = { showLaunchOverlay = false }
-                            )
+                        if (showLaunchOverlay && onboardingCompleted) {
+                            SakhiSplash(onStart = null)
                         }
+                    }
                     }
                 }
             }

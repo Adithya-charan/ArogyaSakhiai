@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">HC-05 साथी</string>
+    <string name="app_name">ArogyaSakhi AI</string>
     <string name="app_subtitle">कम नेटवर्क क्षेत्रों के लिए स्वास्थ्य कार्यकर्ता सहयोगी</string>
 
     <!-- Navigation -->
@@ -173,18 +173,18 @@
 
     <string name="proto_emerg_title">आपातकालीन प्रसूति व नवजात ट्रायज</string>
     <string name="proto_emerg_sub">108/102 समन्वय व एम्बुलेंस पूर्व देखभाल</string>
-    <string name="proto_emerg_body">108/102 आने तक कदम:\n• गर्भवती महिला को बाईं करवट लिटाएं\n• श्वसन मार्ग खुला रखें व शरीर गर्म रखें\n• बेहोशी या दौरे में मुंह से कुछ न दें\n• MCP कार्ड और ASHA रेफ़रल पर्ची साथ रखें।</string>
+    <string name="proto_emerg_body">108/102 का इंतज़ार करते हुए (ESC-1.1 और ESC-1.3 से):\n• सबसे पास के केंद्र जाएँ जो मदद कर सके\n• एएनएम और मेडिकल ऑफिसर को बताएँ\n• बीमार नवजात को त्वचा से लगाकर गर्म रखें, बच्चा चूस सके तो स्तनपान जारी रखें\n• जो बेहोश हो या जिसे दौरे पड़ रहे हों, उसे मुँह से कुछ न दें\n• एमसीपी कार्ड या रेफ़रल पर्ची साथ लें</string>
 
     <!-- Emergency Referral Sheet -->
     <string name="referral_sheet_title">आपातकालीन रेफ़रल</string>
     <string name="referral_call_108">108 एम्बुलेंस कॉल करें</string>
     <string name="referral_call_102">102 जननी वाहन कॉल करें</string>
     <string name="referral_checklist_title">रेफ़रल से पहले चेकलिस्ट</string>
-    <string name="referral_checklist_items">• MCP कार्ड व BP/Hb रिकॉर्ड साथ रखें\n• मरीज़ को गर्म रखें; गर्भवती को बाईं करवट लिटाएं\n• रामपुर PHC नर्स को पहले सूचित करें</string>
+    <string name="referral_checklist_items">• 108 पर कॉल करें (गर्भवती और बीमार शिशु के लिए 102)\n• सबसे पास के केंद्र जाएँ जो मदद कर सके\n• एएनएम और मेडिकल ऑफिसर को बताएँ\n• एमसीपी कार्ड या रेफ़रल पर्ची साथ लें\nESC-1.1 से</string>
     <string name="referral_log_title">स्थानीय रेफ़रल रिकॉर्ड दर्ज करें</string>
     <string name="referral_patient_hint">मरीज़ का नाम</string>
     <string name="referral_reason_hint">मुख्य आपातकालीन कारण</string>
-    <string name="referral_facility_default">रामपुर PHC / CHC अस्पताल</string>
+    <string name="referral_facility_default">सबसे पास का केंद्र</string>
     <string name="referral_save_btn">स्थानीय रूप से सहेजें</string>
     <string name="referral_saved_toast">आपातकालीन रेफ़रल स्थानीय रूप से सहेजा गया</string>
 
@@ -262,9 +262,9 @@
     <!-- Persistent SMS Queue -->
     <string name="sms_queue_title">ऑफ़लाइन SMS रेफ़रल कतार</string>
     <string name="sms_queue_empty">कोई लंबित आपातकालीन SMS कतार में नहीं है।</string>
-    <string name="sms_status_queued">ऑफ़लाइन कतारबद्ध</string>
+    <string name="sms_status_queued">सेव है, भेजा नहीं</string>
     <string name="sms_status_opened">SMS ऐप में खोला गया</string>
-    <string name="sms_status_sent">भेजा गया</string>
+    <string name="sms_status_sent">आपने भेजा हुआ बताया</string>
     <string name="sms_send_btn">SMS ऐप से भेजें</string>
     <string name="sms_mark_sent_btn">भेजा चिह्नित करें</string>
     <string name="sms_recipient_hint">PHC / डिस्पैच नंबर</string>
@@ -344,4 +344,7 @@
     <string name="model_installed_badge">सत्यापित SHA-256 · %1$s</string>
     <string name="assistant_native_empty_title">ऑफ़लाइन CPU AI तैयार</string>
     <string name="assistant_native_empty_desc">बिना नेटवर्क या लैपटॉप के Android CPU पर %1$s चल रहा है। केवल नॉन-क्लिनिकल टेस्टिंग के लिए हिंदी, तेलुगु और अंग्रेज़ी में पूछें।</string>
+    <string name="assistant_subtitle_book">प्रोटोकॉल बुक · बिना इंटरनेट चलती है</string>
+    <string name="assistant_book_empty_title">प्रोटोकॉल बुक से पूछें</string>
+    <string name="assistant_book_empty_desc">सवाल लिखें या बोलें। सबसे पहले खतरे के संकेत जांचे जाते हैं; जवाब प्रोटोकॉल बुक से लिए जाते हैं और सेक्शन का हवाला दिया जाता है। इंटरनेट या AI मॉडल की ज़रूरत नहीं।</string>
 </resources>

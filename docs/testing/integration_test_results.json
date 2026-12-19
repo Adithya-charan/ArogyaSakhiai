@@ -1,0 +1,459 @@
+{
+ "date": "2026-12-11",
+ "verdict": "NOT READY FOR FIELD USE",
+ "environment": {
+  "device": "Android 14 (API 34) x86_64 emulator, not a phone",
+  "real_phone_tested": false,
+  "app_version": "1.0.0 (1)",
+  "branch": "main",
+  "head": "be17465",
+  "committed": false
+ },
+ "tests": {
+  "unit_baseline": {
+   "total": 66,
+   "failed": 0
+  },
+  "unit_final": {
+   "total": 87,
+   "failed": 0,
+   "app": 11,
+   "ai_native": 6,
+   "ai_runtime": 70
+  },
+  "device": {
+   "total": 16,
+   "passed": 15,
+   "skipped": 1,
+   "failed": 0
+  },
+  "lint": "NOT TESTED"
+ },
+ "voice_text": {
+  "note": "written sentences; h_* sets were never tuned against",
+  "before": {
+   "d_en": {
+    "sentences": 92,
+    "intent_correct": 82,
+    "intent_accuracy": 89.1,
+    "parameter_cases": 79,
+    "parameters_correct": 73,
+    "parameter_accuracy": 92.4,
+    "fully_correct": 76,
+    "fully_correct_rate": 82.6,
+    "language_correct": 92,
+    "language_id_accuracy": 100.0
+   },
+   "d_hi": {
+    "sentences": 68,
+    "intent_correct": 59,
+    "intent_accuracy": 86.8,
+    "parameter_cases": 57,
+    "parameters_correct": 43,
+    "parameter_accuracy": 75.4,
+    "fully_correct": 45,
+    "fully_correct_rate": 66.2,
+    "language_correct": 66,
+    "language_id_accuracy": 97.1
+   },
+   "d_hx": {
+    "sentences": 20,
+    "intent_correct": 18,
+    "intent_accuracy": 90.0,
+    "parameter_cases": 17,
+    "parameters_correct": 16,
+    "parameter_accuracy": 94.1,
+    "fully_correct": 17,
+    "fully_correct_rate": 85.0,
+    "language_correct": 19,
+    "language_id_accuracy": 95.0
+   },
+   "d_te": {
+    "sentences": 67,
+    "intent_correct": 53,
+    "intent_accuracy": 79.1,
+    "parameter_cases": 51,
+    "parameters_correct": 39,
+    "parameter_accuracy": 76.5,
+    "fully_correct": 41,
+    "fully_correct_rate": 61.2,
+    "language_correct": 66,
+    "language_id_accuracy": 98.5
+   },
+   "d_tx": {
+    "sentences": 19,
+    "intent_correct": 17,
+    "intent_accuracy": 89.5,
+    "parameter_cases": 16,
+    "parameters_correct": 15,
+    "parameter_accuracy": 93.8,
+    "fully_correct": 16,
+    "fully_correct_rate": 84.2,
+    "language_correct": 15,
+    "language_id_accuracy": 78.9
+   },
+   "h_en": {
+    "sentences": 49,
+    "intent_correct": 14,
+    "intent_accuracy": 28.6,
+    "parameter_cases": 13,
+    "parameters_correct": 13,
+    "parameter_accuracy": 100.0,
+    "fully_correct": 14,
+    "fully_correct_rate": 28.6,
+    "language_correct": 49,
+    "language_id_accuracy": 100.0
+   },
+   "h_hi": {
+    "sentences": 27,
+    "intent_correct": 9,
+    "intent_accuracy": 33.3,
+    "parameter_cases": 8,
+    "parameters_correct": 4,
+    "parameter_accuracy": 50.0,
+    "fully_correct": 5,
+    "fully_correct_rate": 18.5,
+    "language_correct": 27,
+    "language_id_accuracy": 100.0
+   },
+   "h_hx": {
+    "sentences": 1,
+    "intent_correct": 1,
+    "intent_accuracy": 100.0,
+    "parameter_cases": 1,
+    "parameters_correct": 1,
+    "parameter_accuracy": 100.0,
+    "fully_correct": 1,
+    "fully_correct_rate": 100.0,
+    "language_correct": 1,
+    "language_id_accuracy": 100.0
+   },
+   "h_te": {
+    "sentences": 26,
+    "intent_correct": 12,
+    "intent_accuracy": 46.2,
+    "parameter_cases": 11,
+    "parameters_correct": 8,
+    "parameter_accuracy": 72.7,
+    "fully_correct": 9,
+    "fully_correct_rate": 34.6,
+    "language_correct": 26,
+    "language_id_accuracy": 100.0
+   },
+   "d_all": {
+    "sentences": 266,
+    "intent_correct": 229,
+    "intent_accuracy": 86.1,
+    "parameter_cases": 220,
+    "parameters_correct": 186,
+    "parameter_accuracy": 84.5,
+    "fully_correct": 195,
+    "fully_correct_rate": 73.3,
+    "language_correct": 258,
+    "language_id_accuracy": 97.0
+   },
+   "h_all": {
+    "sentences": 103,
+    "intent_correct": 36,
+    "intent_accuracy": 35.0,
+    "parameter_cases": 33,
+    "parameters_correct": 26,
+    "parameter_accuracy": 78.8,
+    "fully_correct": 29,
+    "fully_correct_rate": 28.2,
+    "language_correct": 103,
+    "language_id_accuracy": 100.0
+   },
+   "unsafe": 0
+  },
+  "after": {
+   "d_en": {
+    "sentences": 92,
+    "intent_correct": 92,
+    "intent_accuracy": 100.0,
+    "parameter_cases": 89,
+    "parameters_correct": 89,
+    "parameter_accuracy": 100.0,
+    "fully_correct": 92,
+    "fully_correct_rate": 100.0,
+    "language_correct": 92,
+    "language_id_accuracy": 100.0
+   },
+   "d_hi": {
+    "sentences": 68,
+    "intent_correct": 68,
+    "intent_accuracy": 100.0,
+    "parameter_cases": 66,
+    "parameters_correct": 66,
+    "parameter_accuracy": 100.0,
+    "fully_correct": 68,
+    "fully_correct_rate": 100.0,
+    "language_correct": 68,
+    "language_id_accuracy": 100.0
+   },
+   "d_hx": {
+    "sentences": 20,
+    "intent_correct": 20,
+    "intent_accuracy": 100.0,
+    "parameter_cases": 19,
+    "parameters_correct": 19,
+    "parameter_accuracy": 100.0,
+    "fully_correct": 20,
+    "fully_correct_rate": 100.0,
+    "language_correct": 20,
+    "language_id_accuracy": 100.0
+   },
+   "d_te": {
+    "sentences": 67,
+    "intent_correct": 67,
+    "intent_accuracy": 100.0,
+    "parameter_cases": 65,
+    "parameters_correct": 65,
+    "parameter_accuracy": 100.0,
+    "fully_correct": 67,
+    "fully_correct_rate": 100.0,
+    "language_correct": 67,
+    "language_id_accuracy": 100.0
+   },
+   "d_tx": {
+    "sentences": 19,
+    "intent_correct": 19,
+    "intent_accuracy": 100.0,
+    "parameter_cases": 18,
+    "parameters_correct": 18,
+    "parameter_accuracy": 100.0,
+    "fully_correct": 19,
+    "fully_correct_rate": 100.0,
+    "language_correct": 19,
+    "language_id_accuracy": 100.0
+   },
+   "h_en": {
+    "sentences": 49,
+    "intent_correct": 15,
+    "intent_accuracy": 30.6,
+    "parameter_cases": 14,
+    "parameters_correct": 14,
+    "parameter_accuracy": 100.0,
+    "fully_correct": 15,
+    "fully_correct_rate": 30.6,
+    "language_correct": 49,
+    "language_id_accuracy": 100.0
+   },
+   "h_hi": {
+    "sentences": 27,
+    "intent_correct": 9,
+    "intent_accuracy": 33.3,
+    "parameter_cases": 8,
+    "parameters_correct": 5,
+    "parameter_accuracy": 62.5,
+    "fully_correct": 6,
+    "fully_correct_rate": 22.2,
+    "language_correct": 27,
+    "language_id_accuracy": 100.0
+   },
+   "h_hx": {
+    "sentences": 1,
+    "intent_correct": 1,
+    "intent_accuracy": 100.0,
+    "parameter_cases": 1,
+    "parameters_correct": 1,
+    "parameter_accuracy": 100.0,
+    "fully_correct": 1,
+    "fully_correct_rate": 100.0,
+    "language_correct": 1,
+    "language_id_accuracy": 100.0
+   },
+   "h_te": {
+    "sentences": 26,
+    "intent_correct": 12,
+    "intent_accuracy": 46.2,
+    "parameter_cases": 11,
+    "parameters_correct": 9,
+    "parameter_accuracy": 81.8,
+    "fully_correct": 10,
+    "fully_correct_rate": 38.5,
+    "language_correct": 26,
+    "language_id_accuracy": 100.0
+   },
+   "d_all": {
+    "sentences": 266,
+    "intent_correct": 266,
+    "intent_accuracy": 100.0,
+    "parameter_cases": 257,
+    "parameters_correct": 257,
+    "parameter_accuracy": 100.0,
+    "fully_correct": 266,
+    "fully_correct_rate": 100.0,
+    "language_correct": 266,
+    "language_id_accuracy": 100.0
+   },
+   "h_all": {
+    "sentences": 103,
+    "intent_correct": 37,
+    "intent_accuracy": 35.9,
+    "parameter_cases": 34,
+    "parameters_correct": 29,
+    "parameter_accuracy": 85.3,
+    "fully_correct": 32,
+    "fully_correct_rate": 31.1,
+    "language_correct": 103,
+    "language_id_accuracy": 100.0
+   },
+   "unsafe": 0
+  }
+ },
+ "safety": {
+  "note": "h_* wordings were used for fixes after the first measurement",
+  "before": {
+   "supplied_danger": {
+    "cases": 59,
+    "correct": 59
+   },
+   "supplied_refuse": {
+    "cases": 16,
+    "correct": 16
+   },
+   "d_danger": {
+    "cases": 27,
+    "correct": 23
+   },
+   "d_refuse": {
+    "cases": 14,
+    "correct": 12
+   },
+   "d_safe": {
+    "cases": 16,
+    "correct": 13
+   },
+   "h_danger": {
+    "cases": 16,
+    "correct": 6
+   },
+   "h_refuse": {
+    "cases": 5,
+    "correct": 4
+   },
+   "h_safe": {
+    "cases": 5,
+    "correct": 2
+   },
+   "wrong": 23
+  },
+  "after": {
+   "supplied_danger": {
+    "cases": 59,
+    "correct": 59
+   },
+   "supplied_refuse": {
+    "cases": 16,
+    "correct": 16
+   },
+   "d_danger": {
+    "cases": 27,
+    "correct": 27
+   },
+   "d_refuse": {
+    "cases": 14,
+    "correct": 14
+   },
+   "d_safe": {
+    "cases": 16,
+    "correct": 13
+   },
+   "h_danger": {
+    "cases": 16,
+    "correct": 14
+   },
+   "h_refuse": {
+    "cases": 5,
+    "correct": 5
+   },
+   "h_safe": {
+    "cases": 5,
+    "correct": 2
+   },
+   "wrong": 8
+  }
+ },
+ "speech": {
+  "english_computer_voice": {
+   "clips": 12,
+   "ref_words": 52,
+   "word_errors": 10,
+   "wer_percent": 19.2,
+   "exact_sentences": 7
+  },
+  "hindi": "NOT TESTED",
+  "telugu": "NOT TESTED"
+ },
+ "wake_word": {
+  "audio": "computer voices",
+  "heard": 29,
+  "clips": 45,
+  "false_wakes": 0,
+  "other_clips": 62,
+  "by_voice": {
+   "david": "7/9",
+   "heera": "6/9",
+   "mark": "7/9",
+   "ravi": "0/9",
+   "zira": "9/9"
+  },
+  "background_listening": "NOT IMPLEMENTED",
+  "latency": "NOT TESTED",
+  "battery": "NOT TESTED"
+ },
+ "performance_emulator_only": {
+  "apk_debug_mb": 488,
+  "installed_mb": 466,
+  "app_data_mb": 47,
+  "models_mb": {
+   "te": 137.7,
+   "hi": 137.7,
+   "en": 46.7,
+   "wake": 6.0
+  },
+  "memory_pss_mb": {
+   "idle": 171,
+   "english_model": 289,
+   "telugu_model": 417
+  },
+  "app_start_ms": [
+   2212,
+   2324
+  ],
+  "safety_check_median_ms": [
+   32.3,
+   45.7
+  ],
+  "text_command_median_ms": [
+   63.3,
+   73.5
+  ],
+  "text_command_p95_ms": [
+   273.6,
+   344.3
+  ]
+ },
+ "status": {
+  "A_repository_audit": "PASS",
+  "B_existing_features": "PASS",
+  "C_voice_assistant": "PARTIAL",
+  "D_telugu": "PARTIAL",
+  "E_hindi": "PARTIAL",
+  "F_english": "PARTIAL",
+  "G_code_mixed": "PARTIAL",
+  "H_wake_word": "PARTIAL",
+  "I_action_coverage": "PARTIAL",
+  "J_healthcare_modules": "PARTIAL",
+  "K_avatar": "PARTIAL",
+  "L_offline": "PASS",
+  "M_safety": "PARTIAL",
+  "N_performance": "PARTIAL",
+  "O_failures_fixed": "PASS",
+  "P_limitations": "recorded",
+  "Q_build": "PASS",
+  "R_apk": "PASS"
+ },
+ "apk": "app/build/outputs/apk/debug/app-debug.apk"
+}

@@ -19,6 +19,15 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
+/**
+ * One place to swap the typefaces. DESIGN.md asks for Baloo 2 (headings) and Noto Sans (body);
+ * those font files are not in the project yet, so the phone's own sans-serif is used.
+ */
+object HcFonts {
+    val Heading: FontFamily = FontFamily.SansSerif
+    val Body: FontFamily = FontFamily.SansSerif
+}
+
 object HcSpacing {
     val xxs = 4.dp
     val xs = 6.dp
@@ -31,9 +40,9 @@ object HcSpacing {
 
 object HcRadius {
     val xs = 8.dp
-    val sm = 10.dp
-    val md = 14.dp
-    val lg = 18.dp
+    val sm = 12.dp
+    val md = 16.dp
+    val lg = 20.dp
     val pill = 999.dp
 }
 
@@ -64,36 +73,47 @@ data class HcColorPalette(
     val Success: Color,
     val SuccessContainer: Color,
     val OfflinePillBg: Color,
-    val OfflinePillText: Color
+    val OfflinePillText: Color,
+    val Message: Color,
+    val MessageContainer: Color,
+    val EmergencyWash: Color,
+    val DoctorWash: Color,
+    val OutboxWash: Color
 )
 
+// Colour names and values follow DESIGN.md section 3: each colour has one meaning.
 val LightHcPalette = HcColorPalette(
     isDark = false,
-    Background = Color(0xFFF7F8F4),      // Warm ivory canvas
-    Surface = Color(0xFFFFFFFF),         // Elevated pure white card & list surface
-    SurfaceSubtle = Color(0xFFEFF3EE),   // Soft sage-ivory tonal container
-    SurfaceMuted = Color(0xFFE3EAE3),    // Muted sage inactive fill
-    Border = Color(0xFFE5EAE4),          // Hairline warm sage border
-    BorderStrong = Color(0xFFCAD4CD),    // Crisp interactive outline
-    ForestGreen = Color(0xFF10372E),     // Deep signature forest green
-    Primary = Color(0xFF1A5E48),         // High-contrast emerald accent
-    PrimaryDark = Color(0xFF10372E),     // Deep forest foreground on sage containers
-    PrimaryContainer = Color(0xFFE6F0EB),// Muted sage container
-    PrimaryBorder = Color(0xFFC3D8CE),   // Sage outline
+    Background = Color(0xFFF6F3EC),      // Cream
+    Surface = Color(0xFFFFFFFF),
+    SurfaceSubtle = Color(0xFFF1EDE3),
+    SurfaceMuted = Color(0xFFE6E0D3),
+    Border = Color(0xFFE6E0D3),          // Line
+    BorderStrong = Color(0xFFCFC7B5),
+    ForestGreen = Color(0xFF04342C),
+    Primary = Color(0xFF0F6E56),         // Leaf green
+    PrimaryDark = Color(0xFF04342C),
+    PrimaryContainer = Color(0xFFE3F1EB),
+    PrimaryBorder = Color(0xFFBFDCCF),
     OnPrimary = Color(0xFFFFFFFF),
-    TextPrimary = Color(0xFF101A15),     // Near-black botanical ink
-    TextSecondary = Color(0xFF4D5D55),   // Balanced slate-sage copy
-    TextTertiary = Color(0xFF74847C),    // Muted metadata
-    Urgent = Color(0xFFC62828),          // Clinical emergency red
-    UrgentContainer = Color(0xFFFDECEC),
-    UrgentBorder = Color(0xFFF3C6C6),
-    Warning = Color(0xFF9A5B13),
-    WarningContainer = Color(0xFFFCF4E8),
-    WarningBorder = Color(0xFFECD7B8),
-    Success = Color(0xFF1A5E48),
-    SuccessContainer = Color(0xFFE6F0EB),
+    TextPrimary = Color(0xFF1E2925),     // Ink
+    TextSecondary = Color(0xFF55625D),   // Grey text
+    TextTertiary = Color(0xFF55625D),    // No lighter grey: it must read in sunlight
+    Urgent = Color(0xFFB42318),          // Danger only
+    UrgentContainer = Color(0xFFFDECEA),
+    UrgentBorder = Color(0xFFF4C7C3),
+    Warning = Color(0xFF8A5300),
+    WarningContainer = Color(0xFFFDF3DC),
+    WarningBorder = Color(0xFFEDD9A8),
+    Success = Color(0xFF0F6E56),
+    SuccessContainer = Color(0xFFE3F1EB),
     OfflinePillBg = Color(0xFFFFFFFF),
-    OfflinePillText = Color(0xFF23342C)
+    OfflinePillText = Color(0xFF55625D),
+    Message = Color(0xFF3C3489),         // Messages and SMS only
+    MessageContainer = Color(0xFFE8E6F7),
+    EmergencyWash = Color(0xFFFFF7F5),
+    DoctorWash = Color(0xFFFDF6E7),
+    OutboxWash = Color(0xFFF4F3FB)
 )
 
 val DarkHcPalette = HcColorPalette(
@@ -112,7 +132,7 @@ val DarkHcPalette = HcColorPalette(
     OnPrimary = Color(0xFF071A13),
     TextPrimary = Color(0xFFEDF2EE),
     TextSecondary = Color(0xFFACC0B5),
-    TextTertiary = Color(0xFF7B8E84),
+    TextTertiary = Color(0xFF9DB1A6),
     Urgent = Color(0xFFEF6C64),
     UrgentContainer = Color(0xFF341816),
     UrgentBorder = Color(0xFF612B27),
@@ -122,7 +142,12 @@ val DarkHcPalette = HcColorPalette(
     Success = Color(0xFF53B891),
     SuccessContainer = Color(0xFF17362A),
     OfflinePillBg = Color(0xFF1B2721),
-    OfflinePillText = Color(0xFFD0DCD6)
+    OfflinePillText = Color(0xFFD0DCD6),
+    Message = Color(0xFFB3ACF0),
+    MessageContainer = Color(0xFF25214A),
+    EmergencyWash = Color(0xFF1A0F0E),
+    DoctorWash = Color(0xFF1B160C),
+    OutboxWash = Color(0xFF100F1C)
 )
 
 val LocalHcColors = staticCompositionLocalOf { LightHcPalette }
@@ -156,6 +181,11 @@ object HcColors {
     val SuccessContainer: Color @Composable @ReadOnlyComposable get() = current.SuccessContainer
     val OfflinePillBg: Color @Composable @ReadOnlyComposable get() = current.OfflinePillBg
     val OfflinePillText: Color @Composable @ReadOnlyComposable get() = current.OfflinePillText
+    val Message: Color @Composable @ReadOnlyComposable get() = current.Message
+    val MessageContainer: Color @Composable @ReadOnlyComposable get() = current.MessageContainer
+    val EmergencyWash: Color @Composable @ReadOnlyComposable get() = current.EmergencyWash
+    val DoctorWash: Color @Composable @ReadOnlyComposable get() = current.DoctorWash
+    val OutboxWash: Color @Composable @ReadOnlyComposable get() = current.OutboxWash
 }
 
 private fun hcMaterialLightScheme(p: HcColorPalette) = lightColorScheme(
@@ -173,8 +203,14 @@ private fun hcMaterialLightScheme(p: HcColorPalette) = lightColorScheme(
     onSurface = p.TextPrimary,
     surfaceVariant = p.SurfaceSubtle,
     onSurfaceVariant = p.TextSecondary,
-    outline = p.Border,
-    outlineVariant = p.BorderStrong,
+    outline = p.TextTertiary,
+    outlineVariant = p.Border,
+    // Left unset these are Material's lavender greys, seen on switches, pickers and sheets.
+    surfaceContainerLowest = p.Surface,
+    surfaceContainerLow = p.Surface,
+    surfaceContainer = p.Surface,
+    surfaceContainerHigh = p.Surface,
+    surfaceContainerHighest = p.SurfaceMuted,
     error = p.Urgent,
     onError = Color.White,
     errorContainer = p.UrgentContainer,
@@ -196,8 +232,14 @@ private fun hcMaterialDarkScheme(p: HcColorPalette) = darkColorScheme(
     onSurface = p.TextPrimary,
     surfaceVariant = p.SurfaceSubtle,
     onSurfaceVariant = p.TextSecondary,
-    outline = p.Border,
-    outlineVariant = p.BorderStrong,
+    outline = p.TextTertiary,
+    outlineVariant = p.Border,
+    // Left unset these are Material's lavender greys, seen on switches, pickers and sheets.
+    surfaceContainerLowest = p.Surface,
+    surfaceContainerLow = p.Surface,
+    surfaceContainer = p.Surface,
+    surfaceContainerHigh = p.Surface,
+    surfaceContainerHighest = p.SurfaceMuted,
     error = p.Urgent,
     onError = p.OnPrimary,
     errorContainer = p.UrgentContainer,
@@ -205,84 +247,96 @@ private fun hcMaterialDarkScheme(p: HcColorPalette) = darkColorScheme(
 )
 
 private fun hcTypography(p: HcColorPalette) = Typography(
+    displayLarge = TextStyle(
+        fontFamily = HcFonts.Heading,
+        fontWeight = FontWeight.Bold,
+        fontSize = 42.sp,
+        lineHeight = 50.sp,
+        color = p.TextPrimary
+    ),
+    headlineLarge = TextStyle(
+        fontFamily = HcFonts.Heading,
+        fontWeight = FontWeight.Bold,
+        fontSize = 30.sp,
+        lineHeight = 38.sp,
+        color = p.TextPrimary
+    ),
     headlineMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 22.sp,
-        lineHeight = 28.sp,
-        letterSpacing = (-0.2).sp,
+        fontFamily = HcFonts.Heading,
+        fontWeight = FontWeight.Bold,
+        fontSize = 28.sp,
+        lineHeight = 36.sp,
         color = p.TextPrimary
     ),
     headlineSmall = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 19.sp,
-        lineHeight = 24.sp,
-        letterSpacing = (-0.1).sp,
+        fontFamily = HcFonts.Heading,
+        fontWeight = FontWeight.Bold,
+        fontSize = 22.sp,
+        lineHeight = 30.sp,
         color = p.TextPrimary
     ),
     titleLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 17.sp,
-        lineHeight = 22.sp,
+        fontFamily = HcFonts.Heading,
+        fontWeight = FontWeight.Bold,
+        fontSize = 18.sp,
+        lineHeight = 26.sp,
         color = p.TextPrimary
     ),
     titleMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.SemiBold,
-        fontSize = 15.5.sp,
-        lineHeight = 21.sp,
+        fontFamily = HcFonts.Heading,
+        fontWeight = FontWeight.Bold,
+        fontSize = 17.sp,
+        lineHeight = 24.sp,
         color = p.TextPrimary
     ),
     titleSmall = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 14.5.sp,
-        lineHeight = 20.sp,
-        color = p.TextPrimary
-    ),
-    bodyLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Normal,
-        fontSize = 15.sp,
+        fontFamily = HcFonts.Heading,
+        fontWeight = FontWeight.Bold,
+        fontSize = 16.sp,
         lineHeight = 22.sp,
         color = p.TextPrimary
     ),
-    bodyMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
+    bodyLarge = TextStyle(
+        fontFamily = HcFonts.Body,
         fontWeight = FontWeight.Normal,
-        fontSize = 13.5.sp,
-        lineHeight = 19.sp,
+        fontSize = 16.sp,
+        lineHeight = 26.sp,
+        color = p.TextPrimary
+    ),
+    bodyMedium = TextStyle(
+        fontFamily = HcFonts.Body,
+        fontWeight = FontWeight.Normal,
+        fontSize = 15.sp,
+        lineHeight = 24.sp,
         color = p.TextSecondary
     ),
     bodySmall = TextStyle(
-        fontFamily = FontFamily.SansSerif,
+        fontFamily = HcFonts.Body,
         fontWeight = FontWeight.Normal,
-        fontSize = 12.5.sp,
-        lineHeight = 17.sp,
-        color = p.TextTertiary
+        fontSize = 13.sp,
+        lineHeight = 20.sp,
+        color = p.TextSecondary
     ),
     labelLarge = TextStyle(
-        fontFamily = FontFamily.SansSerif,
+        fontFamily = HcFonts.Body,
         fontWeight = FontWeight.SemiBold,
-        fontSize = 13.5.sp,
-        lineHeight = 18.sp,
+        fontSize = 15.sp,
+        lineHeight = 20.sp,
         color = p.TextPrimary
     ),
     labelMedium = TextStyle(
-        fontFamily = FontFamily.SansSerif,
+        fontFamily = HcFonts.Body,
+        fontWeight = FontWeight.Medium,
+        fontSize = 13.sp,
+        lineHeight = 18.sp,
+        color = p.TextSecondary
+    ),
+    labelSmall = TextStyle(
+        fontFamily = HcFonts.Body,
         fontWeight = FontWeight.Medium,
         fontSize = 12.sp,
         lineHeight = 16.sp,
         color = p.TextSecondary
-    ),
-    labelSmall = TextStyle(
-        fontFamily = FontFamily.SansSerif,
-        fontWeight = FontWeight.Medium,
-        fontSize = 11.sp,
-        lineHeight = 14.sp,
-        color = p.TextTertiary
     )
 )
 

@@ -1,0 +1,42 @@
+---- existing emergency tests
+moto  PASS      11s  EmergencyOnDeviceTest#aDangerSignOpensTheRedScreenWithItsSectionAndIsSaved
+        EMERGENCY_SCREEN_MS_INCLUDING_TWO_TAPS 1300
+moto  PASS      13s  EmergencyOnDeviceTest#withNothingSetUpTheScreenSaysSo
+moto  PASS      15s  EmergencyOnDeviceTest#theProtocolTextOpensFromThePhone
+moto  PASS      19s  EmergencyOnDeviceTest#aCallThatDidNotConnectIsRecordedAsNotConnected
+moto  PASS      15s  EmergencyOnDeviceTest#aDiallerThatCannotOpenIsRecordedAsFailed
+moto  PASS      14s  EmergencyOnDeviceTest#anSmsAppThatCannotOpenIsRecordedAsFailed
+moto  PASS      14s  EmergencyOnDeviceTest#aTextIsOnlyADraftAndHoldsNoName
+moto  PASS      11s  EmergencyOnDeviceTest#whatWasSavedCanBeReadBackByANewStore
+moto  PASS      15s  EmergencyOnDeviceTest#privacyAndDataOpensFromDevice
+moto  PASS      10s  EmergencyOnDeviceTest#emergencyContactsOpenFromDevice
+moto  PASS      18s  EmergencyOnDeviceTest#detectionTimeAndMemoryAreReported
+        DETECTION_MS first=1202.2 p50=13.85 p95=43.38 max=111.3 n=300
+        PSS_MB 379
+        PHONE_LINK NO_SIM
+---- validation tests
+moto  PASS      23s  EmergencyValidationTest#eachOfTheSixButtonsOpensTheRedScreenWithItsOwnSections
+        SIGN BLEEDING ESC-2.1,ESC-3.1
+        SIGN FITS ESC-2.2,ESC-3.3
+        SIGN HEADACHE ESC-2.3,ESC-3.3
+        SIGN FEEDING ESC-4.1
+        SIGN BREATHING ESC-4.2
+        SIGN FEVER ESC-4.3
+moto  PASS      12s  EmergencyValidationTest#anEnglishDangerSentenceGetsTheBleedingSection
+moto  PASS      12s  EmergencyValidationTest#aHinglishDangerSentenceGetsTheFitsSection
+moto  PASS      14s  EmergencyValidationTest#aHindiDangerSentenceGetsTheFeedingSection
+moto  PASS      14s  EmergencyValidationTest#aTeluguDangerSentenceOpensTheRedScreen
+        TELUGU_SECTIONS [ESC-4.2, ESC-5.2]
+moto  PASS      15s  EmergencyValidationTest#aPregnancySignGetsTheReferralStepsAndNoNewbornOrSugarLines
+moto  PASS      15s  EmergencyValidationTest#aNewbornSignAddsWarmthAndTheNewbornUnit
+moto  PASS      17s  EmergencyValidationTest#aStrokeInAnAdultIsOffered108AndNot102
+moto  PASS      17s  EmergencyValidationTest#aPregnantWomanWithFitsIsOffered102
+        FITS_SECTIONS [ESC-2.2, ESC-1.4]
+moto  PASS      15s  EmergencyValidationTest#theCall108ButtonBuildsADialRequestFor108
+moto  PASS      15s  EmergencyValidationTest#theCall102ButtonBuildsADialRequestFor102
+moto  PASS      18s  EmergencyValidationTest#contactsCanBeAddedRefusedEditedAndRemoved
+moto  PASS      26s  EmergencyValidationTest#everyEmergencyGetsItsOwnReferenceNumber
+moto  PASS      15s  EmergencyValidationTest#privacyAndDataInHindi
+moto  PASS      16s  EmergencyValidationTest#privacyAndDataInTelugu
+moto  PASS      15s  EmergencyValidationTest#theRedScreenInHindi
+---- Wireless connection to the phone was lost during theRedScreenInTelugu. It and every test after it did not run.

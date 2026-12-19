@@ -55,6 +55,7 @@ interface HcRepository {
     fun observeHouseholds(): Flow<List<Household>>
     fun observeHouseholdWithMembers(householdId: String): Flow<HouseholdWithMembers?>
     fun observeMember(memberId: String): Flow<HouseholdMember?>
+    fun observeMembers(): Flow<List<HouseholdMember>>
     fun observeVisits(): Flow<List<VisitTask>>
     fun observeVisitsForHousehold(householdId: String): Flow<List<VisitTask>>
     fun observeAppointments(): Flow<List<AppointmentItem>>
@@ -73,13 +74,18 @@ interface HcRepository {
         notes: String
     )
 
+    /** Moves a missed visit to a new day and keeps why it was missed. */
+    suspend fun rescheduleVisit(visitId: String, dueEpochDay: Long, dueLabel: String, reason: String)
+
     suspend fun createVisit(
         householdId: String,
         householdHeadName: String,
         memberName: String,
         visitType: VisitType,
         priority: VisitPriority,
-        reasonSummary: String
+        reasonSummary: String,
+        dueEpochDay: Long? = null,
+        dueLabel: String = "Today"
     )
 
     suspend fun addSyntheticHousehold(
@@ -126,8 +132,8 @@ interface HcRepository {
         destinationFacility: String,
         transportType: String,
         notes: String,
-        recipientNumber: String = "108",
-        recipientLabel: String = "Rampur PHC / 108 Dispatch"
+        recipientNumber: String = "",
+        recipientLabel: String = ""
     )
 
     suspend fun updateSmsStatus(smsId: String, status: SmsDispatchStatus)
@@ -184,6 +190,9 @@ class OfflineHcRepository(
 
     override fun observeMember(memberId: String): Flow<HouseholdMember?> =
         database.householdDao().observeMemberById(memberId).map { it?.toModel() }
+
+    override fun observeMembers(): Flow<List<HouseholdMember>> =
+        database.householdDao().observeAllMembers().map { list -> list.map { it.toModel() } }
 
     override fun observeVisits(): Flow<List<VisitTask>> =
         database.visitTaskDao().observeAllVisits().map { list -> list.map { it.toModel() } }
@@ -261,13 +270,46 @@ class OfflineHcRepository(
         )
     }
 
+    override suspend fun rescheduleVisit(
+        visitId: String,
+        dueEpochDay: Long,
+        dueLabel: String,
+        reason: String
+    ) = withContext(Dispatchers.IO) {
+        val existing = database.visitTaskDao().getVisitById(visitId) ?: return@withContext
+        val now = System.currentTimeMillis()
+        database.visitTaskDao().updateVisit(
+            existing.copy(
+                status = VisitStatus.RESCHEDULED,
+                scheduledDateLabel = dueLabel,
+                dueEpochDay = dueEpochDay,
+                clinicalNotes = listOf(existing.clinicalNotes, reason.trim()).filter { it.isNotBlank() }
+                    .joinToString("\n"),
+                completedAtEpochMillis = null
+            )
+        )
+        database.activityLogDao().insertActivityLog(
+            ActivityLogEntity(
+                id = "ACT-${UUID.randomUUID().toString().take(8)}",
+                householdId = existing.householdId,
+                title = "Visit rescheduled for ${existing.memberName}",
+                subtitle = "${existing.householdId} · $dueLabel",
+                timestampLabel = formatTimeLabel(now),
+                activityType = ActivityType.VISIT_COMPLETED,
+                createdAtEpochMillis = now
+            )
+        )
+    }
+
     override suspend fun createVisit(
         householdId: String,
         householdHeadName: String,
         memberName: String,
         visitType: VisitType,
         priority: VisitPriority,
-        reasonSummary: String
+        reasonSummary: String,
+        dueEpochDay: Long?,
+        dueLabel: String
     ) = withContext(Dispatchers.IO) {
         val now = System.currentTimeMillis()
         val timeLabel = SimpleDateFormat("hh:mm a", Locale.ENGLISH).format(Date(now))
@@ -279,14 +321,15 @@ class OfflineHcRepository(
             visitType = visitType,
             priority = priority,
             status = VisitStatus.PENDING,
-            scheduledDateLabel = "Today",
+            scheduledDateLabel = dueLabel,
             scheduledTimeLabel = timeLabel,
             dueOrder = if (priority == VisitPriority.URGENT) 0 else 10,
             reasonSummary = reasonSummary.ifBlank { "Field follow-up visit" },
             clinicalNotes = "",
             recordedBp = "",
             recordedTempC = "",
-            completedAtEpochMillis = null
+            completedAtEpochMillis = null,
+            dueEpochDay = dueEpochDay
         )
         database.visitTaskDao().insertVisit(newVisit)
     }
@@ -527,7 +570,8 @@ class OfflineHcRepository(
         val workerCode = database.workerProfileDao().observeWorkerProfile().firstOrNull()?.workerCode ?: "ASHA"
         val smsBody = buildString {
             append("HC05 REFERRAL [$referralId] ")
-            append("Patient: ${patientName.trim()} | ")
+            // Household ID only: SMS is unencrypted, so names stay on the phone.
+            append("Household: ${householdId.ifBlank { "not listed" }} | ")
             append("Alert: ${reason.trim()} | ")
             append("To: ${destinationFacility.trim()} | ")
             append("By: $workerCode")

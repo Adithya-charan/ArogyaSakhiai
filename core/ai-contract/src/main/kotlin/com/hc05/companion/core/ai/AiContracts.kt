@@ -80,7 +80,11 @@ class SafetyFirstAssistantPipeline(
     private val inferenceEngine: OfflineInferenceEngine,
     private val hasValidatedRetriever: Boolean = true,
     private val defaultOutOfScopeGuidance: String = "Consult the offline Protocol Library or PHC Medical Officer.",
-    private val isNonClinicalAppQuery: (AssistantQuery) -> Boolean = { false }
+    private val isNonClinicalAppQuery: (AssistantQuery) -> Boolean = { false },
+    /** Lite mode: show the matching protocol text when no model can write an answer. */
+    private val protocolTextFallback: Boolean = false,
+    /** Battery saver: true skips the model even when it is ready. */
+    private val isModelPaused: () -> Boolean = { false }
 ) : AssistantGateway {
 
     override val engineStatus: Flow<AssistantEngineStatus> =
@@ -97,6 +101,9 @@ class SafetyFirstAssistantPipeline(
         preCheckOrNull(query)?.let { return it }
 
         val availability = inferenceEngine.availability.value
+        if (protocolTextFallback && (availability != ModelAvailability.READY || isModelPaused())) {
+            return protocolTextResponse(query)
+        }
         if (availability != ModelAvailability.READY) {
             return engineUnavailableResponse(availability)
         }
@@ -118,11 +125,7 @@ class SafetyFirstAssistantPipeline(
             val result = inferenceEngine.generateGroundedResponse(
                 InferenceRequest(query = query, retrievedChunks = assessment.chunks)
             )
-            AssistantResponse.ProtocolAnswer(
-                answerText = result.answerText,
-                citations = result.usedCitations,
-                clinicalNotice = result.confidenceNote
-            )
+            checkedAnswer(query, result, assessment)
         } catch (ce: CancellationException) {
             throw ce
         } catch (t: Throwable) {
@@ -137,6 +140,10 @@ class SafetyFirstAssistantPipeline(
         }
 
         val availability = inferenceEngine.availability.value
+        if (protocolTextFallback && (availability != ModelAvailability.READY || isModelPaused())) {
+            emit(AssistantStreamEvent.FinalResponse(protocolTextResponse(query)))
+            return@flow
+        }
         if (availability != ModelAvailability.READY) {
             emit(AssistantStreamEvent.FinalResponse(engineUnavailableResponse(availability)))
             return@flow
@@ -171,11 +178,7 @@ class SafetyFirstAssistantPipeline(
                     is InferenceStreamEvent.Completed -> {
                         emit(
                             AssistantStreamEvent.FinalResponse(
-                                AssistantResponse.ProtocolAnswer(
-                                    answerText = event.result.answerText,
-                                    citations = event.result.usedCitations,
-                                    clinicalNotice = event.result.confidenceNote
-                                )
+                                checkedAnswer(query, event.result, assessment)
                             )
                         )
                     }
@@ -204,7 +207,8 @@ class SafetyFirstAssistantPipeline(
             is SafetyPreCheckResult.OutOfScope -> AssistantResponse.OutOfScopeRefusal(
                 reason = preCheck.reason,
                 guidance = preCheck.guidance ?: defaultOutOfScopeGuidance,
-                suggestedProtocolId = preCheck.suggestedProtocolId
+                suggestedProtocolId = preCheck.suggestedProtocolId,
+                category = preCheck.category
             )
             is SafetyPreCheckResult.ClarificationNeeded -> AssistantResponse.Clarification(
                 question = preCheck.prompt,
@@ -213,6 +217,53 @@ class SafetyFirstAssistantPipeline(
             SafetyPreCheckResult.SafeToProceed -> null
         }
     }
+
+    private suspend fun protocolTextResponse(query: AssistantQuery): AssistantResponse {
+        val assessment = retriever.retrieveWithAssessment(query)
+        val best = assessment.chunks.firstOrNull()
+        if (!assessment.hasSufficientEvidence || best == null) {
+            return AssistantResponse.OutOfScopeRefusal(
+                reason = assessment.failureReason ?: "This isn't in the protocol book.",
+                guidance = defaultOutOfScopeGuidance
+            )
+        }
+        return protocolText(query, best)
+    }
+
+    private suspend fun protocolText(
+        query: AssistantQuery,
+        chunk: RetrievedProtocolChunk
+    ): AssistantResponse.ProtocolAnswer = AssistantResponse.ProtocolAnswer(
+        answerText = chunk.citation.excerpt,
+        citations = listOf(chunk.citation),
+        fromProtocolTextOnly = true,
+        mentionsDangerSign = namesDangerSign(chunk.citation.excerpt, query.languageCode)
+    )
+
+    /**
+     * Checks a model answer after it is written. The engines return no citations when they reject
+     * an answer (made-up dose, source or diagnosis); the protocol text is shown instead.
+     */
+    private suspend fun checkedAnswer(
+        query: AssistantQuery,
+        result: InferenceResult,
+        assessment: RetrievalAssessment
+    ): AssistantResponse.ProtocolAnswer {
+        val best = assessment.chunks.firstOrNull()
+        if (protocolTextFallback && best != null && result.usedCitations.isEmpty()) {
+            return protocolText(query, best)
+        }
+        return AssistantResponse.ProtocolAnswer(
+            answerText = result.answerText,
+            citations = result.usedCitations,
+            clinicalNotice = result.confidenceNote,
+            mentionsDangerSign = namesDangerSign(result.answerText, query.languageCode)
+        )
+    }
+
+    private suspend fun namesDangerSign(text: String, languageCode: String): Boolean =
+        safetyEngine.evaluatePreInference(AssistantQuery(rawText = text, languageCode = languageCode)) is
+            SafetyPreCheckResult.EmergencyEscalation
 
     private fun engineUnavailableResponse(
         availability: ModelAvailability,

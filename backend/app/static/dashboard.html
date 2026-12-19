@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AarogyaMitra ANM hub</title>
+<style>
+:root{--ink:#16313d;--mut:#5b7480;--bg:#f4f8fa;--card:#fff;--line:#d5e2e8;--pri:#0b4f6c;--ok:#1b7f4b;--warn:#a85d00;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--pri);color:#fff;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}header h1{font-size:18px;margin:0;flex:1}
+main{max-width:1100px;margin:0 auto;padding:14px}nav{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 14px}
+nav button,.btn{border:1px solid var(--pri);background:#fff;color:var(--pri);padding:8px 12px;border-radius:8px;font:inherit;cursor:pointer;min-height:40px}
+nav button[aria-current=true],.btn.pri{background:var(--pri);color:#fff}.btn.bad{border-color:var(--bad);color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card b{display:block;font-size:26px}.card span{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#eaf2f6;font-size:13px}.wrap{overflow-x:auto}.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;font-weight:600;border:1px solid}
+.ACCEPTED,.REVIEWED,.ACTIVE{color:var(--ok);border-color:var(--ok)}.PARTIAL,.PENDING{color:var(--warn);border-color:var(--warn)}.REJECTED,.DISABLED{color:var(--bad);border-color:var(--bad)}
+input,select,textarea{font:inherit;padding:8px;border:1px solid var(--line);border-radius:8px}:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+#msg{margin:8px 0;min-height:1.4em;font-weight:600}.hide{display:none}h2{margin:16px 0 8px;font-size:17px}
+@media(max-width:640px){th,td{padding:6px}}
+</style></head><body>
+<header><h1>AarogyaMitra · ANM hub dashboard</h1>
+<label>Mandal <select id="org" aria-label="Mandal"></select></label><button class="btn" id="out">Lock</button></header>
+<main>
+<section id="login"><div class="card" style="max-width:420px"><h2 style="margin-top:0">Operator sign-in</h2>
+<p>Enter the hub admin key. It stays in this browser tab only and is cleared when you close it or press Lock.</p>
+<label for="key">Admin key</label><br><input id="key" type="password" autocomplete="off" style="width:100%"><p><button class="btn pri" id="go">Open dashboard</button></p></div></section>
+<section id="app" class="hide"><nav role="tablist" aria-label="Sections"></nav><div id="msg" role="status" aria-live="polite"></div><div id="view"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),H=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v)}for(const c of k.flat())e.append(c instanceof Node?c:document.createTextNode(c??''));return e};
+let key=sessionStorage.getItem('hubkey')||'',org='',tab='summary';
+async function api(path,opt={}){const u=new URL(path,location.origin);if(org&&!u.searchParams.has('org')&&path!=='/v1/dashboard/organisations')u.searchParams.set('org',org);
+ const r=await fetch(u,{...opt,headers:{'X-Admin-Key':key,'Content-Type':'application/json'}});if(r.status===401){lock();throw new Error('Invalid admin key')}
+ if(!r.ok){let d='';try{d=(await r.json()).detail}catch{}throw new Error(typeof d==='string'?d:'Request failed ('+r.status+')')}return r.json()}
+const say=(t,bad)=>{const m=$('#msg');m.textContent=t||'';m.style.color=bad?'var(--bad)':'var(--ok)'};
+function lock(){sessionStorage.removeItem('hubkey');key='';$('#app').classList.add('hide');$('#login').classList.remove('hide')}
+const TABS=[['summary','Overview'],['submissions','Shift submissions'],['workers','ASHAs and devices'],['conflicts','Conflicts'],['audit','Audit trail']];
+const pill=s=>H('span',{class:'pill '+s},s.replace('_',' '));
+const table=(cols,rows)=>H('div',{class:'wrap'},H('table',{},H('thead',{},H('tr',{},cols.map(c=>H('th',{scope:'col'},c)))),H('tbody',{},rows.length?rows:[H('tr',{},H('td',{colspan:cols.length},'Nothing to show yet.'))])));
+const when=s=>s?new Date(s).toLocaleString():'—';
+async function show(){say('');for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-current',b.dataset.t===tab);const v=$('#view');v.replaceChildren(H('p',{},'Loading…'));
+ try{const el=await VIEWS[tab]();v.replaceChildren(el)}catch(e){v.replaceChildren();say(e.message,true)}}
+const VIEWS={
+ async summary(){const s=await api('/v1/dashboard/summary'),c=(n,l)=>H('div',{class:'card'},H('b',{},String(n)),H('span',{},l));
+  return H('div',{},H('h2',{},s.mandal.name),H('div',{class:'grid'},c(s.workers.asha,'ASHAs'),c(s.workers.anm,'ANMs'),c(s.workers.devices,'Active devices'),c(s.records.households,'Households'),c(s.records.members,'Members'),c(s.records.visits,'Visits'),c(s.records.appointments,'Appointments'),c(s.records.referrals,'Referrals'),c(s.records.emergencies,'Emergencies'),c(s.high_risk_households,'High-risk households')),
+  H('h2',{},'Shift submissions'),H('div',{class:'grid'},c(s.submissions.total,'Received'),c(s.submissions.accepted,'Accepted'),c(s.submissions.partial,'Partly accepted'),c(s.submissions.rejected,'Rejected'),c(s.submissions.pending_review,'Waiting for review'),c(s.conflicts_open,'Open conflicts')),
+  H('p',{},'Figures are read live from the hub database. Updated '+when(s.generated_at)+'.'))},
+ async submissions(){const d=await api('/v1/dashboard/submissions');return H('div',{},H('h2',{},'Shift submissions'),table(['Received','Shift','ASHA','Result','Records','Review','Note',''],d.submissions.map(s=>H('tr',{},H('td',{},when(s.received_at)),H('td',{},s.shift_date),H('td',{},s.worker),H('td',{},pill(s.status)),
+   H('td',{},`${s.ops_applied} applied · ${s.ops_duplicate} duplicate · ${s.ops_conflict} conflict · ${s.ops_rejected} rejected (of ${s.ops_total})`),H('td',{},pill(s.review_status)),H('td',{},s.note||'—'),
+   H('td',{},s.review_status==='PENDING'?H('button',{class:'btn',onclick:async()=>{const n=prompt('Review note (no patient names or details):','');if(n===null)return;try{await api('/v1/dashboard/submissions/'+s.id+'/review',{method:'POST',body:JSON.stringify({note:n})});say('Marked reviewed');show()}catch(e){say(e.message,true)}}},'Mark reviewed'):'')))))},
+ async workers(){const d=await api('/v1/dashboard/workers');const act=(w,a,label,cls='')=>H('button',{class:'btn '+cls,onclick:async()=>{if(!confirm(label+' '+w.worker_code+'?'))return;try{await api('/v1/dashboard/workers/'+encodeURIComponent(w.worker_code),{method:'POST',body:JSON.stringify({action:a})});say('Done');show()}catch(e){say(e.message,true)}}},label);
+  return H('div',{},H('h2',{},'Health workers'),table(['Worker','Role','Status','Devices','Submissions','Last submission','Actions'],d.workers.map(w=>H('tr',{},H('td',{},w.worker_code+(w.name?' · '+w.name:'')),H('td',{},w.role),H('td',{},pill(w.status)),
+   H('td',{},w.devices.length?w.devices.map(x=>x.device_id+(x.revoked?' (revoked)':'')).join(', '):'none'),H('td',{},String(w.submissions)),H('td',{},when(w.last_submission)),
+   H('td',{},w.status==='ACTIVE'?act(w,'disable','Disable','bad'):act(w,'enable','Enable'),' ',act(w,'revoke_devices','Revoke devices','bad'))))),H('p',{},'New phones are added with a one-time enrolment code from the hub operator.'))},
+ async conflicts(){const d=await api('/v1/dashboard/conflicts');return H('div',{},H('h2',{},'Conflicting versions'),H('p',{},'Both versions are kept. Nothing is overwritten silently.'),table(['Detected','Record type','Record','Versions','State'],d.conflicts.map(c=>H('tr',{},H('td',{},when(c.detected_at)),H('td',{},c.entity_type),H('td',{},c.entity_id),H('td',{},String(c.versions)),H('td',{},c.resolved?'Resolved':'Open')))))},
+ async audit(){const d=await api('/v1/dashboard/audit');return H('div',{},H('h2',{},'Audit trail'),table(['#','When','Who','Action','Subject'],d.audit.map(a=>H('tr',{},H('td',{},String(a.seq)),H('td',{},when(a.at)),H('td',{},a.actor),H('td',{},a.action),H('td',{},a.subject)))))}};
+async function start(){try{const o=await api('/v1/dashboard/organisations');const sel=$('#org');sel.replaceChildren(...o.organisations.map(x=>H('option',{value:x.code},x.code+' · '+x.name)));org=sel.value;
+ $('#login').classList.add('hide');$('#app').classList.remove('hide');const n=$('nav');n.replaceChildren(...TABS.map(([t,l])=>H('button',{'data-t':t,role:'tab',onclick:()=>{tab=t;show()}},l)));show()}catch(e){say(e.message,true);$('#login').classList.remove('hide')}}
+$('#go').onclick=()=>{key=$('#key').value;$('#key').value='';sessionStorage.setItem('hubkey',key);start()};$('#out').onclick=lock;$('#org').onchange=e=>{org=e.target.value;show()};
+if(key)start();
+</script></body></html>

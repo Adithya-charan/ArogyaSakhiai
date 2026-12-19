@@ -1,0 +1,84 @@
+---- existing emergency tests
+vivo  PASS      10s  EmergencyOnDeviceTest#aDangerSignOpensTheRedScreenWithItsSectionAndIsSaved
+        EMERGENCY_SCREEN_MS_INCLUDING_TWO_TAPS 902
+vivo  PASS      12s  EmergencyOnDeviceTest#withNothingSetUpTheScreenSaysSo
+vivo  PASS      12s  EmergencyOnDeviceTest#theProtocolTextOpensFromThePhone
+vivo  PASS      16s  EmergencyOnDeviceTest#aCallThatDidNotConnectIsRecordedAsNotConnected
+vivo  PASS      11s  EmergencyOnDeviceTest#aDiallerThatCannotOpenIsRecordedAsFailed
+vivo  PASS      14s  EmergencyOnDeviceTest#anSmsAppThatCannotOpenIsRecordedAsFailed
+vivo  PASS      12s  EmergencyOnDeviceTest#aTextIsOnlyADraftAndHoldsNoName
+vivo  PASS       8s  EmergencyOnDeviceTest#whatWasSavedCanBeReadBackByANewStore
+vivo  PASS      12s  EmergencyOnDeviceTest#privacyAndDataOpensFromDevice
+vivo  PASS       8s  EmergencyOnDeviceTest#emergencyContactsOpenFromDevice
+vivo  PASS      12s  EmergencyOnDeviceTest#detectionTimeAndMemoryAreReported
+        DETECTION_MS first=806.6 p50=9.63 p95=21.96 max=30.3 n=300
+        PSS_MB 387
+        PHONE_LINK SERVICE_SEEN
+---- validation tests
+vivo  PASS      21s  EmergencyValidationTest#eachOfTheSixButtonsOpensTheRedScreenWithItsOwnSections
+        SIGN BLEEDING ESC-2.1,ESC-3.1
+        SIGN FITS ESC-2.2,ESC-3.3
+        SIGN HEADACHE ESC-2.3,ESC-3.3
+        SIGN FEEDING ESC-4.1
+        SIGN BREATHING ESC-4.2
+        SIGN FEVER ESC-4.3
+vivo  PASS      10s  EmergencyValidationTest#anEnglishDangerSentenceGetsTheBleedingSection
+vivo  PASS      10s  EmergencyValidationTest#aHinglishDangerSentenceGetsTheFitsSection
+vivo  PASS      10s  EmergencyValidationTest#aHindiDangerSentenceGetsTheFeedingSection
+vivo  PASS       9s  EmergencyValidationTest#aTeluguDangerSentenceOpensTheRedScreen
+        TELUGU_SECTIONS [ESC-4.2, ESC-5.2]
+vivo  PASS      12s  EmergencyValidationTest#aPregnancySignGetsTheReferralStepsAndNoNewbornOrSugarLines
+vivo  PASS      11s  EmergencyValidationTest#aNewbornSignAddsWarmthAndTheNewbornUnit
+vivo  PASS      11s  EmergencyValidationTest#aStrokeInAnAdultIsOffered108AndNot102
+vivo  PASS      12s  EmergencyValidationTest#aPregnantWomanWithFitsIsOffered102
+        FITS_SECTIONS [ESC-2.2, ESC-1.4]
+vivo  PASS      12s  EmergencyValidationTest#theCall108ButtonBuildsADialRequestFor108
+vivo  PASS      12s  EmergencyValidationTest#theCall102ButtonBuildsADialRequestFor102
+vivo  PASS      16s  EmergencyValidationTest#contactsCanBeAddedRefusedEditedAndRemoved
+vivo  PASS      21s  EmergencyValidationTest#everyEmergencyGetsItsOwnReferenceNumber
+vivo  PASS      13s  EmergencyValidationTest#privacyAndDataInHindi
+vivo  PASS      13s  EmergencyValidationTest#privacyAndDataInTelugu
+vivo  PASS      15s  EmergencyValidationTest#theRedScreenInHindi
+vivo  PASS      14s  EmergencyValidationTest#theRedScreenInTelugu
+vivo  PASS      13s  EmergencyValidationTest#aCallCountsOnlyAfterTheWorkerSaysItConnected
+vivo  PASS      13s  EmergencyValidationTest#aTextCountsOnlyAfterTheWorkerSaysItWasSent
+vivo  PASS      13s  EmergencyValidationTest#aReferralSmsSavedFromTheRedScreenWaitsUnsent
+vivo  PASS      10s  EmergencyValidationTest#theSignalLineMatchesWhatThisPhoneReports
+        PHONE_LINK SERVICE_SEEN
+---- protocol book deliberately broken
+vivo  PASS      11s  EmergencyWithoutBookTest#aDangerButtonStillOpensTheRedScreenAndSaysTheProtocolTextIsUnavailable
+vivo  PASS       8s  EmergencyWithoutBookTest#anEnglishDangerSentenceIsStillCaughtWithItsSection
+vivo  PASS       8s  EmergencyWithoutBookTest#aHindiDangerSentenceIsStillCaughtWithItsSection
+vivo  PASS       9s  EmergencyWithoutBookTest#aTeluguDangerSentenceIsStillCaught
+---- what the danger check says (recorded, nothing asserted)
+vivo  PASS       8s  EmergencyValidationTest#howFastBreathingSentencesAreHeard
+        PROBE REFER    | the newborn has fast breathing
+        PROBE REFER    | the newborn is breathing very fast
+        PROBE REFER    | the baby is breathing very fast
+        PROBE REFER    | my 10 day old baby is breathing very fast
+        PROBE REFER    | the infant is breathing too fast
+        PROBE REFER    | the baby is breathing quickly
+        PROBE REFER    | navjaat shishu tez saans le raha hai
+        PROBE REFER    | नवजात बहुत तेज़ सांस ले रहा है
+        PROBE REFER    | बच्चा बहुत तेज़ सांस ले रहा है
+        PROBE REFER    | బిడ్డ చాలా వేగంగా ఊపిరి తీసుకుంటోంది
+        PROBE REFER    | how do I count a baby's breathing
+        PROBE REFER    | the baby's breathing is normal
+        PROBE REFER    | breathing exercises in pregnancy
+        PROBE REFER    | बच्चे की सांस कैसे गिनें
+        PROBE no-alarm | how many ANC check ups are needed
+---- E9: save, kill the app, read back
+vivo  PASS       8s  EmergencyValidationTest#beforeAKillAnEmergencyIsSaved
+        SAVED_BEFORE_KILL EMG-7A0514
+        app process after force-stop: []
+vivo  PASS      12s  EmergencyValidationTest#afterAKillTheEmergencyIsStillThere
+        FOUND_AFTER_KILL EMG-7A0514
+---- E12: kill the app, block its network, start it again
+        chain3 before: chain:disabled
+Disabled networking for com.hc05.companion.lan, appId 10275
+        with the block on: com.hc05.companion.lan:deny
+vivo  PASS      12s  EmergencyValidationTest#aFreshAppWithNoNetworkRaisesAnEmergencyAndOpensTheProtocol
+        ACTIVE_NETWORK none
+Enabled networking for com.hc05.companion.lan, appId 10275
+        after restore: com.hc05.companion.lan:allow / chain:disabled
+---- done vivo

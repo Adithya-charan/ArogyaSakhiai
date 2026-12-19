@@ -88,7 +88,8 @@ fun VisitTaskEntity.toModel(): VisitTask = VisitTask(
     clinicalNotes = clinicalNotes,
     recordedBp = recordedBp,
     recordedTempC = recordedTempC,
-    completedAtEpochMillis = completedAtEpochMillis
+    completedAtEpochMillis = completedAtEpochMillis,
+    dueEpochDay = dueEpochDay
 )
 
 fun AppointmentEntity.toModel(): AppointmentItem = AppointmentItem(

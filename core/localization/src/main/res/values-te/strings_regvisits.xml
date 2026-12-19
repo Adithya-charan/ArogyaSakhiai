@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rv_hint_empty">ఇంకా రిజిస్టర్ దిగుమతి కాలేదు. కుటుంబ రిజిస్టర్ (CSV) దిగుమతి చేయండి; ఇది ఈ ఫోన్‌లో మాత్రమే ఉంటుంది.</string>
+    <string name="rv_planning">సందర్శనలను ప్లాన్ చేస్తోంది...</string>
+    <string name="rv_summary">%3$s కోసం %1$s సభ్యులు, %2$s అంశాలు</string>
+    <string name="rv_not_register">ఈ ఫైల్ కుటుంబ రిజిస్టర్ కాదు (member_id, dob ... కాలమ్‌లు లేవు).</string>
+    <string name="rv_title">రోజువారీ సందర్శన జాబితా</string>
+    <string name="rv_import">కుటుంబ రిజిస్టర్ (CSV) దిగుమతి చేయండి</string>
+    <string name="rv_today">ఈ రోజు</string>
+    <string name="rv_h5_date">26 అక్టోబర్ 2026 (H5 సూచన)</string>
+    <string name="rv_list_date">జాబితా తేదీ: %1$s</string>
+    <string name="rv_people">%1$s మందిని కలవాలి</string>
+    <string name="rv_counts">గడువు మీరినవి %1$s  |  ఈ రోజు %2$s  |  ఈ వారం %3$s</string>
+    <string name="rv_p1">ముందుగా కలవండి: అధిక ప్రమాదం</string>
+    <string name="rv_p2">ఇప్పుడు గడువు లేదా గడువు మీరినవి</string>
+    <string name="rv_p3">ఈ వారం రాబోయేవి</string>
+    <string name="rv_high_risk">అధిక ప్రమాదం (VIS-5.1): %1$s</string>
+    <string name="rv_item_line">%1$s  ·  P%2$s  ·  నియమం %3$s</string>
+</resources>

@@ -22,7 +22,9 @@ enum class HouseholdFilter {
     ALL,
     HIGH_RISK,
     ANC,
-    INFANT
+    INFANT,
+    HYPERTENSION,
+    DIABETES
 }
 
 @Immutable
@@ -44,14 +46,20 @@ class HouseholdsViewModel(
     val uiState: StateFlow<HouseholdsUiState> = combine(
         repository.observeHouseholds(),
         selectedFilter,
-        searchQuery
-    ) { all, filter, query ->
+        searchQuery,
+        repository.observeMembers()
+    ) { all, filter, query, members ->
+        fun familiesWith(condition: String) = members
+            .filter { it.chronicConditions.contains(condition, ignoreCase = true) }
+            .mapTo(HashSet()) { it.householdId }
         val trimmed = query.trim().lowercase()
         val byFilter = when (filter) {
             HouseholdFilter.ALL -> all
             HouseholdFilter.HIGH_RISK -> all.filter { it.riskLevel == RiskLevel.HIGH }
             HouseholdFilter.ANC -> all.filter { it.hasPregnantMember }
             HouseholdFilter.INFANT -> all.filter { it.hasInfantMember }
+            HouseholdFilter.HYPERTENSION -> familiesWith("hypertension").let { ids -> all.filter { it.id in ids } }
+            HouseholdFilter.DIABETES -> familiesWith("diabetes").let { ids -> all.filter { it.id in ids } }
         }
         val searched = if (trimmed.isEmpty()) {
             byFilter

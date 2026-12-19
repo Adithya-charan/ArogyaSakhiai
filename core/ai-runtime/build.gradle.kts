@@ -17,6 +17,7 @@ kotlin {
 
 dependencies {
     implementation(project(":core:ai-contract"))
+    api(project(":core:h5-engine"))
     implementation(libs.kotlinx.coroutines.core)
     testImplementation(libs.junit)
 }

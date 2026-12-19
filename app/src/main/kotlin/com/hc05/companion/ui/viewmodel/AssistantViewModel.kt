@@ -22,6 +22,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
@@ -31,6 +33,25 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import java.util.UUID
+
+/**
+ * If answering fails, the worker still needs a screen with "call" and "check danger signs" on it.
+ * Cancellation is not a failure and passes through untouched.
+ */
+internal fun Flow<AssistantStreamEvent>.orUnavailable(): Flow<AssistantStreamEvent> = catch { error ->
+    if (error is CancellationException || error !is Exception) throw error
+    emit(
+        AssistantStreamEvent.FinalResponse(
+            AssistantResponse.EngineUnavailable(
+                status = AssistantEngineStatus(
+                    safetyEngineConnected = false,
+                    retrieverConnected = false,
+                    modelAvailability = ModelAvailability.ERROR
+                )
+            )
+        )
+    )
+}
 
 @Immutable
 data class AssistantChatEntry(
@@ -56,7 +77,9 @@ data class AssistantUiState(
     val debugConfig: OllamaConfig? = null,
     val isDebugProviderConfigurable: Boolean = false,
     val modelInstallState: ModelInstallState = ModelInstallState.NotInstalled,
-    val isStandaloneNativeReady: Boolean = false
+    val isStandaloneNativeReady: Boolean = false,
+    /** Wall-clock time of the most recent answer, for the Device screen. */
+    val lastAnswerMillis: Long? = null
 )
 
 class AssistantViewModel(
@@ -66,12 +89,14 @@ class AssistantViewModel(
     private val localModelInstaller: LocalModelInstaller? = null
 ) : ViewModel() {
 
-    private val devGateway: DevAssistantGateway? = assistantGateway as? DevAssistantGateway
+    private val devGateway: DevAssistantGateway? =
+        ((assistantGateway as? com.hc05.companion.core.ai.runtime.H5AssistantGateway)?.delegate ?: assistantGateway) as? DevAssistantGateway
     private val draft = MutableStateFlow("")
     private val messages = MutableStateFlow<List<AssistantChatEntry>>(emptyList())
     private val isProcessing = MutableStateFlow(false)
     private val debugConfig = MutableStateFlow(devGateway?.currentConfig())
     private var activeQueryJob: Job? = null
+    private val lastAnswerMillis = MutableStateFlow<Long?>(null)
 
     private val installStateFlow = localModelInstaller?.installState
         ?: flowOf(ModelInstallState.NotInstalled)
@@ -83,7 +108,8 @@ class AssistantViewModel(
         assistantGateway.engineStatus,
         isProcessing,
         debugConfig,
-        installStateFlow
+        installStateFlow,
+        lastAnswerMillis
     ) { values ->
         val messageList = values[0] as List<AssistantChatEntry>
         val draftText = values[1] as String
@@ -102,7 +128,8 @@ class AssistantViewModel(
             debugConfig = cfg,
             isDebugProviderConfigurable = BuildConfig.OLLAMA_DEV_ENABLED && devGateway != null,
             modelInstallState = installState,
-            isStandaloneNativeReady = nativeReady
+            isStandaloneNativeReady = nativeReady,
+            lastAnswerMillis = values[6] as Long?
         )
     }.stateIn(
         scope = viewModelScope,
@@ -135,6 +162,7 @@ class AssistantViewModel(
         }
 
         val streamingId = "A-${UUID.randomUUID().toString().take(8)}"
+        val startedAtNanos = System.nanoTime()
         var lastUiEmitMs = 0L
 
         val currentJob = viewModelScope.launch {
@@ -145,7 +173,7 @@ class AssistantViewModel(
                         rawText = cleanText,
                         languageCode = languageManager.currentLanguage.value.code
                     )
-                ).collect { event ->
+                ).orUnavailable().collect { event ->
                     when (event) {
                         is AssistantStreamEvent.PartialAnswer -> {
                             val nowMs = System.currentTimeMillis()
@@ -160,6 +188,7 @@ class AssistantViewModel(
                             )
                         }
                         is AssistantStreamEvent.FinalResponse -> {
+                            lastAnswerMillis.value = (System.nanoTime() - startedAtNanos) / 1_000_000L
                             val finalResponse = applyForcedProtocolFallback(event.response, forcedProtocolId)
                             finalizeStreamingEntry(
                                 entryId = streamingId,

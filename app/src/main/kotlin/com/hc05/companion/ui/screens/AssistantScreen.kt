@@ -1,5 +1,6 @@
 package com.hc05.companion.ui.screens
 
+import com.hc05.companion.core.ai.runtime.H5AssistantGateway
 import android.content.Intent
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -237,6 +238,8 @@ fun AssistantScreen(
                                 hcString(LocR.string.assistant_subtitle_connecting)
                             uiState.engineStatus.modelAvailability == ModelAvailability.ERROR ->
                                 hcString(LocR.string.assistant_subtitle_dev_error)
+                            uiState.engineStatus.modelIdentifier == H5AssistantGateway.BOOK_ID ->
+                                hcString(LocR.string.assistant_subtitle_book)
                             else -> hcString(LocR.string.assistant_subtitle)
                         }
                         Text(
@@ -289,8 +292,10 @@ fun AssistantScreen(
                         item(key = "assistant_unavailable_empty") {
                             val isReady = uiState.engineStatus.modelAvailability == ModelAvailability.READY
                             val isError = uiState.engineStatus.modelAvailability == ModelAvailability.ERROR
+                            val bookOnly = uiState.engineStatus.modelIdentifier == H5AssistantGateway.BOOK_ID && !isReady
                             val emptyTitle = when {
                                 uiState.isStandaloneNativeReady -> hcString(LocR.string.assistant_native_empty_title)
+                                bookOnly -> hcString(LocR.string.assistant_book_empty_title)
                                 isReady -> hcString(LocR.string.assistant_dev_empty_title)
                                 else -> hcString(LocR.string.assistant_engine_status)
                             }
@@ -299,6 +304,7 @@ fun AssistantScreen(
                                     LocR.string.assistant_native_empty_desc,
                                     uiState.engineStatus.modelIdentifier ?: LocalModelCatalog.GEMMA_3_1B_IT_INT4.fileName
                                 )
+                                bookOnly -> hcString(LocR.string.assistant_book_empty_desc)
                                 isReady -> hcString(
                                     LocR.string.assistant_dev_empty_desc,
                                     uiState.engineStatus.modelIdentifier ?: OllamaConfig.DEFAULT_MODEL_ID
@@ -1103,10 +1109,12 @@ private fun AssistantChatBubble(
                                 modifier = Modifier.horizontalScroll(rememberScrollState()),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
+                                val noDialer = hcString(LocR.string.sk_em_no_dialer)
                                 Button(
                                     onClick = {
                                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                                        context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:108")))
+                                        runCatching { context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:108"))) }
+                                            .onFailure { android.widget.Toast.makeText(context, noDialer, android.widget.Toast.LENGTH_LONG).show() }
                                     },
                                     colors = ButtonDefaults.buttonColors(containerColor = HcColors.Urgent),
                                     shape = RoundedCornerShape(HcRadius.pill),

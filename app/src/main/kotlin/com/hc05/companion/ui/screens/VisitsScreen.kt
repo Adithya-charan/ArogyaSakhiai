@@ -84,6 +84,7 @@ import com.hc05.companion.core.designsystem.rememberDebouncedAction
 import com.hc05.companion.core.localization.R as LocR
 import com.hc05.companion.core.localization.hcString
 import com.hc05.companion.core.model.AppointmentCategory
+import com.hc05.companion.core.model.AppointmentDueStatus
 import com.hc05.companion.core.model.AppointmentItem
 import com.hc05.companion.core.model.Household
 import com.hc05.companion.core.model.VisitPriority
@@ -635,6 +636,16 @@ private fun CareTrackingRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
+            val dueStatus = appointment.dueStatus()
+            if (dueStatus != AppointmentDueStatus.COMPLETED) {
+                val (badgeLabel, badgeTone) = when (dueStatus) {
+                    AppointmentDueStatus.OVERDUE -> "Overdue" to BadgeTone.URGENT
+                    AppointmentDueStatus.DUE_TODAY -> "Due Today" to BadgeTone.WARNING
+                    AppointmentDueStatus.UPCOMING -> "Upcoming" to BadgeTone.NEUTRAL
+                    AppointmentDueStatus.COMPLETED -> "Done" to BadgeTone.EMERALD
+                }
+                HcStatusBadge(label = badgeLabel, tone = badgeTone, showDot = false)
+            }
         }
         OutlinedButton(
             onClick = {

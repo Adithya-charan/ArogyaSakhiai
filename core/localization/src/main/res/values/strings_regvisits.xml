@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rv_hint_empty">No register imported yet. Import the household register (CSV); it is stored on this phone only.</string>
+    <string name="rv_planning">Planning visits...</string>
+    <string name="rv_summary">%1$s members, %2$s items for %3$s</string>
+    <string name="rv_not_register">That file is not a household register (columns member_id, dob ... are missing).</string>
+    <string name="rv_title">Daily visit list</string>
+    <string name="rv_import">Import household register (CSV)</string>
+    <string name="rv_today">Today</string>
+    <string name="rv_h5_date">26 Oct 2026 (H5 reference)</string>
+    <string name="rv_list_date">List date: %1$s</string>
+    <string name="rv_people">%1$s people to see</string>
+    <string name="rv_counts">Overdue %1$s  |  Due today %2$s  |  This week %3$s</string>
+    <string name="rv_p1">See first: high risk</string>
+    <string name="rv_p2">Due now or overdue</string>
+    <string name="rv_p3">Coming this week</string>
+    <string name="rv_high_risk">High risk (VIS-5.1): %1$s</string>
+    <string name="rv_item_line">%1$s  ·  P%2$s  ·  rule %3$s</string>
+</resources>

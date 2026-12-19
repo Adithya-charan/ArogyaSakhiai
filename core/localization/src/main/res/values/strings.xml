@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">HC-05 Companion</string>
+    <string name="app_name">ArogyaSakhi AI</string>
     <string name="app_subtitle">Frontline Health-Worker Companion</string>
     <string name="splash_tagline">Care, beyond connectivity.</string>
 
@@ -145,7 +145,7 @@
     <string name="language_title">Language Settings</string>
     <string name="language_subtitle">Select your preferred field interface language. Changes apply immediately offline.</string>
     <string name="language_active_badge">Active</string>
-    <string name="language_extensible_note">Modular resource architecture supports adding regional Indian languages cleanly.</string>
+    <string name="language_extensible_note">Modular resource architecture supports adding regional Indian languages cleanly. Note: Regional translations (Telugu, Hindi) have not yet been clinically reviewed; verify critical thresholds with your PHC Medical Officer.</string>
 
     <!-- Protocol Library -->
     <string name="protocols_title">Protocol Library</string>
@@ -174,18 +174,18 @@
 
     <string name="proto_emerg_title">Emergency Obstetric &amp; Neonatal Triage</string>
     <string name="proto_emerg_sub">108/102 ambulance coordination &amp; stabilisation</string>
-    <string name="proto_emerg_body">Stabilisation steps while awaiting 108/102 transport:\n• Keep mother in left-lateral position if pregnant/postpartum\n• Maintain airway and keep patient warm\n• Do not give oral fluids if drowsy, convulsing, or unconscious\n• Carry MCP card, haemoglobin/BP record, and ASHA referral slip\n• Notify receiving PHC/CHC Staff Nurse or Medical Officer ahead of arrival.</string>
+    <string name="proto_emerg_body">While waiting for 108/102 (from ESC-1.1 and ESC-1.3):\n• Go to the nearest facility that can help\n• Tell the ANM and the Medical Officer\n• Keep a sick newborn warm, skin to skin, and keep breastfeeding if the baby can suck\n• Give nothing by mouth to anyone who is unconscious or having fits\n• Carry the MCP card or referral slip</string>
 
     <!-- Emergency Referral Sheet -->
     <string name="referral_sheet_title">Emergency Referral Shortcut</string>
     <string name="referral_call_108">Call 108 Ambulance</string>
     <string name="referral_call_102">Call 102 Maternal Transport</string>
     <string name="referral_checklist_title">Pre-Transport Checklist</string>
-    <string name="referral_checklist_items">• Carry MCP Card &amp; recent BP/Hb record\n• Keep patient warm; left-lateral position for pregnant women\n• Inform Rampur PHC duty nurse before departure</string>
+    <string name="referral_checklist_items">• Call 108 (102 for pregnant women and sick infants)\n• Go to the nearest facility that can help\n• Tell the ANM and the Medical Officer\n• Carry the MCP card or referral slip\nFrom ESC-1.1</string>
     <string name="referral_log_title">Log Local Referral Record</string>
     <string name="referral_patient_hint">Patient name</string>
     <string name="referral_reason_hint">Primary red-flag reason</string>
-    <string name="referral_facility_default">Rampur PHC / District CHC</string>
+    <string name="referral_facility_default">Nearest facility</string>
     <string name="referral_save_btn">Save Referral Locally</string>
     <string name="referral_saved_toast">Emergency referral logged locally</string>
 
@@ -263,9 +263,9 @@
     <!-- Persistent SMS Queue -->
     <string name="sms_queue_title">Persistent SMS Referral Queue</string>
     <string name="sms_queue_empty">No pending emergency referral SMS messages queued.</string>
-    <string name="sms_status_queued">Queued Offline</string>
+    <string name="sms_status_queued">Saved, not sent</string>
     <string name="sms_status_opened">Opened in SMS App</string>
-    <string name="sms_status_sent">Sent</string>
+    <string name="sms_status_sent">Marked sent by you</string>
     <string name="sms_send_btn">Send via SMS App</string>
     <string name="sms_mark_sent_btn">Mark Sent</string>
     <string name="sms_recipient_hint">PHC / Dispatch Number</string>
@@ -346,4 +346,7 @@
     <string name="model_installed_badge">Verified SHA-256 · %1$s</string>
     <string name="assistant_native_empty_title">Standalone Offline AI Ready</string>
     <string name="assistant_native_empty_desc">Running %1$s directly on Android CPU without network or laptop. Supports English, Telugu, Hindi &amp; mixed queries for non-clinical testing only.</string>
+    <string name="assistant_subtitle_book">Protocol book · works offline</string>
+    <string name="assistant_book_empty_title">Ask the protocol book</string>
+    <string name="assistant_book_empty_desc">Type or speak a question. Danger signs are checked first; answers are copied from the protocol book with section citations. No internet or AI model is needed.</string>
 </resources>

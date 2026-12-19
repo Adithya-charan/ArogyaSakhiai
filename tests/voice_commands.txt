@@ -1,0 +1,498 @@
+# Voice command dataset for Vaani, run by VoiceDatasetTest.
+#
+# "@ action key=value ..." sets what the lines below must do.
+# Utterance lines are "<set> <language> <sentence>".
+#   set:      d = development (failures may be used to improve the rules)
+#             h = held out (measured only; never tune the rules against these)
+#   language: en, hi, te, hx (Hindi mixed with English), tx (Telugu mixed with English)
+# setup: list = today's visits were just shown; fam103 = household HH-103 is open;
+#        outbox = the outbox was just opened; telugu = the app language is Telugu.
+# Written by the developer, not collected from native speakers; Hindi and Telugu need a
+# native review.
+
+@ nav.open screen=OUTBOX
+d en open the outbox
+d en take me to the referral messages
+d en can you open the outbox please
+d hi आउटबॉक्स खोलो
+d hi रेफरल वाले संदेश दिखाइए
+d te అవుట్‌బాక్స్ తెరవండి
+d te రెఫరల్ సందేశాలు చూపించు
+d hx outbox kholo
+d tx outbox open cheyyi
+h en I want to check the referrals I sent
+h hi भेजे हुए रेफरल कहां हैं
+h te నేను పంపిన రెఫరల్‌లు చూడాలి
+
+@ nav.open screen=PROFILE
+d en open my profile
+d en show my details
+d hi मेरी प्रोफाइल खोलो
+d te నా ప్రొఫైల్ చూపించు
+d hx mera profile dikhao
+d tx naa profile chupinchu
+h hi मेरी जानकारी दिखाओ
+h te నా వివరాలు చూపండి
+
+@ nav.open screen=PROTOCOLS
+d en open the protocol book
+d en I want to read the protocols
+d hi प्रोटोकॉल की किताब खोलो
+d te ప్రోటోకాల్ పుస్తకం తెరవండి
+h en show me the guidelines
+h hi गाइडलाइन दिखाओ
+h te మార్గదర్శకాలు చూపించు
+
+@ nav.open screen=CALCULATORS
+d en open the calculator
+d hi कैलकुलेटर खोलो
+d te కాలిక్యులేటర్ తెరవండి
+d tx calculator open cheyyi
+h en I need to do a calculation
+h hi मुझे हिसाब लगाना है
+
+@ nav.open screen=DEVICE
+d en open settings
+d en go to device health
+d hi सेटिंग खोलो
+d te సెట్టింగులు తెరవండి
+d hx settings kholo
+h en how is my phone doing on storage
+h te ఫోన్ స్టోరేజ్ చూపించు
+
+@ nav.open screen=HOME
+d en go home
+d en take me to the main screen
+d hi होम पर जाओ
+d hi मुख्य स्क्रीन खोलो
+d te హోమ్‌కి వెళ్ళు
+d tx home ki vellu
+h en back to the start
+h te మొదటి స్క్రీన్‌కి వెళ్ళు
+
+@ nav.open screen=LEARN
+d en open the learning section
+d en I want to practise
+d hi अभ्यास वाला भाग खोलो
+d te నేర్చుకునే విభాగం తెరవండి
+h en open training
+h hi मुझे कुछ सीखना है
+h te నాకు అభ్యాసం కావాలి
+
+@ nav.open screen=TODAY
+d en show today's visits
+d en take me to today's work
+d hi आज की विजिट दिखाओ
+d te ఈ రోజు విజిట్‌లు చూపించు
+d hx aaj ke visits dikhao
+d tx ee roju visits chupinchu
+h en what is on my list today
+h hi आज किसके घर जाना है
+h te ఈ రోజు ఎవరిని కలవాలి
+
+@ nav.open screen=FAMILIES
+d en open the household register
+d en show the families
+d hi परिवार रजिस्टर खोलो
+d te కుటుంబాల జాబితా చూపించు
+d hx parivar register dikhao
+d tx family register open cheyyi
+h hi सभी घरों की सूची दिखाओ
+h te ఇళ్ల జాబితా తెరవండి
+
+@ nav.open screen=ASK
+d en I want to ask a question
+d hi मुझे एक सवाल पूछना है
+d te నాకు ఒక ప్రశ్న అడగాలి
+h en let me ask Sakhi something
+
+@ nav.open screen=LANGUAGE
+d en open language settings
+d hi भाषा की सेटिंग खोलो
+d te భాష సెట్టింగ్ తెరవండి
+
+@ list.filter filter=OVERDUE
+d en show overdue visits
+d en show only the overdue ones
+d hi छूटी हुई विजिट दिखाओ
+d te గడువు దాటిన విజిట్‌లు చూపించు
+d hx overdue visits dikhao
+d tx overdue visits chupinchu
+h en which visits did I miss
+h hi जो विजिट रह गई थी वो दिखाओ
+h te మిస్ అయిన విజిట్‌లు చూపండి
+
+@ list.filter filter=PREGNANCY
+d en show pregnant women
+d en list the antenatal cases
+d hi गर्भवती महिलाएं दिखाओ
+d te గర్భిణీ స్త్రీలను చూపించు
+d hx pregnancy wale visits dikhao
+h en pregnant ladies please
+h te గర్భంతో ఉన్నవారిని చూపించు
+
+@ list.filter filter=NEWBORN
+d en show the newborns
+d hi नवजात बच्चे दिखाओ
+d te నవజాత శిశువులను చూపించు
+h en show new babies
+h te చంటి పిల్లలను చూపించు
+
+@ list.filter filter=IMMUNISATION
+d en show vaccine visits
+d hi टीकाकरण वाली विजिट दिखाओ
+d te టీకా విజిట్‌లు చూపించు
+d hx vaccination visits dikhao
+h en who needs vaccination
+h hi किसे टीका लगना है
+
+@ list.filter filter=HYPERTENSION
+d en show BP patients
+d hi बीपी वाले मरीज दिखाओ
+d te బీపీ ఉన్న వాళ్ళని చూపించు
+d tx BP patients chupinchu
+h en list people with high blood pressure
+h hi हाई ब्लड प्रेशर वाले लोग दिखाओ
+
+@ list.filter filter=DIABETES
+d en show diabetic families
+d hi शुगर वाले परिवार दिखाओ
+d te షుగర్ ఉన్న కుటుంబాలు చూపించు
+h en who has sugar
+h te మధుమేహం ఉన్నవారిని చూపించు
+
+@ list.filter filter=URGENT
+d en show urgent visits
+d en show the high priority ones
+d hi जरूरी विजिट दिखाओ
+d te అత్యవసర విజిట్‌లు చూపించు
+h en which visits cannot wait
+h te ముఖ్యమైన విజిట్‌లు చూపించు
+
+@ list.filter filter=PENDING
+d en show pending visits
+d hi बाकी विजिट दिखाओ
+d te మిగిలిన విజిట్‌లు చూపించు
+h en what is left for today
+h hi अभी कौन सी विजिट बची है
+
+@ list.filter filter=COMPLETED
+d en show completed visits
+d hi पूरी हुई विजिट दिखाओ
+d te పూర్తయిన విజిట్‌లు చూపించు
+h en which ones have I finished
+h te అయిపోయిన విజిట్‌లు చూపించు
+
+@ list.filter filter=ALL setup=list
+d en show all
+d en show all visits
+d hi सब दिखाओ
+d te అన్నీ చూపించు
+h en remove the filter
+h hi पूरी सूची दिखाओ
+
+@ list.openItem family=HH-102 setup=list
+d en open the second one
+d en open the second record
+d hi दूसरा वाला खोलो
+d te రెండవది తెరవండి
+d hx second wala kholo
+d tx second one open cheyyi
+h en go to number two on the list
+h hi नंबर दो वाली खोलिए
+h te రెండో దాన్ని చూపించు
+
+@ list.openItem family=HH-103 setup=list
+d en show me the third visit
+d hi तीसरी विजिट खोलिए
+d te మూడో విజిట్ ఓపెన్ చేయి
+
+@ list.openItem family=HH-104 setup=list
+d en open the last one
+d hi आखिरी वाला खोलो
+d te చివరిది తెరవండి
+
+@ households.search family=HH-103
+d en open lakshmi family
+d en find Lakshmi's house
+d en household 103
+d hi लक्ष्मी का परिवार खोलो
+d hi घर 103 खोलो
+d te లక్ష్మి కుటుంబం తెరవండి
+d te కుటుంబం 103 చూపించు
+d hx lakshmi ka ghar dikhao
+d tx lakshmi family open cheyyi
+h en pull up the Lakshmi household
+h hi लक्ष्मी के घर ले चलो
+h te లక్ష్మి వాళ్ళ ఇల్లు చూపించు
+
+@ households.search family=HH-104
+d en search for Venkatesh
+d hi वेंकटेश को खोजो
+d te వెంకటేష్ కోసం వెతుకు
+h en where does Swathi live
+h hi स्वाति का घर कहां है
+
+@ households.search family=HH-102
+d en find Anitha
+d hi अनीता को ढूंढो
+d te అనిత ఇల్లు చూపించు
+h en open Suresh Reddy
+
+@ nav.back screen=HOME setup=outbox
+d en go back
+d en back
+d en take me back please
+d hi वापस जाओ
+d hi पीछे चलो
+d te వెనక్కి వెళ్ళు
+d te వెనక్కి
+d hx peeche jao
+d tx back ki vellu
+h en return to the previous page
+h hi पिछली स्क्रीन पर लौटो
+h te ముందు పేజీకి వెళ్ళు
+
+@ list.count count=3
+d en how many visits today
+d hi आज कितनी विजिट बाकी हैं
+d te ఈ రోజు ఎన్ని విజిట్‌లు ఉన్నాయి
+d hx aaj kitne visits baaki hai
+d tx ee roju enni visits unnayi
+h en what is the number of visits left
+h hi आज कुल कितने घर जाना है
+h te ఇంకా ఎన్ని భేటీలు మిగిలాయి
+
+@ list.count count=2
+d en how many pregnant women are there
+d hi कितनी गर्भवती महिलाएं हैं
+d te ఎంత మంది గర్భిణీలు ఉన్నారు
+h en count the pregnancies
+
+@ list.count count=4
+d en how many families do I have
+d hi कितने परिवार हैं
+d te ఎన్ని కుటుంబాలు ఉన్నాయి
+
+@ visit.complete who=Kavitha_Yadav
+d en mark Kavitha's visit as done
+d en Kavitha's visit is complete
+d en I finished the visit for Kavitha
+d en complete Kavitha's visit
+d en can you mark Kavitha's visit done
+d hi कविता की विजिट पूरी करो
+d hi कविता की विजिट हो गई
+d te కవిత విజిట్ పూర్తి చేయండి
+d te కవిత విజిట్ అయిపోయింది
+d hx Kavitha ki visit complete karo
+d tx Kavitha visit complete cheyyi
+h en I am done at Kavitha's
+h en please close the visit for Kavitha
+h hi कविता के यहां काम खत्म हो गया
+h te కవిత దగ్గర పని పూర్తయింది
+h hx Kavitha wali visit ho gayi hai
+
+@ visit.complete who=Diya_Kumari setup=fam103
+d en mark this visit done
+d hi यह विजिट पूरी करो
+d te ఈ విజిట్ పూర్తి చేయి
+h en this one is finished
+
+@ visit.record bp=130/85 who=Diya_Kumari setup=fam103
+d en record BP 130 over 85
+d en note blood pressure 130/85
+d hi बीपी 130 बटा 85 लिखो
+d te బీపీ 130 బై 85 నమోదు చేయి
+d hx BP 130 by 85 likho
+d tx BP 130 over 85 enter cheyyi
+h en her BP came to 130 by 85, put it down
+h hi बीपी 130/85 है, दर्ज कर लो
+h te రక్తపోటు 130/85 రాసుకోండి
+
+@ visit.record bp=120/80 who=Kavitha_Yadav
+d en record bp for Kavitha 120/80
+d hi कविता का बीपी 120 बटा 80 नोट करो
+d te కవిత బీపీ 120/80 నమోదు చేయండి
+h en Kavitha BP 120 over 80
+
+@ visit.record temp=37.0 who=Diya_Kumari setup=fam103
+d en note down temperature 37
+d hi तापमान 37 दर्ज करो
+d te ఉష్ణోగ్రత 37 రాయి
+h en temperature is 37 degrees, save it
+
+@ visit.record temp=37.0 who=Baby_of_Anitha
+d en record temperature 37 for household 102
+d en for household 102 record temperature 37
+d hi घर 102 का तापमान 37 दर्ज करो
+d te కుటుంబం 102 ఉష్ణోగ్రత 37 నమోదు చేయి
+
+@ visit.reschedule days=1 who=Kavitha_Yadav
+d en reschedule Kavitha's visit to tomorrow
+d hi कविता की विजिट कल पर टाल दो
+d te కవిత విజిట్ రేపటికి వాయిదా వేయండి
+d hx Kavitha ki visit kal karo
+d tx Kavitha visit repu pettu
+h en I will see Kavitha tomorrow instead
+h hi कविता के यहां कल जाऊंगी
+h te కవితను రేపు కలుస్తాను
+
+@ visit.reschedule days=3 who=Kavitha_Yadav
+d en postpone Kavitha's visit by 3 days
+d hi कविता की विजिट 3 दिन बाद करो
+d te కవిత విజిట్ 3 రోజుల తర్వాత పెట్టండి
+h en shift Kavitha's visit by three days
+
+@ visit.reschedule days=2 who=Kavitha_Yadav
+d en move Kavitha's visit to the day after tomorrow
+d hi कविता की विजिट परसों पर टाल दो
+d te కవిత విజిట్ ఎల్లుండికి వాయిదా వేయి
+
+@ visit.reschedule days=7 who=Kavitha_Yadav
+d en move Kavitha's visit to next week
+d hi कविता की विजिट अगले हफ्ते करो
+d te కవిత విజిట్ వచ్చే వారం పెట్టండి
+h en push Kavitha out a week
+
+@ visit.schedule who=Lakshmi_Narayana
+d en schedule a follow up for Lakshmi
+d en add a visit for Lakshmi
+d hi लक्ष्मी के लिए फॉलो अप जोड़ो
+d te లక్ష్మికి ఫాలో అప్ పెట్టండి
+d hx Lakshmi ka follow up schedule karo
+d tx Lakshmi ki follow up add cheyyi
+h en set a reminder to see Lakshmi again
+h hi लक्ष्मी के घर दोबारा जाने के लिए याद दिलाना
+h te లక్ష్మి ఇంటికి మళ్ళీ వెళ్ళాలని గుర్తు చేయి
+
+@ visit.schedule who=Lakshmi_Narayana days=1
+d en remind me to visit Lakshmi tomorrow
+d hi लक्ष्मी की कल की विजिट जोड़ो
+d te రేపు లక్ష్మికి ఫాలో అప్ పెట్టండి
+
+@ visit.schedule who=Lakshmi_Narayana days=7
+d en book a follow-up for household 103 next week
+d hi लक्ष्मी का फॉलो अप अगले हफ्ते रखो
+h en see Lakshmi again next week, add it
+
+@ calc.dueDate key=DUE_DATE
+d en calculate the due date, last period was 10 weeks ago
+d en when is her delivery date if the last period was 3 months ago
+d hi डिलीवरी की तारीख बताओ, आखिरी माहवारी 10 हफ्ते पहले थी
+d te చివరి నెలసరి 10 వారాల క్రితం, డెలివరీ తేదీ చెప్పండి
+d hx due date batao, last period 2 months pehle tha
+h en she had her last period on 5 March, when will the baby come
+h hi पिछला पीरियड 5 मार्च को आया था, बच्चा कब होगा
+
+@ calc.dueDate key=ASK_LAST_PERIOD
+d en calculate due date
+d hi प्रसव की तारीख निकालो
+d te ప్రసవ తేదీ లెక్కించండి
+h en when will she deliver
+
+@ settings.language to=hi
+d en change the language to Hindi
+d hi हिंदी में बोलो
+d te భాషను హిందీకి మార్చు
+d hx Hindi mein bolo
+h en I would like Hindi now
+h hi अब से हिंदी में जवाब देना
+
+@ settings.language to=te
+d en speak in Telugu
+d hi भाषा तेलुगु कर दो
+d te తెలుగులో మాట్లాడు
+d tx Telugu lo matladu
+h en Telugu please
+h te నాకు తెలుగు కావాలి
+
+@ settings.language to=en setup=telugu
+d en switch to English
+d te ఇంగ్లీష్‌లో మాట్లాడు
+h hi अंग्रेजी में बोलो
+
+@ settings.toggle setting=DARK_THEME
+d en turn on dark mode
+d hi डार्क मोड चालू करो
+d te డార్క్ మోడ్ ఆన్ చేయి
+d hx dark mode on karo
+d tx dark mode on cheyyi
+h en the screen is too bright, make it dark
+h hi स्क्रीन काली कर दो
+
+@ settings.toggle setting=BIG_TEXT
+d en make the letters bigger
+d en turn on big text
+d hi अक्षर बड़े करो
+d te అక్షరాలు పెద్దవి చేయండి
+h en I cannot read this, increase the font size
+
+@ settings.toggle setting=BATTERY_SAVER_OFF
+d en turn off battery saver
+d hi बैटरी सेवर बंद करो
+d te బ్యాటరీ సేవర్ ఆఫ్ చేయి
+
+@ settings.toggle setting=BATTERY_SAVER
+d en save battery
+d hi बैटरी बचाओ
+d te బ్యాటరీ ఆదా చేయి
+
+@ voice.help key=HELP
+d en help
+d en what can you do
+d hi मदद करो
+d hi आप क्या कर सकती हैं
+d te సహాయం కావాలి
+d te నువ్వు ఏం చేయగలవు
+h en what are my options
+h hi आपसे क्या क्या पूछ सकती हूं
+
+@ screen.explain key=EXPLAIN
+d en explain this screen
+d en what is on this screen
+d hi यह स्क्रीन समझाओ
+d hi यह क्या है
+d te ఈ స్క్రీన్ ఏమిటి
+d te దీన్ని వివరించు
+h en what am I looking at
+h te ఇక్కడ ఏముంది
+
+@ voice.stop key=STOPPED
+d en stop
+d en please stop talking
+d hi चुप रहो
+d hi रुको
+d te ఆపు
+d te మాట్లాడటం ఆపు
+h en be quiet
+h te చాలు
+
+@ voice.cancel key=NOTHING_TO_CANCEL
+d en cancel
+d hi रद्द करो
+d te రద్దు చేయి
+h en never mind
+
+@ voice.repeat key=OPENED setup=outbox
+d en repeat that
+d en say it again
+d hi फिर से बोलो
+d hi दोबारा बताइए
+d te మళ్ళీ చెప్పు
+d te ఇంకోసారి చెప్పండి
+h en pardon
+h en come again
+
+@ book.ask
+d en how do I prepare ORS
+d en what should a pregnant woman eat
+d hi ओआरएस कैसे बनाएं
+d hi गर्भवती को क्या खाना चाहिए
+d te ఓఆర్ఎస్ ఎలా తయారు చేయాలి
+d te గర్భిణీ ఏమి తినాలి
+d hx ORS kaise banate hai
+d tx ORS ela cheyali
+d en when is the next pentavalent vaccine due
+h en tell me about cord care
+h hi आयरन की गोली कब लेनी चाहिए
+h te పుట్టిన బిడ్డకు పాలు ఎప్పుడు ఇవ్వాలి

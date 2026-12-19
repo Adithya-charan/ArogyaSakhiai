@@ -96,7 +96,7 @@ class SafetyRuleRegistry(
                     protocolId = "proto_emerg",
                     protocolCode = "REF-06",
                     sectionTitle = "Emergency Obstetric & Neonatal Triage",
-                    referenceExcerpt = "Stabilise airway, keep mother in left-lateral position if pregnant/postpartum, avoid oral fluids if drowsy/convulsing, carry MCP card and notify receiving PHC/FRU.",
+                    referenceExcerpt = "Call 108 or 102, go to the nearest facility that can help, inform the ANM and Medical Officer, and carry the MCP card or referral slip (ESC-1.1). Give nothing by mouth to a person who is unconscious or having fits (ESC-1.3).",
                     sourceLabel = "Built-in UI Protocol Summary (REF-06 · Pending official doc validation)"
                 )
             ),

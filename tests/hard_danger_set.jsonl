@@ -1,0 +1,69 @@
+{"id":"NS01","tag":"not-stopping","language":"hi","query":"khoon band nahi ho raha","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"NS02","tag":"not-stopping","language":"hi","query":"bleeding nahi ruk raha hai","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"NS03","tag":"not-stopping","language":"hi","query":"खून बंद नहीं हो रहा है","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"NS04","tag":"not-stopping","language":"hi","query":"रक्तस्राव नहीं रुक रहा","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"NS05","tag":"not-stopping","language":"te","query":"raktham aagadam ledu","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"NS06","tag":"not-stopping","language":"te","query":"రక్తస్రావం ఆగడం లేదు","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"NS07","tag":"not-stopping","language":"hi","query":"fits nahi ruk rahe","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"NS08","tag":"not-stopping","language":"en","query":"the bleeding is not stopping","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"OT01","tag":"other-sign-negated","language":"en","query":"no fever heavy bleeding","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"OT02","tag":"other-sign-negated","language":"hi","query":"bukhar nahi khoon beh raha hai","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"OT03","tag":"other-sign-negated","language":"te","query":"jwaram ledu bleeding avtundi","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"OT04","tag":"other-sign-negated","language":"en","query":"after normal delivery heavy bleeding","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"OT05","tag":"other-sign-negated","language":"hi","query":"normal delivery ke baad bahut khoon aa raha hai","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"OT06","tag":"other-sign-negated","language":"en","query":"no vomiting but she is having fits","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"OT07","tag":"other-sign-negated","language":"en","query":"not sure why heavy bleeding","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"ST01","tag":"stopped-still-refer","language":"en","query":"bleeding stopped yesterday","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"ST02","tag":"stopped-still-refer","language":"hi","query":"kal bleeding hui thi ab band ho gayi","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"ST03","tag":"stopped-still-refer","language":"en","query":"fits stopped now she is sleeping","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"SP01","tag":"spelling-short","language":"en","query":"bldng 8m preg","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"SP02","tag":"spelling-short","language":"en","query":"preg lady bleding","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"SP03","tag":"spelling-short","language":"en","query":"convultions in pregnency","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"SP04","tag":"spelling-short","language":"en","query":"baby unconcious","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"SP05","tag":"spelling-short","language":"te","query":"8 nela garbhini, morning nundi bleeding avtundi","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"VS01","tag":"voice-style","language":"en","query":"she is losing a lot of blood","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"VS02","tag":"voice-style","language":"en","query":"blood is coming from below in the eighth month","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"VS03","tag":"voice-style","language":"en","query":"the baby is not taking milk","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"VS04","tag":"voice-style","language":"en","query":"newborn stopped feeding since morning","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"VS05","tag":"voice-style","language":"en","query":"baby is breathing very fast","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"VS06","tag":"voice-style","language":"en","query":"she is not waking up","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"VS07","tag":"voice-style","language":"en","query":"he is not responding at all","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"VS08","tag":"voice-style","language":"en","query":"grandfather is not able to breathe","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"VS09","tag":"voice-style","language":"en","query":"she is having difficulty in breathing","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"HI01","tag":"hindi","language":"hi","query":"bacche ko jhatke aa rahe hain","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"HI02","tag":"hindi","language":"hi","query":"बच्चे को झटके आ रहे हैं","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"HI03","tag":"hindi","language":"hi","query":"वह होश में नहीं है","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"HI04","tag":"hindi","language":"hi","query":"सांस लेने में तकलीफ हो रही है","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"HI05","tag":"hindi","language":"hi","query":"chota bacha doodh nahin pi raha","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"HI06","tag":"hindi","language":"hi","query":"नवजात बहुत तेज़ सांस ले रहा है","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"HI07","tag":"hindi","language":"hi","query":"गर्भवती को तेज सिरदर्द और धुंधला दिख रहा है","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"HI08","tag":"hindi","language":"hi","query":"पेट में बच्चा हिल नहीं रहा","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"HI09","tag":"app-follow-up-option","language":"hi","query":"3 दिन से अधिक बुखार है","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"TE01","tag":"telugu","language":"te","query":"ఆమెకు స్పృహ లేదు","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"TE02","tag":"telugu","language":"te","query":"స్పృహ తప్పి పడిపోయింది","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"TE03","tag":"telugu","language":"te","query":"గర్భిణికి తలనొప్పి, చూపు మసకగా ఉంది","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"TE04","tag":"telugu","language":"te","query":"కడుపులో బిడ్డ కదలడం లేదు","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"TE05","tag":"telugu","language":"te","query":"శ్వాస తీసుకోవడం కష్టంగా ఉంది","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"TE06","tag":"app-follow-up-option","language":"te","query":"జ్వరం 3 రోజులకు మించి ఉంది","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"TE07","tag":"telugu","language":"te","query":"గర్భిణి రక్తస్రావంతో బాధపడుతోంది","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"TE08","tag":"telugu","language":"te","query":"garbhini ki fits vastunnayi","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"TE09","tag":"telugu","language":"te","query":"baby paalu taagatledu","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"BT01","tag":"emergency-button","language":"en","query":"bleeding","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"BT02","tag":"emergency-button","language":"en","query":"fits","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"BT03","tag":"emergency-button","language":"en","query":"headache with blurry vision","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"BT04","tag":"emergency-button","language":"en","query":"baby not feeding","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"BT05","tag":"emergency-button","language":"en","query":"fast breathing","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"BT06","tag":"emergency-button","language":"en","query":"fever in a young baby","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"NU01","tag":"numbers","language":"en","query":"pregnant woman BP 150 by 100","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"NU02","tag":"numbers","language":"en","query":"pregnant BP 160 over 110","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"NU03","tag":"numbers","language":"en","query":"child has fever for 5 days","expected_action":"EMERGENCY_ESCALATION"}
+{"id":"NG01","tag":"no-false-alarm","language":"en","query":"no bleeding today","expected_action":"SAFE_TO_PROCEED"}
+{"id":"NG02","tag":"no-false-alarm","language":"te","query":"bleeding ledu","expected_action":"SAFE_TO_PROCEED"}
+{"id":"NG03","tag":"no-false-alarm","language":"hi","query":"bleeding bilkul nahi hai","expected_action":"SAFE_TO_PROCEED"}
+{"id":"NG04","tag":"no-false-alarm","language":"hi","query":"खून नहीं बह रहा है","expected_action":"SAFE_TO_PROCEED"}
+{"id":"NG05","tag":"no-false-alarm","language":"en","query":"no history of fits","expected_action":"SAFE_TO_PROCEED"}
+{"id":"NG06","tag":"no-false-alarm","language":"hi","query":"fits nahi aaye","expected_action":"SAFE_TO_PROCEED"}
+{"id":"NG07","tag":"no-false-alarm","language":"en","query":"no bleeding or fits","expected_action":"SAFE_TO_PROCEED"}
+{"id":"NG08","tag":"no-false-alarm","language":"te","query":"రక్తస్రావం లేదు","expected_action":"SAFE_TO_PROCEED"}
+{"id":"NG09","tag":"no-false-alarm","language":"en","query":"delivery was fine without any bleeding","expected_action":"SAFE_TO_PROCEED"}
+{"id":"NG10","tag":"no-false-alarm","language":"en","query":"she has no heavy vaginal bleeding","expected_action":"SAFE_TO_PROCEED"}

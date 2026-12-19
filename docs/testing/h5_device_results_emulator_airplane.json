@@ -1,0 +1,14 @@
+{
+  "device": "unknown Android SDK built for x86_64 sdk34 abi=x86_64 cpus=4",
+  "questions": 290,
+  "decision_diff": 0,
+  "text_diff": 0,
+  "engine_load_ms": 3849.1767,
+  "median_latency_ms": 26.3578,
+  "p95_latency_ms": 104.4627,
+  "max_latency_ms": 487.2635,
+  "heap_growth_mb": 36.266408,
+  "pss_mb": 185.578125,
+  "visit_plan_ms": 2165.4426,
+  "visit_items": 346
+}

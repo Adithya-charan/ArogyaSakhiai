@@ -2,6 +2,51 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- ANM emergency alarm: a foreground service (media playback) plays the repeating siren; a second foreground service (connected device) keeps the Wi-Fi Direct listener alive. -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CONNECTED_DEVICE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Asked only when the mic is tapped. Speech is handled by the on-device recognizer. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <!-- Offline healthcare network (Wi-Fi Direct). Each permission, and why:
+         ACCESS_WIFI_STATE / CHANGE_WIFI_STATE: read and change Wi-Fi P2P state for peer discovery and group formation.
+         CHANGE_NETWORK_STATE: required by the P2P connect call on some Android versions.
+         INTERNET: needed only to open local TCP sockets inside the Wi-Fi Direct group; the app never needs an internet connection.
+         NEARBY_WIFI_DEVICES (Android 13+, declared neverForLocation): discover nearby phones without location.
+         ACCESS_FINE_LOCATION (Android 12 and older only): required by the system for Wi-Fi P2P discovery. -->
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Local Wi-Fi / hotspot mode: CHANGE_WIFI_MULTICAST_STATE lets mDNS discovery receive multicast on some phones.
+         ACCESS_LOCAL_NETWORK is the runtime "local network" permission Android adds for apps targeting API 37; older Android ignores it. -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <uses-permission
+        android:name="android.permission.NEARBY_WIFI_DEVICES"
+        android:usesPermissionFlags="neverForLocation" />
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION"
+        android:maxSdkVersion="32" />
+    <uses-feature
+        android:name="android.hardware.wifi.direct"
+        android:required="false" />
+
+    <uses-feature
+        android:name="android.hardware.microphone"
+        android:required="false" />
+
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
 
     <application
         android:name=".Hc05Application"
@@ -15,6 +60,7 @@
         <activity
             android:name=".MainActivity"
             android:exported="true"
+            android:screenOrientation="portrait"
             android:theme="@style/Theme.Hc05Companion.Splash"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -22,6 +68,15 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <service android:name=".anm.EmergencyAlarmService" android:exported="false" android:foregroundServiceType="mediaPlayback" />
+        <service android:name=".anm.AnmLinkService" android:exported="false" android:foregroundServiceType="connectedDevice" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.shiftfiles"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/shift_file_paths" />
+        </provider>
     </application>
 
 </manifest>

@@ -72,6 +72,9 @@ interface HouseholdDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertMember(member: HouseholdMemberEntity)
 
+    @Query("SELECT * FROM household_members")
+    fun observeAllMembers(): Flow<List<HouseholdMemberEntity>>
+
     @Query("SELECT * FROM household_members WHERE id = :memberId LIMIT 1")
     fun observeMemberById(memberId: String): Flow<HouseholdMemberEntity?>
 

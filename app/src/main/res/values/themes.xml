@@ -4,10 +4,11 @@
     </style>
 
     <style name="Theme.Hc05Companion.Splash" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/hc_warm_bg</item>
+        <item name="windowSplashScreenBackground">@color/hc_leaf_green</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_brand</item>
         <item name="postSplashScreenTheme">@style/Theme.Hc05Companion</item>
     </style>
 
-    <color name="hc_warm_bg">#F7F8F4</color>
+    <color name="hc_warm_bg">#F6F3EC</color>
+    <color name="hc_leaf_green">#0F6E56</color>
 </resources>

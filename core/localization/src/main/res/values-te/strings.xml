@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">HC-05 సహాయకి</string>
+    <string name="app_name">ArogyaSakhi AI</string>
     <string name="app_subtitle">తక్కువ నెట్‌వర్క్ ప్రాంతాల ఆరోగ్య కార్యకర్త సహచరి</string>
 
     <!-- Navigation -->
@@ -173,18 +173,18 @@
 
     <string name="proto_emerg_title">అత్యవసర ప్రసూతి &amp; శిశు ట్రయాజ్</string>
     <string name="proto_emerg_sub">108/102 సమన్వయం &amp; తరలింపు ముందు జాగ్రత్తలు</string>
-    <string name="proto_emerg_body">108/102 అంబులెన్స్ వచ్చే వరకు చర్యలు:\n• గర్భిణిని ఎడమ వైపు తిప్పి పడుకోబెట్టండి\n• శ్వాస మార్గాన్ని సురక్షితంగా ఉంచండి మరియు శరీరాన్ని వెచ్చగా ఉంచండి\n• స్పృహ లేని లేదా మూర్ఛ వచ్చిన వారికి నోటి ద్వారా ఏమీ ఇవ్వవద్దు\n• MCP కార్డు మరియు ASHA రిఫరల్ స్లిప్ వెంట తీసుకెళ్ళండి.</string>
+    <string name="proto_emerg_body">108/102 కోసం ఎదురు చూస్తున్నప్పుడు (ESC-1.1, ESC-1.3 నుంచి):\n• సహాయం చేయగల దగ్గరి కేంద్రానికి వెళ్ళండి\n• ఏఎన్ఎంకి, మెడికల్ ఆఫీసర్‌కి చెప్పండి\n• అనారోగ్యంగా ఉన్న నవజాత శిశువును చర్మానికి ఆనించి వెచ్చగా ఉంచండి, బిడ్డ పీల్చగలిగితే పాలు ఇస్తూ ఉండండి\n• స్పృహ లేనివారికి లేదా ఫిట్స్ వస్తున్నవారికి నోటి ద్వారా ఏమీ ఇవ్వకండి\n• MCP కార్డు లేదా రెఫరల్ స్లిప్ తీసుకెళ్ళండి</string>
 
     <!-- Emergency Referral Sheet -->
     <string name="referral_sheet_title">అత్యవసర రిఫరల్</string>
     <string name="referral_call_108">108 అంబులెన్స్‌కు కాల్ చేయండి</string>
     <string name="referral_call_102">102 తల్లి-శిశు వాహనానికి కాల్ చేయండి</string>
     <string name="referral_checklist_title">తరలింపు ముందు చెక్‌లిస్ట్</string>
-    <string name="referral_checklist_items">• MCP కార్డు మరియు BP/Hb రికార్డు తీసుకెళ్ళండి\n• రోగిని వెచ్చగా ఉంచండి; గర్భిణులను ఎడమ వైపు తిప్పండి\n• రాంపూర్ PHC నర్సుకు ముందుగా సమాచారం ఇవ్వండి</string>
+    <string name="referral_checklist_items">• 108 కి కాల్ చేయండి (గర్భిణులు, అనారోగ్యంగా ఉన్న పసిపిల్లలకు 102)\n• సహాయం చేయగల దగ్గరి కేంద్రానికి వెళ్ళండి\n• ఏఎన్ఎంకి, మెడికల్ ఆఫీసర్‌కి చెప్పండి\n• MCP కార్డు లేదా రెఫరల్ స్లిప్ తీసుకెళ్ళండి\nESC-1.1 నుంచి</string>
     <string name="referral_log_title">స్థానిక రిఫరల్ నమోదు చేయండి</string>
     <string name="referral_patient_hint">రోగి పేరు</string>
     <string name="referral_reason_hint">ప్రధాన ప్రమాద కారణం</string>
-    <string name="referral_facility_default">రాంపూర్ PHC / CHC ఆసుపత్రి</string>
+    <string name="referral_facility_default">దగ్గరలోని కేంద్రం</string>
     <string name="referral_save_btn">స్థానికంగా సేవ్ చేయండి</string>
     <string name="referral_saved_toast">అత్యవసర రిఫరల్ స్థానికంగా నమోదైంది</string>
 
@@ -262,9 +262,9 @@
     <!-- Persistent SMS Queue -->
     <string name="sms_queue_title">ఆఫ్‌లైన్ SMS రిఫరల్ క్యూ</string>
     <string name="sms_queue_empty">పెండింగ్ అత్యవసర SMS సందేశాలు లేవు.</string>
-    <string name="sms_status_queued">ఆఫ్‌లైన్ క్యూలో ఉంది</string>
+    <string name="sms_status_queued">సేవ్ అయింది, పంపలేదు</string>
     <string name="sms_status_opened">SMS యాప్‌లో తెరవబడింది</string>
-    <string name="sms_status_sent">పంపబడింది</string>
+    <string name="sms_status_sent">పంపినట్లు మీరు గుర్తు పెట్టారు</string>
     <string name="sms_send_btn">SMS యాప్ ద్వారా పంపండి</string>
     <string name="sms_mark_sent_btn">పంపినట్లు గుర్తించండి</string>
     <string name="sms_recipient_hint">PHC / డిస్పాచ్ నంబర్</string>
@@ -344,4 +344,7 @@
     <string name="model_installed_badge">ధృవీకరించిన SHA-256 · %1$s</string>
     <string name="assistant_native_empty_title">ఆఫ్‌లైన్ CPU AI సిద్ధం</string>
     <string name="assistant_native_empty_desc">నెట్‌వర్క్ లేదా ల్యాప్‌టాప్ లేకుండా ఆండ్రాయిడ్ CPU పై %1$s నడుస్తోంది. నాన్-క్లినికల్ టెస్టింగ్ కోసం తెలుగు, హిందీ, ఇంగ్లీష్ ప్రశ్నలు అడగవచ్చు.</string>
+    <string name="assistant_subtitle_book">ప్రోటోకాల్ బుక్ · ఇంటర్నెట్ లేకుండా పనిచేస్తుంది</string>
+    <string name="assistant_book_empty_title">ప్రోటోకాల్ బుక్‌ను అడగండి</string>
+    <string name="assistant_book_empty_desc">ప్రశ్న టైప్ చేయండి లేదా చెప్పండి. ముందుగా ప్రమాద సంకేతాలను చూస్తారు; సమాధానాలు ప్రోటోకాల్ బుక్ నుండి తీసుకుని సెక్షన్ సూచనతో ఇస్తారు. ఇంటర్నెట్ లేదా AI మోడల్ అవసరం లేదు.</string>
 </resources>

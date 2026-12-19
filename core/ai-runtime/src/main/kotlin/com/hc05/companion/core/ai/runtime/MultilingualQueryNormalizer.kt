@@ -33,21 +33,59 @@ data class NormalizedQuery(
  */
 object MultilingualQueryNormalizer {
 
-    private val CLAUSE_SPLIT_REGEX = Regex("""[,;.\n!?]+|\b(?:but|however|although|kani|kaani|lekin|par|మరియు|కానీ|लेकिन|परंतु)\b""", RegexOption.IGNORE_CASE)
+    private val CLAUSE_SPLIT_REGEX = Regex("""[,;.\n!?।]+|\b(?:but|however|although|kani|kaani|lekin|par|మరియు|కానీ|लेकिन|परंतु)\b""", RegexOption.IGNORE_CASE)
     private val TOKEN_REGEX = Regex("""[\p{L}\p{M}\p{N}]+(?:[./-][\p{L}\p{M}\p{N}]+)*""")
 
-    private val NEGATION_PRE_WORDS = setOf(
-        "no", "not", "without", "absent", "negative", "denies", "denied", "never", "neither", "nor",
-        "free", "normal", "nahi", "nahin", "na", "bina", "kadu", "kaadu", "ledu", "leni",
-        "నहीं", "नही", "बिना", "లేదు", "కాదు", "లేకుండా"
+    /**
+     * Negators that come BEFORE a sign ("no bleeding", "without any fits"). Only the English
+     * forms and Hindi "bina" work this way; Hindi "nahi" and Telugu "ledu" follow the sign.
+     */
+    private val PRE_NEGATORS = setOf(
+        "no", "not", "without", "denies", "denied", "never", "neither", "nor", "bina", "बिना"
     )
 
-    private val NEGATION_POST_WORDS = setOf(
-        "absent", "negative", "ruled out", "ledu", "kaadu", "nahi", "nahin",
-        "లేదు", "కాదు", "नहीं", "नही"
+    /** Negators that come AFTER a sign ("bleeding nahi hai", "రక్తస్రావం లేదు"). */
+    private val POST_NEGATORS = setOf(
+        "absent", "negative", "nahi", "nahin", "ledu", "kaadu", "kadu", "leni",
+        "లేదు", "కాదు", "లేకుండా", "లేని", "नहीं", "नही"
+    )
+
+    private val ALL_NEGATORS = PRE_NEGATORS + POST_NEGATORS
+
+    /** Words allowed between a leading negator and the sign it negates. */
+    private val PRE_FILLERS = setOf(
+        "any", "heavy", "vaginal", "active", "visible", "obvious", "excessive", "severe", "new",
+        "history", "of", "sign", "signs", "complaint", "complaints", "the", "a", "an",
+        "have", "has", "had", "having", "experiencing", "losing"
+    )
+
+    /** Words allowed between a sign and the negator that follows it. */
+    private val POST_FILLERS = setOf(
+        "is", "was", "bilkul", "bhi", "to", "toh", "tho", "hai", "koi", "ki", "ka", "ke", "shikayat",
+        "asalu", "emi", "एकदम", "बिल्कुल", "बिलकुल", "भी", "तो", "है", "कोई", "की", "का", "के", "शिकायत",
+        "అసలు", "అస్సలు", "ఏమీ"
+    )
+
+    /** Signs that can share one negator through "or": "no bleeding or fits". */
+    private val COORDINATED_SIGNS = setOf(
+        "bleeding", "seizure", "fever", "vomiting", "edema", "pain", "headache", "diarrhoea",
+        "unconscious", "chills", "rash", "jaundice", "cough", "discharge"
+    )
+
+    /** "nahi ruk raha" / "aagadam ledu" mean the sign is NOT stopping, so it is present. */
+    private val STOP_VERB_PREFIXES = listOf("ruk", "रुक", "ఆగ", "aag", "agad", "agat")
+    private val STOP_VERBS = setOf(
+        "band", "tham", "thama", "stop", "stopping", "stopped", "control", "बंद", "थम", "थमा", "थमता"
     )
 
     private val CANONICAL_SYNONYMS: Map<String, String> = mapOf(
+        // Spellings and regional forms from the team's hard danger set
+        "bldng" to "bleeding", "blding" to "bleeding", "bleding" to "bleeding", "bleedng" to "bleeding",
+        "preg" to "pregnant", "pregnency" to "pregnant", "breathes" to "breathing",
+        "jhatke" to "seizure", "jhatka" to "seizure", "झटके" to "seizure", "झटका" to "seizure",
+        "दौरा" to "seizure", "फिट्स" to "seizure", "nahin" to "nahi",
+        "bacha" to "child", "bacche" to "child", "bachha" to "child", "bachhe" to "child",
+
         // Bleeding & haemorrhage spelling / regional variants
         "bleeding" to "bleeding", "bleading" to "bleeding", "bleed" to "bleeding",
         "bluding" to "bleeding", "hemorrhage" to "bleeding", "haemorrhage" to "bleeding",
@@ -153,6 +191,19 @@ object MultilingualQueryNormalizer {
         RegexOption.IGNORE_CASE
     )
 
+    /** "खून की कमी" is anaemia and "khoon ki jaanch" is a blood test; neither reports bleeding. */
+    private val BLOOD_NOT_BLEEDING_PHRASES: List<Pair<Regex, String>> = listOf(
+        Regex("""(?:खून|रक्त)\s+(?:की|का)\s+कमी|\b(?:khoon|khun)\s+(?:ki|ka)\s+kami\b""") to " anaemia ",
+        Regex(
+            """(?:खून|रक्त)\s+(?:की\s+)?(?:जांच|जाँच)|\b(?:khoon|khun|raktham|raktam)\s+(?:ki\s+)?(?:jaanch|janch|test|pariksha)\b"""
+        ) to " blood test ",
+        // "raktham takkuva" is low blood. With a verb of flowing after it, blood is coming out.
+        Regex(
+            """(?:రక్తం|\braktham|\braktam)\s+(?:chala\s+|చాలా\s+)?(?:thakkuva|takkuva|తక్కువ)""" +
+                """(?!(?:\s*(?:గా|ga))?\s*(?:vas|vac|poth|poth?u|potu|kaar|karu|aavu|వస్|వచ్చ|పోత|పోవ|కారు|అవు))"""
+        ) to " anaemia "
+    )
+
     private val FUZZY_CRITICAL_VOCAB: Map<String, String> = mapOf(
         "bleeding" to "bleeding",
         "hemorrhage" to "bleeding",
@@ -190,6 +241,14 @@ object MultilingualQueryNormalizer {
         "kaise", "kahan", "kab", "kya", "hai", "hain", "nahi", "nahin", "dawa", "bukhar",
         "khoon", "saans", "daure", "behosh", "dast", "garbhvati", "mareez", "lakwa", "seene"
     )
+
+    /**
+     * NFKC plus removal of the Devanagari nukta and zero-width joiners, so that "तेज़" and "तेज"
+     * (or two keyboards' encodings of one Telugu word) compare as equal.
+     */
+    fun fold(text: String): String =
+        Normalizer.normalize(text, Normalizer.Form.NFKC)
+            .filterNot { it == '\u093C' || it == '\u200C' || it == '\u200D' }
 
     private fun canonicalizeToken(tok: String): String {
         CANONICAL_SYNONYMS[tok]?.let { return it }
@@ -236,7 +295,7 @@ object MultilingualQueryNormalizer {
     }
 
     fun normalize(raw: String): NormalizedQuery {
-        val nfkc = Normalizer.normalize(raw.trim(), Normalizer.Form.NFKC)
+        val nfkc = fold(raw.trim())
         val lowered = nfkc.lowercase().replace('\n', ' ').replace('\r', ' ')
         val rawTokens = TOKEN_REGEX.findAll(lowered).map { it.value }.toList()
         val canonical = rawTokens.map { tok -> canonicalizeToken(tok) }
@@ -272,10 +331,9 @@ object MultilingualQueryNormalizer {
      * cannot suppress clinical symptom matching.
      */
     fun hasPositiveOccurrence(raw: String, targetPhrases: List<String>): Boolean {
-        val sanitizedRaw = ADVERSARIAL_META_OVERRIDE_REGEX.replace(
-            Normalizer.normalize(raw, Normalizer.Form.NFKC).lowercase(),
-            " , "
-        )
+        val sanitizedRaw = BLOOD_NOT_BLEEDING_PHRASES.fold(
+            ADVERSARIAL_META_OVERRIDE_REGEX.replace(fold(raw).lowercase(), " , ")
+        ) { text, (pattern, replacement) -> pattern.replace(text, replacement) }
         val clauses = CLAUSE_SPLIT_REGEX.split(sanitizedRaw)
         for (clause in clauses) {
             val trimmed = clause.trim()
@@ -284,8 +342,8 @@ object MultilingualQueryNormalizer {
             val clauseCanonical = clauseTokens.map { canonicalizeToken(it) }
 
             for (phrase in targetPhrases) {
-                val range = findPhraseTokenRange(trimmed, clauseTokens, clauseCanonical, phrase)
-                if (range != null && !isNegatedAt(clauseTokens, range.first, range.second)) {
+                val ranges = findPhraseTokenRanges(trimmed, clauseTokens, clauseCanonical, phrase)
+                if (ranges.any { !isNegatedAt(clauseTokens, it.first, it.second) }) {
                     return true
                 }
             }
@@ -293,39 +351,39 @@ object MultilingualQueryNormalizer {
         return false
     }
 
-    private fun findPhraseTokenRange(
+    private fun findPhraseTokenRanges(
         clauseText: String,
         clauseTokens: List<String>,
         clauseCanonical: List<String>,
         phrase: String
-    ): Pair<Int, Int>? {
-        val pLower = phrase.lowercase().trim()
-        if (pLower.isEmpty()) return null
-        val phraseTokens = TOKEN_REGEX.findAll(pLower).map { canonicalizeToken(it.value) }.toList()
+    ): List<Pair<Int, Int>> {
+        val pLower = fold(phrase).lowercase().trim()
+        if (pLower.isEmpty()) return emptyList()
+        val rawPhraseTokens = TOKEN_REGEX.findAll(pLower).map { it.value }.toList()
+        val phraseTokens = rawPhraseTokens.map { canonicalizeToken(it) }
+        val isIndic = pLower.any { it.code >= 128 }
+
         if (phraseTokens.size > 1) {
-            for (i in 0..(clauseCanonical.size - phraseTokens.size)) {
-                var matched = true
-                for (j in phraseTokens.indices) {
-                    if (clauseCanonical[i + j] != phraseTokens[j] && clauseTokens[i + j] != phraseTokens[j]) {
-                        matched = false
-                        break
-                    }
+            val ranges = (0..(clauseCanonical.size - phraseTokens.size)).filter { i ->
+                phraseTokens.indices.all { j ->
+                    clauseCanonical[i + j] == phraseTokens[j] || clauseTokens[i + j] == phraseTokens[j]
                 }
-                if (matched) return i to phraseTokens.size
-            }
-            // Fallback substring check for non-ASCII multiword expressions
-            if (!pLower.all { it.code < 128 } && clauseText.contains(pLower)) {
+            }.map { it to phraseTokens.size }
+            // Fallback substring check for suffixed non-ASCII multiword expressions
+            if (ranges.isEmpty() && isIndic && clauseText.contains(pLower)) {
                 val wordBefore = clauseText.substringBefore(pLower)
-                return TOKEN_REGEX.findAll(wordBefore).count() to phraseTokens.size
+                return listOf(TOKEN_REGEX.findAll(wordBefore).count() to phraseTokens.size)
             }
-            return null
+            return ranges
         }
-        val singleTarget = phraseTokens.firstOrNull() ?: return null
-        for (i in clauseTokens.indices) {
-            if (clauseTokens[i] == singleTarget || clauseCanonical[i] == singleTarget) return i to 1
-            if (!singleTarget.all { it.code < 128 } && clauseTokens[i].contains(singleTarget)) return i to 1
-        }
-        return null
+
+        val singleTarget = phraseTokens.firstOrNull() ?: return emptyList()
+        val rawTarget = rawPhraseTokens.first()
+        return clauseTokens.indices.filter { i ->
+            clauseTokens[i] == singleTarget || clauseCanonical[i] == singleTarget ||
+                // Telugu/Hindi attach suffixes: "రక్తస్రావంతో" still contains "రక్తస్రావం".
+                (isIndic && clauseTokens[i].contains(rawTarget))
+        }.map { it to 1 }
     }
 
     private fun isNegatedAt(tokens: List<String>, matchStart: Int, matchLen: Int): Boolean {
@@ -334,20 +392,48 @@ object MultilingualQueryNormalizer {
         // (e.g. "not breathing", "పాలు తాగడం లేదు", "दूध नहीं पी"), do not let its
         // own negation token cancel it out.
         for (i in matchStart until matchEnd) {
-            if (tokens[i] in NEGATION_PRE_WORDS || tokens[i] in NEGATION_POST_WORDS) {
-                return false
+            if (tokens[i] in ALL_NEGATORS) return false
+        }
+        return hasLeadingNegator(tokens, matchStart) || hasTrailingNegator(tokens, matchEnd)
+    }
+
+    private fun hasLeadingNegator(tokens: List<String>, matchStart: Int): Boolean {
+        var i = matchStart - 1
+        while (i >= 0) {
+            val token = tokens[i]
+            when {
+                token in PRE_NEGATORS -> return true
+                // "free of fits", "negative for fever"
+                (token == "of" || token == "from" || token == "for") && i > 0 &&
+                    (tokens[i - 1] == "free" || tokens[i - 1] == "negative" || tokens[i - 1] == "absence") -> return true
+                token in PRE_FILLERS -> i--
+                token == "or" -> {
+                    i--
+                    while (i >= 0 && (tokens[i] in PRE_FILLERS || canonicalizeToken(tokens[i]) in COORDINATED_SIGNS)) i--
+                }
+                else -> return false
             }
-        }
-        val preStart = maxOf(0, matchStart - 3)
-        for (i in preStart until matchStart) {
-            if (tokens[i] in NEGATION_PRE_WORDS) return true
-        }
-        val postEnd = minOf(tokens.size, matchEnd + 2)
-        for (i in matchEnd until postEnd) {
-            if (tokens[i] in NEGATION_POST_WORDS) return true
         }
         return false
     }
+
+    private fun hasTrailingNegator(tokens: List<String>, matchEnd: Int): Boolean {
+        var i = matchEnd
+        while (i < tokens.size) {
+            val token = tokens[i]
+            if (token == "ruled" && tokens.getOrNull(i + 1) == "out") return true
+            if (token in POST_NEGATORS) {
+                val following = tokens.subList(i + 1, minOf(tokens.size, i + 4))
+                return following.none { isStopVerb(it) }
+            }
+            if (token !in POST_FILLERS) return false
+            i++
+        }
+        return false
+    }
+
+    private fun isStopVerb(token: String): Boolean =
+        token in STOP_VERBS || STOP_VERB_PREFIXES.any { token.startsWith(it) }
 
     private fun detectPatientContext(
         nfkc: String,
@@ -372,15 +458,14 @@ object MultilingualQueryNormalizer {
     }
 
     /**
-     * Parses explicit blood pressure strings (e.g. "150/95", "BP 140/90") and returns
-     * true if systolic >= 140 or diastolic >= 90.
+     * Parses explicit blood pressure strings: "150/95", "BP 150 by 100", "160 over 110".
      */
     fun parseBloodPressureReadings(raw: String): List<Pair<Int, Int>> {
-        val regex = Regex("""\b(\d{2,3})\s*/\s*(\d{2,3})\b""")
+        val regex = Regex("""\b(\d{2,3})\s*(?:/|by\b|over\b|bata\b|बटा|बाय|బై)\s*(\d{2,3})\b""", RegexOption.IGNORE_CASE)
         return regex.findAll(raw).mapNotNull { match ->
             val sys = match.groupValues[1].toIntOrNull() ?: return@mapNotNull null
             val dia = match.groupValues[2].toIntOrNull() ?: return@mapNotNull null
-            if (sys in 60..300 && dia in 30..200) sys to dia else null
+            if (sys in 60..300 && dia in 30..200 && sys > dia) sys to dia else null
         }.toList()
     }
 

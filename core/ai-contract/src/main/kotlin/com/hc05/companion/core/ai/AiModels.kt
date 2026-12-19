@@ -30,6 +30,17 @@ data class AssistantQuery(
     val householdContextTag: String? = null
 )
 
+/** Why the app declined to answer, so the screen can say the right thing. */
+enum class RefusalCategory {
+    MEDICINE,
+    DIAGNOSIS,
+    NOT_IN_BOOK,
+    /** How the app stores or shares data. Answered by the Privacy and data screen, not by the protocol book. */
+    APP_PRIVACY,
+    /** What is in one family's own records. Answered by the Families screen, not by the protocol book. */
+    HOUSEHOLD_RECORD
+}
+
 data class DangerSignMatch(
     val ruleId: String,
     val label: String,
@@ -51,7 +62,8 @@ sealed interface SafetyPreCheckResult {
     data class OutOfScope(
         val reason: String,
         val guidance: String? = null,
-        val suggestedProtocolId: String? = null
+        val suggestedProtocolId: String? = null,
+        val category: RefusalCategory = RefusalCategory.NOT_IN_BOOK
     ) : SafetyPreCheckResult
 
     data class ClarificationNeeded(
@@ -118,7 +130,11 @@ sealed interface AssistantResponse {
     data class ProtocolAnswer(
         val answerText: String,
         val citations: List<ProtocolCitation>,
-        val clinicalNotice: String? = null
+        val clinicalNotice: String? = null,
+        /** True when no model wrote the answer and the protocol text is shown as it is. */
+        val fromProtocolTextOnly: Boolean = false,
+        /** The answer itself names a danger sign, so the screen offers the emergency check. */
+        val mentionsDangerSign: Boolean = false
     ) : AssistantResponse
 
     data class EmergencyReferral(
@@ -137,7 +153,8 @@ sealed interface AssistantResponse {
     data class OutOfScopeRefusal(
         val reason: String,
         val guidance: String,
-        val suggestedProtocolId: String? = null
+        val suggestedProtocolId: String? = null,
+        val category: RefusalCategory = RefusalCategory.NOT_IN_BOOK
     ) : AssistantResponse
 
     data class EngineUnavailable(

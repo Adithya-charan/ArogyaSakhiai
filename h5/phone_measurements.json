@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-16",
+  "method": "H5OfflineWorkflowTest, debug build, 40 dev questions through the app's production gateway, one run per phone; peak_rss_mb is the whole app process",
+  "phones": [
+    {
+      "device": "vivo I2407",
+      "android": "16",
+      "ram_gb": 7.2,
+      "offline": true,
+      "offline_method": "app networking disabled with `cmd connectivity`; Android reported no active network for the app",
+      "median_latency_ms_cpu": 87.6,
+      "p95_latency_ms_cpu": 337.4,
+      "first_question_incl_load_ms": 1533,
+      "visit_list_2234_members_ms": 719,
+      "peak_rss_mb": 277
+    },
+    {
+      "device": "motorola moto g(60)",
+      "android": "12",
+      "ram_gb": 5.5,
+      "offline": false,
+      "median_latency_ms_cpu": 114.1,
+      "p95_latency_ms_cpu": 388.5,
+      "first_question_incl_load_ms": 1188,
+      "visit_list_2234_members_ms": 620,
+      "peak_rss_mb": 347
+    }
+  ]
+}

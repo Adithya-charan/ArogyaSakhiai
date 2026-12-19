@@ -3,6 +3,10 @@ package com.hc05.companion.ui.viewmodel
 import androidx.compose.runtime.Immutable
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.hc05.companion.core.ai.runtime.voice.VaaniFilter
+import com.hc05.companion.core.model.HouseholdMember
+import com.hc05.companion.core.model.localEpochDay
+import com.hc05.companion.ui.sakhi.dueDateLabel
 import com.hc05.companion.core.data.HcRepository
 import com.hc05.companion.core.model.AppointmentCategory
 import com.hc05.companion.core.model.AppointmentItem
@@ -13,6 +17,7 @@ import com.hc05.companion.core.model.VisitTask
 import com.hc05.companion.core.model.VisitType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
@@ -56,6 +61,18 @@ class VisitsViewModel(
     private val selectedFilter = MutableStateFlow(VisitFilter.ALL)
     private val selectedCareCategory = MutableStateFlow<AppointmentCategory?>(null)
     private val searchQuery = MutableStateFlow("")
+
+    private val _todayFilter = MutableStateFlow(VaaniFilter.ALL)
+
+    /** The chip chosen on the Today screen, by touch or by voice. */
+    val todayFilter: StateFlow<VaaniFilter> = _todayFilter.asStateFlow()
+
+    val members: StateFlow<List<HouseholdMember>> = repository.observeMembers()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun setTodayFilter(filter: VaaniFilter) {
+        _todayFilter.value = filter
+    }
 
     private val filterControls = combine(
         sectionMode,
@@ -169,6 +186,13 @@ class VisitsViewModel(
                 tempC = snapshot.recordedTempC,
                 notes = snapshot.clinicalNotes
             )
+        }
+    }
+
+    fun rescheduleVisit(visitId: String, daysAhead: Int, reason: String) {
+        viewModelScope.launch {
+            val millis = System.currentTimeMillis() + daysAhead * 86_400_000L
+            repository.rescheduleVisit(visitId, localEpochDay() + daysAhead, dueDateLabel(millis), reason)
         }
     }
 

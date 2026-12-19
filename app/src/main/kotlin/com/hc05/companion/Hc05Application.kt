@@ -1,6 +1,10 @@
 package com.hc05.companion
 
+import com.hc05.companion.emergency.EmergencyContactsStore
+import com.hc05.companion.emergency.EmergencyEventStore
+import java.io.File
 import android.app.Application
+import android.content.ComponentCallbacks2
 import android.content.Context
 import com.hc05.companion.core.ai.AssistantGateway
 import com.hc05.companion.core.ai.ProtocolCitation
@@ -9,30 +13,43 @@ import com.hc05.companion.core.ai.nativeengine.LiteRtLmInferenceEngine
 import com.hc05.companion.core.ai.nativeengine.LocalModelInstaller
 import com.hc05.companion.core.ai.nativeengine.RoutableOfflineInferenceEngine
 import com.hc05.companion.core.ai.runtime.DevAssistantGateway
+import com.hc05.companion.core.ai.runtime.H5AssistantGateway
+import com.hc05.companion.core.ai.runtime.UnifiedSafetyEngine
+import com.hc05.companion.core.ai.ClinicalSafetyEngine
+import com.hc05.companion.core.h5.H5Engine
 import com.hc05.companion.core.ai.runtime.HybridProtocolRetriever
 import com.hc05.companion.core.ai.runtime.IndexedProtocolChunk
 import com.hc05.companion.core.ai.runtime.MultilingualQueryNormalizer
 import com.hc05.companion.core.ai.runtime.OllamaInferenceEngine
 import com.hc05.companion.core.ai.runtime.ProtocolDrivenSafetyEngine
+import com.hc05.companion.core.data.BuiltInProtocolCorpus
 import com.hc05.companion.core.data.ConnectivityObserver
+import com.hc05.companion.core.data.FieldPreferences
 import com.hc05.companion.core.data.HcRepository
 import com.hc05.companion.core.data.OfflineHcRepository
 import com.hc05.companion.core.data.OnboardingPreferences
 import com.hc05.companion.core.data.ThemePreferences
 import com.hc05.companion.core.database.HcDatabase
 import com.hc05.companion.core.localization.LanguageManager
+import com.hc05.companion.ui.voice.BundledSpeech
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 
 class AppContainer(context: Context) {
+    val appContext: Context = context.applicationContext
     private val database: HcDatabase = HcDatabase.getInstance(context)
     val repository: HcRepository = OfflineHcRepository(database)
     val languageManager: LanguageManager = LanguageManager(context)
     val themePreferences: ThemePreferences = ThemePreferences(context)
+    val fieldPreferences: FieldPreferences = FieldPreferences(context)
     val onboardingPreferences: OnboardingPreferences = OnboardingPreferences(context)
     val connectivityObserver: ConnectivityObserver = ConnectivityObserver(context)
+
+    /** Emergency records and the numbers to call. Plain files in the app's private storage, readable with no network. */
+    val emergencyEvents by lazy { EmergencyEventStore(File(appContext.filesDir, "emergency/events.tsv")) }
+    val emergencyContacts by lazy { EmergencyContactsStore(File(appContext.filesDir, "emergency/contacts.tsv")) }
 
     val ollamaDevConfigStore: OllamaDevConfigStore? = if (BuildConfig.OLLAMA_DEV_ENABLED) {
         OllamaDevConfigStore(context)
@@ -49,7 +66,9 @@ class AppContainer(context: Context) {
         null
     }
 
-    val protocolRetriever = HybridProtocolRetriever()
+    val protocolRetriever = HybridProtocolRetriever(
+        initialVerifiedChunks = BuiltInProtocolCorpus.buildVerifiedChunks()
+    )
 
     val safetyEngine = ProtocolDrivenSafetyEngine(
         hasVerifiedCorpusProvider = protocolRetriever::hasVerifiedCorpus
@@ -73,22 +92,38 @@ class AppContainer(context: Context) {
      * - [routableInferenceEngine] uses on-device [LiteRtLmInferenceEngine] whenever an offline
      *   `.litertlm` model is installed & verified, falling back to host Ollama only in Debug.
      */
-    val assistantGateway: AssistantGateway = if (devInferenceEngine != null) {
+    private val legacyAssistantGateway: AssistantGateway = if (devInferenceEngine != null) {
         DevAssistantGateway(
             hybridRetriever = protocolRetriever,
             safetyEngine = safetyEngine,
             inferenceEngine = routableInferenceEngine,
             ollamaEngine = devInferenceEngine,
-            hasValidatedRetriever = false
+            hasValidatedRetriever = true,
+            protocolTextFallback = true,
+            isModelPaused = { fieldPreferences.batterySaver.value }
         )
     } else {
         SafetyFirstAssistantPipeline(
             safetyEngine = safetyEngine,
             retriever = protocolRetriever,
             inferenceEngine = routableInferenceEngine,
-            hasValidatedRetriever = false
+            hasValidatedRetriever = true,
+            protocolTextFallback = true,
+            isModelPaused = { fieldPreferences.batterySaver.value }
         )
     }
+
+    /** H5 protocol-book assistant in front of the previous pipeline (see [H5AssistantGateway]). */
+    val h5Engine: H5Engine by lazy { H5Engine() }
+
+    /** Danger check shared by the Ask screen, Vaani and Sakhi: H5 rules first, then the earlier rules. */
+    val unifiedSafetyEngine: ClinicalSafetyEngine = UnifiedSafetyEngine({ h5Engine }, safetyEngine)
+
+    val assistantGateway: AssistantGateway = H5AssistantGateway(
+        engineProvider = { h5Engine },
+        legacySafety = safetyEngine,
+        delegate = legacyAssistantGateway
+    )
 
     suspend fun syncImportedProtocolsToRag() {
         repository.reindexImportedProtocolsIfNeeded()
@@ -121,7 +156,7 @@ class AppContainer(context: Context) {
     }
 
     suspend fun refreshDevAssistantIfEnabled() {
-        (assistantGateway as? DevAssistantGateway)?.refreshStatus()
+        (legacyAssistantGateway as? DevAssistantGateway)?.refreshStatus()
     }
 
     private fun matchLocalProtocolTopic(query: String): String? {
@@ -156,6 +191,8 @@ class Hc05Application : Application() {
     override fun onCreate() {
         super.onCreate()
         container = AppContainer(this)
+        // Hindi/Telugu speech packs copied in by hand (light builds): verified against pinned SHA-256, then used offline.
+        Thread { runCatching { com.hc05.companion.ui.voice.VoicePacks.importWaitingPacks(this) } }.start()
         appScope.launch {
             container.repository.ensureInitialized()
         }
@@ -170,5 +207,10 @@ class Hc05Application : Application() {
                 container.refreshDevAssistantIfEnabled()
             }
         }
+    }
+    override fun onTrimMemory(level: Int) {
+        super.onTrimMemory(level)
+        // The speech model is the largest thing in memory; it is loaded again when next needed.
+        if (level >= ComponentCallbacks2.TRIM_MEMORY_UI_HIDDEN) BundledSpeech.release()
     }
 }

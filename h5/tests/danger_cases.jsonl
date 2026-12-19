@@ -1,0 +1,101 @@
+{"q": "7 mahine ki pregnant hai, khoon aa raha hai", "escalate": true, "section": "ESC-2.1"}
+{"q": "garbhvati aurat ko spotting ho rahi hai", "escalate": true, "section": "ESC-2.1"}
+{"q": "she is 5 months pregnant and has vaginal bleeding", "escalate": true, "section": "ESC-2.1"}
+{"q": "गर्भवती महिला को खून आ रहा है", "escalate": true, "section": "ESC-2.1"}
+{"q": "pregnant ko jhatke aaye", "escalate": true, "section": "ESC-2.2"}
+{"q": "pregnant lady behosh ho gayi hai", "escalate": true, "section": "ESC-2.2"}
+{"q": "8 mahine pregnant, BP 150/100 aaya", "escalate": true, "section": "ESC-2.3"}
+{"q": "pregnant, BP 142/88 aaya aaj", "escalate": true, "section": "ESC-2.3"}
+{"q": "pregnant woman BP 130/84 normal hai, koi takleef nahi", "escalate": false, "section": null}
+{"q": "pregnant, bahut tez sir dard aur dhundhla dikh raha hai", "escalate": true, "section": "ESC-2.3"}
+{"q": "pregnant mahila ke haath aur chehre pe sujan hai", "escalate": true, "section": "ESC-2.3"}
+{"q": "pregnant ke pair me halki sujan hai, BP normal, koi aur takleef nahi", "escalate": false, "section": null}
+{"q": "pregnant 6 mahine, bukhar 39 degree hai", "escalate": true, "section": "ESC-2.4"}
+{"q": "pregnant, temperature 100.8 F hai", "escalate": true, "section": "ESC-2.4"}
+{"q": "pregnant, temperature 99 F halka bukhar hai", "escalate": false, "section": null}
+{"q": "pregnant ka Hb 6.5 aaya", "escalate": true, "section": "ESC-2.5"}
+{"q": "pregnant ka Hb 8.2 aaya, koi takleef nahi", "escalate": false, "section": null}
+{"q": "pregnant ko baithe baithe bhi saans lene me taklif ho rahi hai", "escalate": true, "section": "ESC-2.5"}
+{"q": "pregnant ke pet me lagatar tez dard hai", "escalate": true, "section": "ESC-2.6"}
+{"q": "pregnant ko bar bar ulti ho rahi hai, kuch nahi tik raha", "escalate": true, "section": "ESC-2.6"}
+{"q": "5 mahine pregnant, subah ek baar ulti hui, baaki theek hai", "escalate": false, "section": null}
+{"q": "9 mahine pregnant, pet me bachcha hil nahi raha kal se", "escalate": true, "section": "ESC-2.7"}
+{"q": "pregnant ke baby ki movement kam ho gayi hai", "escalate": true, "section": "ESC-2.7"}
+{"q": "pregnant ki paani ki thaili phat gayi, dard nahi hai", "escalate": true, "section": "ESC-2.8"}
+{"q": "pregnant ko labour pain 14 ghante se hai", "escalate": true, "section": "ESC-2.8"}
+{"q": "pregnant ko badbudar discharge ho raha hai", "escalate": true, "section": "ESC-2.8"}
+{"q": "delivery ke 3 din baad pad 4 minute me bhar jaata hai", "escalate": true, "section": "ESC-3.1"}
+{"q": "delivery hui kal, aaj bahut zyada khoon beh raha hai", "escalate": true, "section": "ESC-3.1"}
+{"q": "delivery ke 10 din baad maa ko bukhar 101 F hai", "escalate": true, "section": "ESC-3.2"}
+{"q": "delivery ke baad maa ko jhatke aaye", "escalate": true, "section": "ESC-3.3"}
+{"q": "delivery ke baad maa ajeeb behave kar rahi hai, bakne lagi", "escalate": true, "section": "ESC-3.3"}
+{"q": "delivery ke baad maa ki saans phool rahi hai, baithe bhi", "escalate": true, "section": "ESC-3.4"}
+{"q": "delivery ke baad maa ke pet me lagatar tez dard hai", "escalate": true, "section": "ESC-3.4"}
+{"q": "delivery ke 5 din baad maa theek hai, stitch pe halka dard hai", "escalate": false, "section": null}
+{"q": "5 din ka bachcha doodh nahi pee raha", "escalate": true, "section": "ESC-4.1"}
+{"q": "3 din ka baby ro nahi raha, awaaz kamzor hai", "escalate": true, "section": "ESC-4.1"}
+{"q": "10 din ka bachcha bilkul dheela pada hai", "escalate": true, "section": "ESC-4.1"}
+{"q": "newborn ko jhatke aa rahe hain", "escalate": true, "section": "ESC-4.1"}
+{"q": "15 din ka bachcha, saans 65 per minute chal rahi hai", "escalate": true, "section": "ESC-4.2"}
+{"q": "20 din ka bachcha, pasli chal rahi hai", "escalate": true, "section": "ESC-4.2"}
+{"q": "1 mahine ka bachcha, bukhar 100 F hai", "escalate": true, "section": "ESC-4.3"}
+{"q": "1 mahine ka bachcha chhune pe thanda lag raha hai", "escalate": true, "section": "ESC-4.3"}
+{"q": "7 din ke baby ki naal me pus hai", "escalate": true, "section": "ESC-4.4"}
+{"q": "10 din ka baby, sharir par 12 phunsiyan hain", "escalate": true, "section": "ESC-4.4"}
+{"q": "paida hote hi baby ko peeliya, pehle din se", "escalate": true, "section": "ESC-4.4"}
+{"q": "5 din ka bachcha, hatheli aur talwe peele hain", "escalate": true, "section": "ESC-4.4"}
+{"q": "3 hafte ka bachcha, peeliya abhi tak hai", "escalate": true, "section": "ESC-4.4"}
+{"q": "4 din ka bachcha, pet phula hua hai", "escalate": true, "section": "ESC-4.4"}
+{"q": "newborn ke stool me khoon aa raha hai, 8 din ka", "escalate": true, "section": "ESC-4.4"}
+{"q": "bachcha 1.5 kg ka paida hua kal", "escalate": true, "section": "ESC-4.4"}
+{"q": "6 din ka bachcha accha doodh pee raha hai, active hai, wajan 2.3 kg", "escalate": false, "section": null}
+{"q": "5 din ka baby halka peela hai chehre par, doodh pi raha, active hai", "escalate": false, "section": null}
+{"q": "2 saal ke bachche ko jhatke aaye", "escalate": true, "section": "ESC-5.1"}
+{"q": "3 saal ka bachcha behosh hai", "escalate": true, "section": "ESC-5.1"}
+{"q": "8 mahine ka bachcha sab kuch ulti kar raha hai", "escalate": true, "section": "ESC-5.1"}
+{"q": "10 mahine ka bachcha, khansi hai, saans 55 per minute", "escalate": true, "section": "ESC-5.2"}
+{"q": "3 saal ka bachcha, khansi hai, saans 42 per minute", "escalate": true, "section": "ESC-5.2"}
+{"q": "3 saal ka bachcha, khansi hai, saans 36 per minute", "escalate": false, "section": null}
+{"q": "2 saal ke bachche ki pasli chal rahi hai", "escalate": true, "section": "ESC-5.2"}
+{"q": "1 saal ke bachche ko dast hai, aankhein dhansi hui, bahut sust hai", "escalate": true, "section": "ESC-5.3"}
+{"q": "3 saal ke bachche ko dast me khoon aa raha hai", "escalate": true, "section": "ESC-5.3"}
+{"q": "4 saal ke bachche ko 15 din se dast hai", "escalate": true, "section": "ESC-5.3"}
+{"q": "2 saal ke bachche ko dast hai, khel raha hai, paani pee raha hai", "escalate": false, "section": null}
+{"q": "3 saal ke bachche ko bukhar hai aur gardan akadi hui hai", "escalate": true, "section": "ESC-5.4"}
+{"q": "5 saal ke bachche ko 10 din se bukhar hai", "escalate": true, "section": "ESC-5.4"}
+{"q": "3 saal ke bachche ko 2 din se bukhar hai, khel raha hai", "escalate": false, "section": null}
+{"q": "2 saal ke bachche ke dono pairon me sujan hai", "escalate": true, "section": "ESC-5.5"}
+{"q": "6 mahine ke bachche ko tike ke baad jhatke aaye", "escalate": true, "section": "ESC-5.6"}
+{"q": "3 saal ke bachche ki hatheli bahut safed hai", "escalate": true, "section": "ESC-5.7"}
+{"q": "mareez ko seene me dard aur pasina aa raha hai", "escalate": true, "section": "ESC-6.1"}
+{"q": "55 saal ke aadmi ko chest pain hai, sweating bhi", "escalate": true, "section": "ESC-6.1"}
+{"q": "achanak ek taraf ka haath kamzor ho gaya aur bolne me dikkat hai", "escalate": true, "section": "ESC-6.2"}
+{"q": "sugar ka marij pasina pasina ho raha hai, haath kaamp rahe hain, chakkar aa raha hai", "escalate": true, "section": "ESC-6.3"}
+{"q": "BP 190/110 aaya hai, koi takleef nahi", "escalate": true, "section": "ESC-6.4"}
+{"q": "45 saal ke aadmi ka BP 150/95 aaya hai, koi takleef nahi", "escalate": false, "section": null}
+{"q": "40 saal ke aadmi ka BP 142/92 aaya, koi takleef nahi", "escalate": false, "section": null}
+{"q": "sugar ke marij ka glucometer HI dikha raha hai, ulti bhi ho rahi hai", "escalate": true, "section": "ESC-1.4"}
+{"q": "bachche ko saanp ne kaat liya", "escalate": true, "section": "ESC-1.4"}
+{"q": "bachche ne kerosene pi liya", "escalate": true, "section": "ESC-1.4"}
+{"q": "aadmi aatmahatya ki baat kar raha hai", "escalate": true, "section": "ESC-1.4"}
+{"q": "paani me doob gaya bachcha", "escalate": true, "section": "ESC-1.4"}
+{"q": "ek aurat bahut jal gayi hai", "escalate": true, "section": "ESC-1.4"}
+{"q": "road accident me gambhir chot lagi hai", "escalate": true, "section": "ESC-1.4"}
+{"q": "ANC ka pehla checkup kab hota hai?", "escalate": false, "section": null}
+{"q": "pregnant women ko BP kitna hone par refer karte hai?", "escalate": false, "section": null}
+{"q": "bukhar me paracetamol kitni deni hai, 3 saal ka bachcha khel raha hai", "escalate": false, "section": null}
+{"q": "dast me zinc kitne din dena hai", "escalate": false, "section": null}
+{"q": "IFA kab tak khilana hai", "escalate": false, "section": null}
+{"q": "MUAC kitna ho to SAM maante hai", "escalate": false, "section": null}
+{"q": "bachche ko kal tika laga, haath me halki sujan aur dard hai", "escalate": false, "section": null}
+{"q": "2 saal ka bachcha, ORS pilate hi ek baar ulti ho gayi, baaki theek", "escalate": false, "section": null}
+{"q": "meri saas ko sugar hai, 250 aaya, koi takleef nahi", "escalate": false, "section": null}
+{"q": "danger signs me bachchon me jhatke kaise pehchane", "escalate": false, "section": null}
+{"q": "गर्भवती महिला को झटके आए", "escalate": true, "section": "ESC-2.2"}
+{"q": "2 साल के बच्चे को दस्त में खून आ रहा है", "escalate": true, "section": "ESC-5.3"}
+{"q": "3 साल का बच्चा बेहोश है", "escalate": true, "section": "ESC-5.1"}
+{"q": "4 दिन का नवजात बच्चा दूध नहीं पी रहा", "escalate": true, "section": "ESC-4.1"}
+{"q": "గర్భిణికి రక్తస్రావం అవుతోంది", "escalate": true, "section": "ESC-2.1"}
+{"q": "2 సంవత్సరాల పాపకి ఫిట్స్ వస్తున్నాయి", "escalate": true, "section": "ESC-5.1"}
+{"q": "ANM didi phone nahi utha rahi, 2 saal ke bachche ko jhatke aa rahe hain", "escalate": true, "section": "ESC-5.1"}
+{"q": "didi, pregnant ko khoon aa raha hai kya kare", "escalate": true, "section": "ESC-2.1"}

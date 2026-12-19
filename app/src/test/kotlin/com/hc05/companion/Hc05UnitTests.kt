@@ -15,6 +15,9 @@ import com.hc05.companion.core.ai.SafetyFirstAssistantPipeline
 import com.hc05.companion.core.ai.SafetyPreCheckResult
 import com.hc05.companion.core.ai.UnconnectedAssistantGateway
 import com.hc05.companion.core.model.AppLanguage
+import com.hc05.companion.core.model.AppointmentCategory
+import com.hc05.companion.core.model.AppointmentDueStatus
+import com.hc05.companion.core.model.AppointmentItem
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.runBlocking
@@ -118,5 +121,18 @@ class Hc05UnitTests {
         val answer = result as AssistantResponse.ProtocolAnswer
         assertEquals(1, answer.citations.size)
         assertEquals("IMNCI-04", answer.citations.first().protocolCode)
+    }
+
+    @Test
+    fun appointmentDueStatus_classifiesOverdueDueTodayUpcomingAndCompleted() {
+        val overdue = AppointmentItem("1", "HH-101", "A", AppointmentCategory.ANC, "ANC", "Overdue (2d)", "9:00 AM", "PHC", isDueToday = false)
+        val dueToday = AppointmentItem("2", "HH-102", "B", AppointmentCategory.IMMUNISATION, "Penta-2", "Today", "10:00 AM", "SC", isDueToday = true)
+        val upcoming = AppointmentItem("3", "HH-103", "C", AppointmentCategory.CHRONIC_CARE, "BP", "Sat, 05 Dec", "11:00 AM", "SC", isDueToday = false)
+        val completed = upcoming.copy(isCompleted = true)
+
+        assertEquals(AppointmentDueStatus.OVERDUE, overdue.dueStatus())
+        assertEquals(AppointmentDueStatus.DUE_TODAY, dueToday.dueStatus())
+        assertEquals(AppointmentDueStatus.UPCOMING, upcoming.dueStatus())
+        assertEquals(AppointmentDueStatus.COMPLETED, completed.dueStatus())
     }
 }

@@ -55,8 +55,17 @@ import com.hc05.companion.ui.common.visitTypeLabel
 fun RecordVisitSheet(
     visit: VisitTask,
     onDismiss: () -> Unit,
-    onSave: (status: VisitStatus, bp: String, tempC: String, notes: String) -> Unit
+    onSave: (status: VisitStatus, bp: String, tempC: String, notes: String) -> Unit,
+    onReschedule: ((daysAhead: Int, reason: String) -> Unit)? = null
 ) {
+    val reasons = listOf(
+        hcString(LocR.string.vn_missed_away),
+        hcString(LocR.string.vn_missed_refused),
+        hcString(LocR.string.vn_missed_unreachable),
+        hcString(LocR.string.vn_missed_other)
+    )
+    var reason by remember(visit.id) { mutableStateOf(0) }
+    var daysAhead by remember(visit.id) { mutableStateOf(1) }
     var selectedStatus by remember(visit.id) {
         mutableStateOf(
             if (visit.status == VisitStatus.PENDING) VisitStatus.COMPLETED else visit.status
@@ -132,6 +141,35 @@ fun RecordVisitSheet(
                 }
             }
 
+            if (selectedStatus == VisitStatus.RESCHEDULED && onReschedule != null) {
+                Spacer(modifier = Modifier.height(14.dp))
+                Text(hcString(LocR.string.vn_missed_why), style = MaterialTheme.typography.labelLarge)
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    reasons.forEachIndexed { index, label ->
+                        HcFilterChip(label = label, selected = reason == index, onClick = { reason = index })
+                    }
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+                Text(hcString(LocR.string.vn_missed_when), style = MaterialTheme.typography.labelLarge)
+                Spacer(modifier = Modifier.height(8.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    listOf(
+                        1 to LocR.string.vn_when_tomorrow,
+                        3 to LocR.string.vn_when_three_days,
+                        7 to LocR.string.vn_when_week
+                    ).forEach { (days, label) ->
+                        HcFilterChip(label = hcString(label), selected = daysAhead == days, onClick = { daysAhead = days })
+                    }
+                }
+            }
+
             Spacer(modifier = Modifier.height(14.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -173,7 +211,14 @@ fun RecordVisitSheet(
                 cancelLabel = hcString(LocR.string.action_cancel),
                 primaryLabel = hcString(LocR.string.action_save_visit),
                 onCancel = onDismiss,
-                onConfirm = { onSave(selectedStatus, bp, tempC, notes) }
+                onConfirm = {
+                    if (selectedStatus == VisitStatus.RESCHEDULED && onReschedule != null) {
+                        val why = listOf(reasons[reason], notes.removePrefix(visit.clinicalNotes).trim())
+                        onReschedule(daysAhead, why.filter { it.isNotBlank() }.joinToString(": "))
+                    } else {
+                        onSave(selectedStatus, bp, tempC, notes)
+                    }
+                }
             )
         }
     }

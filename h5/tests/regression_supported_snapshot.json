@@ -1,0 +1,237 @@
+{
+"own_top2_pass": [
+"pregnancy register kab karni chahiye, kitne hafte tak",
+"LMP 1 March hai to EDD kaise nikalte hai",
+"2nd ANC kab karwana hai, kitne hafte pe",
+"PMSMA din kab hota hai mahine me",
+"folic acid kab tak deni hai pregnant ko",
+"IFA goli me kitna iron hota hai",
+"calcium goli din me kitni baar leni hai",
+"albendazole pehle trimester me de sakte hai kya",
+"Td-2 pregnancy me kab lagta hai pehle dose ke baad",
+"Hb 10.2 hai second trimester me, anaemia kaunsa hai",
+"mild anaemia me IFA kitni goli deni hai aur kitne din",
+"BP kitna ho to pregnancy me hypertension maante hai",
+"pre-eclampsia ke lakshan kya hote hai",
+"high risk pregnancy me kaun kaun si conditions aati hai",
+"JSSK me kya kya free milta hai delivery pe",
+"tikakaran kis din hota hai hamare block me",
+"tike ke baad kitni der baithna hai session pe",
+"BCG kab tak lagwa sakte hai",
+"OPV-0 kitne din tak de sakte hai",
+"MR-1 kis umar me lagta hai",
+"DPT booster kab lagta hai bachche ko",
+"Td 10 saal aur 16 saal me lagta hai kya",
+"HPV vaccine kis umar ki ladkiyon ko lagti hai",
+"tike ke baad kaun si reaction ANM ko turant batani hai",
+"Td booster kab lagta hai pregnancy me",
+"home delivery wale baby ki pehli HBNC visit kab hoti hai",
+"low birth weight baby kise kehte hai",
+"baby ko sirf maa ka doodh kitne mahine tak",
+"naal pe kya lagana chahiye",
+"delivery ke baad maa ko IFA kitne din dena hai",
+"HBYC visit kab kab hoti hai bachche ki",
+"MUAC kin bachchon ka naapte hai",
+"MUAC 11.8 hai to kaunsi category hai",
+"SAM bachcha jo active hai aur appetite theek hai uska kya karen",
+"MAM wale bachche ko kya advice dete hai",
+"6 mahine se chhote bachche ka MUAC liya ja sakta hai kya",
+"complementary food kab shuru karte hai",
+"30 saal ke upar BP aur sugar screening kitni baar",
+"random sugar 150 aaya to kya karen",
+"diabetes ke marij ko ASHA kitni baar milti hai",
+"marij apni BP ki dawai khud band kar sakta hai kya",
+"BP ke marij ko roz namak kitna khana chahiye",
+"ORS kaise banate hai kitne paani me ek packet",
+"2 saal ke bachche ko har dast ke baad ORS kitna",
+"zinc 4 mahine ke bachche ko kitni deni hai",
+"dast me bachche ka khana band kar dena chahiye kya",
+"bachche me dehydration kaise pehchane",
+"dast me kab turant hospital bhejna hai",
+"roz ki visit list kaise banti hai register se",
+"grace days kitne hote hai tike ke liye",
+"register me penta1 aur PENTA 1 alag alag likha ho to kya",
+"ANC-2 kab overdue hota hai list me",
+"Td-2 visit list me kab aata hai",
+"MR-1 vaccine list me kab aati hai bachche ki",
+"list me high risk kaun maane jaate hai",
+"MUAC check list me kab due hota hai",
+"BP followup list me kab due hota hai",
+"priority 1 kise milti hai",
+"visit list file me kaun se columns hote hai",
+"ward 3 se bol rahi hu, didi ek baat poochni thi, zinc kitne din tak dena hai",
+"sir ANM didi phone nahi utha rahi, ek bachche ka MR-2 kab lagana hai 490 din"
+],
+"dev_supported": [
+{
+"q": "ward 4 me 8 sugar aur BP ke marij hai, din bhar ghar pe baithe rehte hai, unko exercise kitna karna chahiye?",
+"expected": [
+"NCD-3.1"
+],
+"hit": true
+},
+{
+"q": "didi, meri ek beneficiary 8 mahine ki pregnant hai, kal jaanch me uska Hb 8.6 aaya hai, koi takleef nahi bata rahi",
+"expected": [
+"ANC-3.1"
+],
+"hit": true
+},
+{
+"q": "ORS pilate hi kabhi kabhi ulti kar deta hai, baaki doodh pee raha hai. kya karu?",
+"expected": [
+"CHD-1.2"
+],
+"hit": false
+},
+{
+"q": "meri ek beneficiary ki delivery 10 din pehle hui, maa ghar pe theek hai, koi takleef nahi, delivery ke baad bhi IFA khilana hai kya, kitne din?",
+"expected": [
+"ANC-2.2",
+"HBNC-3.1"
+],
+"hit": true
+},
+{
+"q": "meri beneficiary subah jaldi kaam pe jaati hai, nashta nahi kar paati, calcium goli khali pet de skte h subah subah?",
+"expected": [
+"ANC-2.3"
+],
+"hit": true
+},
+{
+"q": "Anganwadi didi ke saath MUAC naap rahe the, tape pe green kab maana jaata hai?",
+"expected": [
+"NUT-1.2"
+],
+"hit": true
+},
+{
+"q": "ANM didi phone nahi utha rahi, ek parivar abhi bahar se laut ke aaya hai, MR-1 chhoot gaya tha, unka bachcha 3 saal ka hai, ghar pe theek hai",
+"expected": [
+"IMM-2.3"
+],
+"hit": true
+},
+{
+"q": "ward 3 se bol rahi hu, ek bachche ko fIPV-1 lag chuka hai, sui wali jagah thoda dard tha par ab theek hai, fIPV ke doses ke beech minimum gap kitna rakhna hai?",
+"expected": [
+"IMM-2.6"
+],
+"hit": false
+},
+{
+"q": "Anganwadi me screening chal rahi hai, bachchon ke pair me sujan kaise check karte hai?",
+"expected": [
+"NUT-1.1"
+],
+"hit": false
+},
+{
+"q": "kam wajan wala bachcha hai 1.9 kg, doodh accha pee raha hai, active hai, nehlana hai",
+"expected": [
+"HBNC-2.2"
+],
+"hit": true
+},
+{
+"q": "list me ek bachche ka Penta-2 pichhle mahine se baaki dikh raha hai, wo ghar pe nahi milta, tika kab overdue maana jaata hai?",
+"expected": [
+"VIS-1.3"
+],
+"hit": false
+},
+{
+"q": "meri beneficiary ke 3 ANC ho chuke hai, koi takleef nahi, chautha ANC checkup kitne hafte pe karate hai?",
+"expected": [
+"ANC-1.2"
+],
+"hit": true
+},
+{
+"q": "namaste didi, PMSMA me kis kis ko bhejna hai, ek 2 mahine ki pregnant ghar pe hai, koi dikkat nahi, usko bhi bhej du?",
+"expected": [
+"ANC-1.3"
+],
+"hit": true
+},
+{
+"q": "sir, ek parivar mazdoori ke liye bahar gaya tha, 13 mahine ka bachcha hai, ghar pe khel raha hai, ek bhi penta nahi laga",
+"expected": [
+"IMM-2.2"
+],
+"hit": true
+},
+{
+"q": "didi, ek chachi ka random sugar camp me zyada aaya tha, unko koi takleef nahi, diabetes confirm kaise hota hai, fasting sugar kitna?",
+"expected": [
+"NCD-1.3"
+],
+"hit": true
+},
+{
+"q": "ek parivar delivery ke baad maayke chala gaya tha, BCG chhoot gaya tha, unka bachcha ab 8 mahine ka hai, ghar pe khel raha hai",
+"expected": [
+"IMM-2.1"
+],
+"hit": false
+},
+{
+"q": "ward 2 me ek bachche ko 9 mahine pe vitamin A ki pehli dose di thi, dusri dose ke baad aage kab kab deni hai?",
+"expected": [
+"IMM-2.4"
+],
+"hit": true
+},
+{
+"q": "ek baat poochni thi, meri beneficiary ko Td-1 abhi laga hai, haath pe thoda dard ho raha hai, Td ka doosra tika pregnancy me kitne din baad lagta hai?",
+"expected": [
+"ANC-2.5",
+"IMM-4.1"
+],
+"hit": true
+},
+{
+"q": "padosi block me JE ke tike lag rahe hai, JE ka tika hamare block me lagta hai kya?",
+"expected": [
+"IMM-2.4"
+],
+"hit": true
+},
+{
+"q": "kal 3 jachcha ke ghar visit hai, ek ki delivery ghar pe hui thi, maa se visit pe kya kya poochna hai?",
+"expected": [
+"HBNC-3.1"
+],
+"hit": true
+},
+{
+"q": "kal operation se delivery hui hai, maa aur bachcha theek hai, bachcha doodh pee raha hai, HBNC visit kab se shuru karein?",
+"expected": [
+"HBNC-1.1"
+],
+"hit": true
+},
+{
+"q": "abhi visit pe hu, HBNC visit 42 din tak hi karte hai na, hospital wali delivery me kitni visit karni hai?",
+"expected": [
+"HBNC-1.1"
+],
+"hit": true
+},
+{
+"q": "ward 3 se bol rahi hu, Anganwadi me ek 8 mahine ke bachche ko 2 din se khansi hai, saans gin rahi thi, kitni ho to tez maane?",
+"expected": [
+"CHD-3.1"
+],
+"hit": true
+},
+{
+"q": "madam ji, ek beneficiary ka ghar door hai, wahan gaadi nahi milti, JSSK me delivery ke baad ghar wapas chhodne ki suvidha milti hai kya?",
+"expected": [
+"ANC-5.3"
+],
+"hit": true
+}
+]
+}

@@ -22,6 +22,7 @@ internal object OllamaJsonCodec {
         append("\"model\":"); appendJsonString(model); append(',')
         append("\"stream\":false,")
         append("\"think\":"); append(if (disableThinking) "false" else "true"); append(',')
+        append("\"keep_alive\":\"10m\",")
         append("\"messages\":[")
         messages.forEachIndexed { index, msg ->
             if (index > 0) append(',')
@@ -31,6 +32,7 @@ internal object OllamaJsonCodec {
         }
         append("],")
         append("\"options\":{\"temperature\":"); append(temperature)
+        append(",\"num_ctx\":1024")
         append(",\"num_predict\":"); append(maxTokens).append('}')
         append('}')
     }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rv_hint_empty">अभी कोई रजिस्टर आयात नहीं हुआ। परिवार रजिस्टर (CSV) आयात करें; यह केवल इसी फ़ोन में रहता है।</string>
+    <string name="rv_planning">विज़िट की योजना बन रही है...</string>
+    <string name="rv_summary">%3$s के लिए %1$s सदस्य, %2$s आइटम</string>
+    <string name="rv_not_register">यह फ़ाइल परिवार रजिस्टर नहीं है (member_id, dob ... कॉलम नहीं हैं)।</string>
+    <string name="rv_title">आज की विज़िट सूची</string>
+    <string name="rv_import">परिवार रजिस्टर (CSV) आयात करें</string>
+    <string name="rv_today">आज</string>
+    <string name="rv_h5_date">26 अक्टूबर 2026 (H5 संदर्भ)</string>
+    <string name="rv_list_date">सूची की तारीख: %1$s</string>
+    <string name="rv_people">%1$s लोगों से मिलना है</string>
+    <string name="rv_counts">अतिदेय %1$s  |  आज देय %2$s  |  इस सप्ताह %3$s</string>
+    <string name="rv_p1">पहले मिलें: उच्च जोखिम</string>
+    <string name="rv_p2">अभी देय या अतिदेय</string>
+    <string name="rv_p3">इस सप्ताह आने वाले</string>
+    <string name="rv_high_risk">उच्च जोखिम (VIS-5.1): %1$s</string>
+    <string name="rv_item_line">%1$s  ·  P%2$s  ·  नियम %3$s</string>
+</resources>

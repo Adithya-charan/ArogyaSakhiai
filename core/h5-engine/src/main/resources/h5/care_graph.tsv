@@ -1,0 +1,145 @@
+# Care graph: every row is one relation, with the protocol section and the exact words of that section that support it.
+# area	subject	relation	object	section	quote
+any	snakebite	REFER_NOW	call 108	ESC-1.4	snakebite
+any	poisoning	REFER_NOW	call 108	ESC-1.4	poisoning (pesticide, kerosene or medicines swallowed)
+any	severe burns	REFER_NOW	call 108	ESC-1.4	severe burns
+any	serious injury	REFER_NOW	call 108	ESC-1.4	serious injury
+any	drowning	REFER_NOW	call 108	ESC-1.4	drowning
+any	unconscious, very drowsy or confused	REFER_NOW	call 108	ESC-1.4	a person who is unconscious, very drowsy or confused
+any	talk of suicide	REFER_NOW	call 108	ESC-1.4	someone talking of suicide
+any	any danger sign	REFER_NOW	same day, without delay	ESC-1.1	refer immediately — the same day, without delay
+any	unsure whether a danger sign is present	REFER_NOW	treat it as present	ESC-1.2	If you are not sure whether a danger sign is present, treat it as present and refer.
+any	unconscious or having fits	FIRST_AID	nothing by mouth	ESC-1.3	Do not give anything by mouth to a person who is unconscious or having fits.
+pregnancy	bleeding in pregnancy	REFER_NOW	hospital	ESC-2.1	Any bleeding from the vagina during pregnancy
+pregnancy	fits in pregnancy	REFER_NOW	hospital	ESC-2.2	Convulsions (fits / jhatke) or loss of consciousness in a pregnant woman
+pregnancy	fits in pregnancy	SIGN_OF	eclampsia	ESC-2.2	(possible eclampsia)
+pregnancy	BP 140/90 or more	REFER_NOW	hospital	ESC-2.3	BP 140/90 or more in a pregnant woman
+pregnancy	BP 140/90 or more	REFER_SAME_DAY	Medical Officer	ANC-4.1	refer her to the Medical Officer the same day; do not wait for the next ANC check-up
+pregnancy	severe headache or blurred vision	REFER_NOW	hospital	ESC-2.3	Severe headache, blurring of vision
+pregnancy	swelling of face and hands	REFER_NOW	hospital	ESC-2.3	swelling of the face and hands / swelling all over the body
+pregnancy	severe headache	SIGN_OF	pre-eclampsia	ANC-4.2	Warning signs: severe headache, blurring of vision, swelling of face/hands or all over the body
+pregnancy	reduced urine	SIGN_OF	pre-eclampsia	ANC-4.2	pain in the upper abdomen, reduced urine
+pregnancy	pre-eclampsia	DEFINED_AS	high BP with protein in the urine	ANC-4.2	Pre-eclampsia = high BP with protein in the urine.
+pregnancy	eclampsia	DEFINED_AS	high BP, protein in urine and fits	ANC-4.2	Eclampsia = high BP with protein in urine and convulsions (fits / jhatke).
+pregnancy	eclampsia	REFER_NOW	hospital	ANC-4.2	Any of these is a danger sign: refer immediately (ESC-2.3, ESC-2.2).
+pregnancy	high fever in pregnancy	REFER_NOW	hospital	ESC-2.4	High fever during pregnancy or within one month of delivery
+pregnancy	Hb below 7	REFER_NOW	FRU / District Hospital	ESC-2.5	Hb below 7 g/dL (severe anaemia)
+pregnancy	severe anaemia	REFER_NOW	FRU / District Hospital	ANC-3.2	refer the pregnant woman to a higher facility (FRU/District Hospital)
+pregnancy	fast or difficult breathing	REFER_NOW	hospital	ESC-2.5	Fast or difficult breathing, or breathlessness at rest.
+pregnancy	mild or moderate anaemia	FOLLOW_UP	2 IFA daily for 1 month, then re-test Hb	ANC-3.2	2 Red IFA tablets daily for 1 month, then re-test Hb
+pregnancy	anaemia not improving	REFER	FRU / District Hospital	ANC-3.2	If Hb has not improved, refer to the FRU/District Hospital.
+pregnancy	pallor, tiredness, breathlessness on work	SIGN_OF	anaemia	ANC-3.1	Signs that suggest anaemia: pallor of the inner eyelids, tongue, palms and nails; tiredness; breathlessness on work.
+pregnancy	severe abdominal pain	REFER_NOW	hospital	ESC-2.6	Continuous severe abdominal pain
+pregnancy	excessive vomiting	REFER_NOW	hospital	ESC-2.6	excessive vomiting — unable to take anything by mouth
+pregnancy	baby moving less	REFER_NOW	hospital	ESC-2.7	Decreased or absent foetal movements
+pregnancy	water bag burst without pains	REFER_NOW	hospital	ESC-2.8	Bursting of the water bag (leaking watery fluid) without labour pains, or before 37 weeks.
+pregnancy	labour longer than 12 hours	REFER_NOW	hospital	ESC-2.8	Labour pain for more than 12 hours.
+pregnancy	hand, foot or cord first, twins, placenta stuck	REFER_NOW	hospital	ESC-2.8	malpresentation (a hand, foot or cord coming first), twins / multiple pregnancy, or placenta not delivered within 30 minutes
+pregnancy	foul-smelling discharge	REFER_NOW	hospital	ESC-2.8	Foul-smelling discharge from the vagina.
+pregnancy	new pregnancy	FOLLOW_UP	register within 12 weeks	ANC-1.1	Register every pregnancy as early as possible — within 12 weeks
+pregnancy	every pregnancy	FOLLOW_UP	at least four ANC check-ups	ANC-1.2	Every pregnant woman should have at least four ANC check-ups.
+pregnancy	missed check-up	FOLLOW_UP	bring her as soon as possible	ANC-1.2	If a check-up is missed, bring the woman for her next check-up as soon as possible
+pregnancy	second or third trimester	FOLLOW_UP	PMSMA on the 9th	ANC-1.3	Mobilise every pregnant woman in the second or third trimester to attend at least one PMSMA check-up.
+pregnancy	second trimester onwards	HOME_CARE	one IFA tablet daily for 180 days	ANC-2.2	One Red IFA tablet daily for 180 days, starting from the second trimester of pregnancy.
+pregnancy	from 14 weeks	HOME_CARE	calcium twice a day	ANC-2.3	Twice a day (total 1 g calcium per day), starting from 14 weeks of pregnancy
+pregnancy	high-risk pregnancy	FOLLOW_UP	PMSMA and delivery at a capable facility	ANC-5.1	Make sure these women attend PMSMA (ANC-1.3) and plan delivery at a facility that can manage them.
+pregnancy	delivery coming	FOLLOW_UP	birth preparedness	ANC-5.2	Plan in advance: the place of delivery (institutional delivery), transport, money, a companion, and a blood donor.
+postnatal	heavy bleeding after delivery	REFER_NOW	hospital	ESC-3.1	a pad is soaked in less than 5 minutes, or more than 5 pads are changed in a day
+postnatal	high fever after delivery	REFER_NOW	hospital	ESC-3.2	High fever within one month of delivery
+postnatal	foul-smelling discharge with fever	REFER_NOW	hospital	ESC-3.2	foul-smelling discharge with fever
+postnatal	fits or abnormal behaviour	REFER_NOW	hospital	ESC-3.3	Fits, speaking or behaving abnormally, loss of consciousness, or severe headache with blurring of vision.
+postnatal	breathlessness after delivery	REFER_NOW	hospital	ESC-3.4	fast or difficult breathing or breathlessness at rest
+postnatal	severe pallor or abdominal pain	REFER_NOW	hospital	ESC-3.4	severe pallor (severe anaemia), or continuous severe abdominal pain
+postnatal	every home visit	FOLLOW_UP	ask about bleeding, fever, discharge, pain, fits	HBNC-3.1	At each visit ask about bleeding (how many pads changed in a day), fever, foul-smelling discharge, pain, breast problems, fits or abnormal talk.
+postnatal	after delivery	HOME_CARE	IFA 180 days and calcium 6 months	HBNC-3.1	Continue one Red IFA tablet daily for 180 days after delivery and calcium (two tablets a day) up to 6 months after delivery
+postnatal	after delivery	HOME_CARE	diet, rest, breastfeeding, family planning	HBNC-3.1	Counsel on nutritious diet, rest, breastfeeding, and family planning methods (refer to ANM for a method).
+newborn	not feeding	REFER_NOW	SNCU / hospital	ESC-4.1	Feeding less or stopped / unable to suck at the breast.
+newborn	weak or no cry	REFER_NOW	SNCU / hospital	ESC-4.1	Cry weak or stopped.
+newborn	limp or lethargic	REFER_NOW	SNCU / hospital	ESC-4.1	All limbs limp, or the baby is lethargic or unconscious.
+newborn	fits in a newborn	REFER_NOW	SNCU / hospital	ESC-4.1	Convulsions (fits).
+newborn	breathing 60 a minute or more	REFER_NOW	SNCU / hospital	ESC-4.2	Breathing 60 per minute or more (count for one full minute).
+newborn	chest indrawing or blue lips	REFER_NOW	SNCU / hospital	ESC-4.2	Chest indrawing, difficulty in breathing, or blue tongue and lips.
+newborn	newborn fever	REFER_NOW	SNCU / hospital	ESC-4.3	Baby has fever: feels hot, or temperature more than 99 °F (37.2 °C)
+newborn	newborn cold	REFER_NOW	SNCU / hospital	ESC-4.3	Baby is cold to touch, or temperature below 95.9 °F (35.5 °C).
+newborn	umbilicus infected or bleeding	REFER_NOW	SNCU / hospital	ESC-4.4	Pus or redness of the umbilicus, or bleeding from the cord.
+newborn	skin pustules	REFER_NOW	SNCU / hospital	ESC-4.4	10 or more skin pustules, or a big boil.
+newborn	dangerous jaundice	REFER_NOW	SNCU / hospital	ESC-4.4	Jaundice on the first day, yellow palms and soles, or jaundice that persists after 14 days.
+newborn	swollen belly or frequent vomiting	REFER_NOW	SNCU / hospital	ESC-4.4	Distended abdomen, or the baby vomits often.
+newborn	blood in newborn stool	REFER_NOW	SNCU / hospital	ESC-4.4	Blood in the stool.
+newborn	weight below 1.8 kg	REFER_NOW	SNCU	ESC-4.4	Weight less than 1.8 kg (refer to SNCU).
+newborn	while waiting for transport	FIRST_AID	keep warm and keep breastfeeding	ESC-1.3	keep the baby warm by skin-to-skin contact with the mother, covered with a cloth, and continue breastfeeding if the baby can suck
+newborn	low birth weight	DEFINED_AS	birth weight less than 2.5 kg	HBNC-1.2	Low birth weight (LBW) = birth weight less than 2.5 kg.
+newborn	low birth weight	FOLLOW_UP	warmth, frequent feeds, three extra visits	HBNC-1.2	extra warmth (skin-to-skin), more frequent breastfeeding, and three extra home visits
+newborn	every home visit	FOLLOW_UP	check the baby for danger signs	HBNC-1.3	Feeding (is the baby sucking well?), cry, activity (is the baby limp?), breathing rate (count for one full minute) and chest indrawing
+newborn	every newborn	HOME_CARE	breastfeed within 1 hour	HBNC-2.1	Start breastfeeding within 1 hour of birth.
+newborn	every newborn	HOME_CARE	only breast milk for 6 months	HBNC-2.1	Exclusive breastfeeding for 6 months: only breast milk
+newborn	every newborn	HOME_CARE	keep warm	HBNC-2.2	Keep the baby warm: skin-to-skin contact with the mother (Kangaroo Mother Care), cover the head, hands and feet
+newborn	temperature below 97 F after warming	REFER	health facility	HBNC-2.2	check again after about 1 hour; if it is still below 97 °F, refer.
+newborn	first two days	HOME_CARE	no bath for 48 hours	HBNC-2.2	Do not bathe the baby for the first 48 hours.
+newborn	umbilical cord	HOME_CARE	apply nothing, keep dry	HBNC-2.3	Do not apply anything on the cord
+newborn	after HBNC ends	FOLLOW_UP	five HBYC visits	HBNC-4.1	five HBYC home visits in the 3rd, 6th, 9th, 12th and 15th month
+child_illness	cannot drink or breastfeed	REFER_NOW	hospital	ESC-5.1	Not able to drink or breastfeed.
+child_illness	vomits everything	REFER_NOW	hospital	ESC-5.1	Vomits everything.
+child_illness	fits in a child	REFER_NOW	hospital	ESC-5.1	Convulsions (fits) now or during this illness.
+child_illness	lethargic or unconscious	REFER_NOW	hospital	ESC-5.1	Lethargic or unconscious.
+child_illness	fast breathing, chest indrawing or stridor	REFER_NOW	hospital	ESC-5.2	chest indrawing, or stridor (harsh noise on breathing in) in a calm child
+child_illness	cough with fast breathing	REFER	health facility	CHD-3.1	A child with cough or difficult breathing and fast breathing, or with chest indrawing or stridor (a harsh noise when breathing in) when calm, must be referred
+child_illness	severe dehydration	REFER_NOW	hospital	ESC-5.3	Severe dehydration — two of: lethargic or unconscious; sunken eyes; not able to drink or drinking poorly; skin pinch goes back very slowly
+child_illness	blood in the stools	REFER_NOW	hospital	ESC-5.3	Blood in the stools.
+child_illness	diarrhoea for 14 days	REFER_NOW	hospital	ESC-5.3	Diarrhoea for 14 days or more.
+child_illness	diarrhoea with severe malnutrition	REFER_NOW	NRC	ESC-5.3	Diarrhoea in a child with severe malnutrition (refer to NRC even without dehydration).
+child_illness	fever with stiff neck or a general danger sign	REFER_NOW	hospital	ESC-5.4	Fever with any general danger sign (ESC-5.1) or a stiff neck.
+child_illness	fever for more than 7 days	REFER_NOW	hospital	ESC-5.4	Fever every day for more than 7 days.
+child_illness	severe palmar pallor	REFER_NOW	hospital	ESC-5.7	Severe palmar pallor (palms very pale/white) in a child
+child_illness	severe palmar pallor	SIGN_OF	severe anaemia	ESC-5.7	possible severe anaemia
+child_illness	diarrhoea	HOME_CARE	ORS, 1 packet in 1 litre	CHD-1.1	Mix 1 packet of ORS in 1 litre of clean drinking water
+child_illness	child vomits the ORS	HOME_CARE	wait 10 minutes, then go slower	CHD-1.2	If the child vomits, wait 10 minutes, then continue more slowly.
+child_illness	diarrhoea	HOME_CARE	zinc for 14 days	CHD-1.3	Give zinc for 14 days, even if the diarrhoea stops earlier.
+child_illness	young infant with diarrhoea	REFER	ANM / MO	CHD-1.3	a young infant with diarrhoea should be seen by the ANM/MO
+child_illness	diarrhoea	HOME_CARE	continue feeding and breastfeeding	CHD-1.4	Continue feeding, including breastfeeding, during diarrhoea
+child_illness	some dehydration	REFER	ANM / health facility	CHD-1.5	the child needs ORS treatment under the supervision of the ANM/health facility (IMNCI Plan B)
+child_illness	child getting sicker	FOLLOW_UP	return to the facility immediately	CHD-1.6	Tell the mother to come back or go to the health facility immediately if the child becomes sicker
+child_illness	fever	DEFINED_AS	feels hot, or 37.5 C (99.5 F) or above	CHD-2.1	temperature 37.5 °C (99.5 °F) or above
+child_illness	fever without a danger sign	HOME_CARE	fluids, breastfeeding, come back if sicker	CHD-2.3	At home: keep giving fluids and breastfeeding, and come back if the child becomes sicker.
+child_illness	cough	FOLLOW_UP	count breaths for one full minute	CHD-3.1	Count the child's breaths for one full minute when the child is calm.
+immunisation	serious reaction after a vaccine	REFER_NOW	hospital, and report to ANM	ESC-5.6	Convulsions, breathing difficulty or swelling of the face, the child becoming limp or unresponsive, or persistent screaming after a vaccine.
+immunisation	reaction after a vaccine	FOLLOW_UP	report to the ANM at once	IMM-3.2	Report immediately to the ANM (by phone or in person) any high fever, allergic reaction, or convulsions after immunisation
+immunisation	child came late	FOLLOW_UP	give the next due dose, do not restart	IMM-1.1	if a child comes late, do not restart the series — give the next due dose
+immunisation	mild illness	FOLLOW_UP	can still be vaccinated	IMM-1.1	A child can be vaccinated even if she/he has diarrhoea, mild fever or malnutrition.
+immunisation	after any vaccine	FOLLOW_UP	wait 30 minutes	IMM-1.1	the child (or woman) should wait 30 minutes at the session site
+immunisation	before each session	FOLLOW_UP	prepare the due list	IMM-1.2	the ASHA/ANM prepares a due list of children and pregnant women from the register
+immunisation	measles-rubella	SCHEDULED	MR-1 at 9 to 12 months	IMM-2.3	MR-1 (measles-rubella) at 9 completed months to 12 months
+immunisation	vitamin A	SCHEDULED	first dose at 9 months	IMM-2.3	Vitamin A 1st dose (1 lakh IU, 1 ml) at 9 completed months with MR-1.
+immunisation	boosters	SCHEDULED	6 months or more after OPV-3 / Penta-3	IMM-2.4	Give the OPV/DPT booster at least 6 months after OPV-3/Penta-3.
+immunisation	DPT booster 2	SCHEDULED	5 to 6 years	IMM-2.5	DPT booster-2 (DPT-B2) at 5–6 years.
+immunisation	common mild reaction	HOME_CARE	settles on its own, cold cloth	IMM-3.1	They settle on their own; a cold cloth on the injection site helps.
+immunisation	fever after a vaccine, baby under 2 months	REFER_NOW	treat as a newborn danger sign	IMM-3.1	in a baby under 2 months (e.g. after the 6-week vaccines), any fever is a danger sign
+immunisation	Td in pregnancy	SCHEDULED	Td-2 four weeks after Td-1	ANC-2.5	Td-1 early in pregnancy, Td-2 4 weeks after Td-1
+nutrition	SAM with complications	REFER_NOW	NRC	ESC-5.5	Refer immediately to the NRC if a child has oedema of both feet
+nutrition	SAM with any complication	REFER_NOW	NRC	NUT-2.1	must be referred immediately to the Nutrition Rehabilitation Centre (NRC)
+nutrition	infant under 6 months wasted or too weak to suckle	REFER_NOW	hospital	NUT-2.4	too weak or feeble to suckle must be referred immediately
+nutrition	oedema of both feet	SIGN_OF	severe acute malnutrition	NUT-1.1	if a dent (pit) remains in both feet, the child has bilateral pitting oedema
+nutrition	children 6 to 59 months	FOLLOW_UP	MUAC every month	NUT-1.1	MUAC is re-measured every month by the ASHA/AWW
+nutrition	weight-for-height below -3 SD	SIGN_OF	severe acute malnutrition	NUT-1.2	SAM is also diagnosed by the ANM/MO when weight-for-height is below −3 SD.
+nutrition	SAM without complications	REFER	ANM / CHO / Medical Officer	NUT-2.2	must be taken to the ANM/CHO/Medical Officer for a medical check and appetite test
+nutrition	fails the appetite test	REFER	NRC	NUT-2.2	Children who fail the appetite test are referred to the NRC
+nutrition	MAM	FOLLOW_UP	feeding advice, Anganwadi food, monthly MUAC	NUT-2.3	make sure the child gets supplementary nutrition from the Anganwadi centre, check for illness and immunisation, and re-measure MUAC every month
+nutrition	prevention	HOME_CARE	complementary food from 6 months	NUT-2.5	start complementary food at 6 months while continuing breastfeeding
+chronic	chest pain or pressure	REFER_NOW	CHC / hospital, call 108	ESC-6.1	Any pain, pressure or tightness in the centre of the chest
+chronic	chest pain or pressure	SIGN_OF	heart attack	ESC-6.1	Do not wait to see whether the pain passes. People with diabetes may have a heart attack with little or no pain.
+chronic	one-sided weakness or lost speech	REFER_NOW	hospital	ESC-6.2	Sudden weakness, paralysis or numbness of the face, arm or leg on one side, loss of speech or difficulty speaking
+chronic	one-sided weakness or lost speech	SIGN_OF	stroke	ESC-6.2	BE FAST = Balance, Eyes, Face, Arm, Speech, Time.
+chronic	low sugar, awake	FIRST_AID	sugar, misri or a toffee, then MO the same day	ESC-6.3	give sugar, misri or a toffee at once (first aid, ESC-1.3), then send the person to the Medical Officer the same day
+chronic	low sugar, not improving	REFER_NOW	call 108	ESC-6.3	If the person is unconscious, having fits, or does not improve after the sugar, refer immediately (call 108).
+chronic	sweating, tremors, confusion	SIGN_OF	low blood sugar	NCD-2.3	Signs: tremors, sweating, nervousness, irritability, confusion, fast heartbeat, dizziness, hunger, blurred vision, headache, weakness
+chronic	BP 180/110 or more	REFER_SAME_DAY	Medical Officer	ESC-6.4	BP 180/110 or more (systolic 180 or more, or diastolic 110 or more), even without any complaint, is an escalation: refer the person to the Medical Officer the same day
+chronic	very high BP with symptoms	REFER_NOW	call 108	ESC-6.4	If it comes with severe headache, chest pain, breathlessness, confusion or weakness of one side, call 108 and refer immediately
+chronic	screening BP 140/90 or more	REFER	Medical Officer	NCD-1.2	A person whose screening BP is 140/90 or more is referred to the Medical Officer (PHC / Ayushman Arogya Mandir) to confirm the diagnosis and start treatment.
+chronic	random sugar 140 or more	REFER	Medical Officer	NCD-1.3	A random blood sugar by glucostrip of 140 mg/dl or more is a suspected diabetes case
+chronic	age 30 and above	FOLLOW_UP	screen once a year	NCD-1.1	All women and men aged 30 years and above are screened for hypertension and diabetes once a year
+chronic	known BP or diabetes patient	FOLLOW_UP	visit every month	NCD-2.1	The ASHA visits every known hypertension/diabetes patient every month
+chronic	not controlled	REFER	Medical Officer	NCD-2.1	If BP is still 140/90 or more, or sugar stays high, the condition is not controlled → refer to the Medical Officer for review.
+chronic	known patient	FOLLOW_UP	doctor review once a year	NCD-2.1	Each patient should be reviewed by a doctor/specialist at least once a year.
+chronic	on medicines	HOME_CARE	do not stop medicines	NCD-2.2	Patients must not stop their medicines on their own, even when they feel well or the reading is normal.
+chronic	salt	HOME_CARE	at most 5 g a day	NCD-3.1	a maximum of 1 teaspoon (5 g) of salt for the whole day
+chronic	activity	HOME_CARE	30 minutes, 5 days a week	NCD-3.1	at least 30 minutes of regular activity for at least 5 days a week

@@ -91,7 +91,9 @@ data class VisitTaskEntity(
     val clinicalNotes: String,
     val recordedBp: String,
     val recordedTempC: String,
-    val completedAtEpochMillis: Long?
+    val completedAtEpochMillis: Long?,
+    /** Local calendar day the visit is due, once one has been chosen; null for the label-only visits. */
+    val dueEpochDay: Long? = null
 )
 
 @Entity(tableName = "appointments", indices = [Index("householdId")])

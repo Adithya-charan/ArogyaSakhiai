@@ -557,13 +557,8 @@ private fun EditWorkerProfileSheet(
                     .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                WorkerRole.entries.forEach { r ->
-                    HcFilterChip(
-                        label = r.name,
-                        selected = role == r,
-                        onClick = { role = r }
-                    )
-                }
+                // The role belongs to the signed-in account and cannot be changed from the profile; use sign-out and provisioning.
+                HcFilterChip(label = role.name, selected = true, onClick = {})
             }
 
             OutlinedTextField(

@@ -16,7 +16,9 @@ data class OllamaConfig(
     val healthCheckTimeoutMs: Int = 2_500,
     val disableThinking: Boolean = true,
     val temperature: Double = 0.2,
-    val maxTokens: Int = 320
+    val maxTokens: Int = 192,
+    val numCtx: Int = 1024,
+    val keepAlive: String = "10m"
 ) {
     fun normalizedBaseUrl(): String = baseUrl.trim().trimEnd('/')
 

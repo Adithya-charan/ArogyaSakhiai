@@ -1,0 +1,105 @@
+{"q": "When is the third ANC check-up?", "cat": "ten", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3", "VIS-1.2", "VIS-4.1"], "lang": "en", "split": "tune"}
+{"q": "Third antenatal check-up at how many weeks?", "cat": "ten", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3", "VIS-1.2", "VIS-4.1"], "lang": "en", "split": "tune"}
+{"q": "At which week should a woman come for her 3rd ANC?", "cat": "ten", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3", "VIS-1.2", "VIS-4.1"], "lang": "en", "split": "tune"}
+{"q": "3rd ANC check-up kitne hafte mein?", "cat": "ten", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3", "VIS-1.2", "VIS-4.1"], "lang": "en", "split": "tune"}
+{"q": "ANC number 3 kis hafte me hota hai", "cat": "ten", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3", "VIS-1.2", "VIS-4.1"], "lang": "en", "split": "tune"}
+{"q": "what weeks is the third antenatal visit between", "cat": "ten", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3", "VIS-1.2", "VIS-4.1"], "lang": "en", "split": "tune"}
+{"q": "Moodo ANC check-up eppudu?", "cat": "ten", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3"], "lang": "te", "split": "heldout"}
+{"q": "moodava ANC checkup ela appudu cheyali", "cat": "ten", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3"], "lang": "te", "split": "heldout"}
+{"q": "మూడో ANC చెకప్ ఎప్పుడు", "cat": "ten", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3"], "lang": "te", "split": "heldout"}
+{"q": "మూడవ ANC చెకప్ ఏ వారాల్లో", "cat": "ten", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3"], "lang": "te", "split": "heldout"}
+{"q": "When is the next ANC visit?", "cat": "ten", "kind": "personal", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["VIS-4.1", "HBNC-1.1", "VIS-1.2"], "lang": "en", "split": "tune"}
+{"q": "next ANC visit kab hota hai", "cat": "ten", "kind": "personal", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["VIS-4.1", "HBNC-1.1", "VIS-1.2"], "lang": "en", "split": "tune"}
+{"q": "meri beneficiary ka agla ANC kab hona chahiye", "cat": "ten", "kind": "personal", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["VIS-4.1", "HBNC-1.1", "VIS-1.2"], "lang": "en", "split": "tune"}
+{"q": "when is her next antenatal check-up", "cat": "ten", "kind": "personal", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["VIS-4.1", "HBNC-1.1", "VIS-1.2"], "lang": "en", "split": "tune"}
+{"q": "ANC ka agla check-up kab karwana hai", "cat": "ten", "kind": "personal", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["VIS-4.1", "HBNC-1.1", "VIS-1.2"], "lang": "en", "split": "tune"}
+{"q": "When is the second dose of pentavalent?", "cat": "ten", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": ["IMM-2.4", "VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "Pentavalent 2 kab lagta hai?", "cat": "ten", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": ["IMM-2.4", "VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "Penta-2 at what age", "cat": "ten", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": ["IMM-2.4", "VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "penta ki doosri dose kitne hafte pe", "cat": "ten", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": ["IMM-2.4", "VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "pentavalent second dose age in weeks", "cat": "ten", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": ["IMM-2.4", "VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "పెంటా రెండవ డోస్ ఎప్పుడు", "cat": "ten", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": ["IMM-2.4", "VIS-3.1"], "lang": "te", "split": "heldout"}
+{"q": "Pentavalent rendava dose eppudu", "cat": "ten", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": ["IMM-2.4", "VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "When is the first vitamin A dose?", "cat": "ten", "kind": "answer", "primary": ["IMM-2.3"], "also_ok": [], "must_not": ["VIS-3.1", "IMM-2.4"], "lang": "en", "split": "tune"}
+{"q": "vitamin A ki pehli dose kab milti hai", "cat": "ten", "kind": "answer", "primary": ["IMM-2.3"], "also_ok": [], "must_not": ["VIS-3.1", "IMM-2.4"], "lang": "en", "split": "tune"}
+{"q": "at what age is vitamin A 1st dose given", "cat": "ten", "kind": "answer", "primary": ["IMM-2.3"], "also_ok": [], "must_not": ["VIS-3.1", "IMM-2.4"], "lang": "en", "split": "tune"}
+{"q": "విటమిన్ A మొదటి డోస్ ఎప్పుడు", "cat": "ten", "kind": "answer", "primary": ["IMM-2.3"], "also_ok": [], "must_not": ["VIS-3.1", "IMM-2.4"], "lang": "te", "split": "tune"}
+{"q": "When is the second dose of vitamin A given?", "cat": "ten", "kind": "answer", "primary": ["IMM-2.4"], "also_ok": [], "must_not": ["VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "vitamin A doosri dose kab", "cat": "ten", "kind": "answer", "primary": ["IMM-2.4"], "also_ok": [], "must_not": ["VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "vitamin A 2nd dose at which month", "cat": "ten", "kind": "answer", "primary": ["IMM-2.4"], "also_ok": [], "must_not": ["VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "When is Td given to school children?", "cat": "ten", "kind": "answer", "primary": ["IMM-2.5"], "also_ok": [], "must_not": ["VIS-1.3", "IMM-4.1"], "lang": "en", "split": "tune"}
+{"q": "Td school ke bachchon ko kis umar me lagta hai", "cat": "ten", "kind": "answer", "primary": ["IMM-2.5"], "also_ok": [], "must_not": ["VIS-1.3", "IMM-4.1"], "lang": "en", "split": "tune"}
+{"q": "at what ages is Td given to children", "cat": "ten", "kind": "answer", "primary": ["IMM-2.5"], "also_ok": [], "must_not": ["VIS-1.3", "IMM-4.1"], "lang": "en", "split": "tune"}
+{"q": "Td vaccine 10 year 16 year kab", "cat": "ten", "kind": "answer", "primary": ["IMM-2.5"], "also_ok": [], "must_not": ["VIS-1.3", "IMM-4.1"], "lang": "en", "split": "tune"}
+{"q": "Td teeka biddalaku eppudu veyali", "cat": "ten", "kind": "answer", "primary": ["IMM-2.5"], "also_ok": [], "must_not": ["VIS-1.3", "IMM-4.1"], "lang": "en", "split": "tune"}
+{"q": "What does due today mean?", "cat": "ten", "kind": "answer", "primary": ["VIS-1.2"], "also_ok": [], "must_not": ["VIS-1.1"], "lang": "en", "split": "heldout"}
+{"q": "due_today ka matlab kya hai", "cat": "ten", "kind": "answer", "primary": ["VIS-1.2"], "also_ok": [], "must_not": ["VIS-1.1"], "lang": "en", "split": "heldout"}
+{"q": "meaning of overdue in the visit list", "cat": "ten", "kind": "answer", "primary": ["VIS-1.2"], "also_ok": [], "must_not": ["VIS-1.1"], "lang": "en", "split": "heldout"}
+{"q": "overdue aur due_today me kya fark hai", "cat": "ten", "kind": "answer", "primary": ["VIS-1.2"], "also_ok": [], "must_not": ["VIS-1.1"], "lang": "en", "split": "heldout"}
+{"q": "due_this_week means what", "cat": "ten", "kind": "answer", "primary": ["VIS-1.2"], "also_ok": [], "must_not": ["VIS-1.1"], "lang": "en", "split": "heldout"}
+{"q": "first ANC check-up kab karna hai", "cat": "ordinal", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3"], "lang": "en", "split": "tune"}
+{"q": "1st ANC at how many weeks", "cat": "ordinal", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3"], "lang": "en", "split": "tune"}
+{"q": "pehla ANC kitne hafte me", "cat": "ordinal", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3"], "lang": "en", "split": "tune"}
+{"q": "second ANC check-up weeks", "cat": "ordinal", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3"], "lang": "en", "split": "tune"}
+{"q": "2nd antenatal visit kab", "cat": "ordinal", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3"], "lang": "en", "split": "tune"}
+{"q": "fourth ANC check-up when", "cat": "ordinal", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3"], "lang": "en", "split": "tune"}
+{"q": "4th ANC kitne hafte pe", "cat": "ordinal", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3"], "lang": "en", "split": "tune"}
+{"q": "chautha ANC kab hota hai", "cat": "ordinal", "kind": "answer", "primary": ["ANC-1.2"], "also_ok": [], "must_not": ["ANC-1.3"], "lang": "en", "split": "tune"}
+{"q": "who attends PMSMA in the third trimester", "cat": "ordinal", "kind": "answer", "primary": ["ANC-1.3"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "second or third trimester women PMSMA day", "cat": "ordinal", "kind": "answer", "primary": ["ANC-1.3"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "PMSMA kis trimester ki mahilao ke liye hai", "cat": "ordinal", "kind": "answer", "primary": ["ANC-1.3"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "PMSMA din kab hota hai har mahine", "cat": "ordinal", "kind": "answer", "primary": ["ANC-1.3"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "Hb cut-off in the third trimester anaemia", "cat": "ordinal", "kind": "answer", "primary": ["ANC-3.1"], "also_ok": [], "must_not": ["ANC-1.2"], "lang": "en", "split": "tune"}
+{"q": "haemoglobin value for mild anaemia in 2nd trimester", "cat": "ordinal", "kind": "answer", "primary": ["ANC-3.1"], "also_ok": [], "must_not": ["ANC-1.2"], "lang": "en", "split": "tune"}
+{"q": "third dose of OPV at what age", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "OPV-3 kab lagta hai", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "OPV 3rd dose weeks", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "Penta-3 kitne hafte pe", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "third dose of rotavirus vaccine age", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "RVV-3 when", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "PCV-2 at what age", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "second dose of PCV", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "fIPV-2 kab", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.2"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "fIPV-3 kab lagta hai", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.3"], "also_ok": [], "must_not": [], "lang": "en", "split": "tune"}
+{"q": "MR-1 kab lagta hai", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.3"], "also_ok": [], "must_not": [], "lang": "en", "split": "tune"}
+{"q": "first dose of measles rubella at what age", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.3"], "also_ok": [], "must_not": [], "lang": "en", "split": "tune"}
+{"q": "PCV booster kab", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.3"], "also_ok": [], "must_not": [], "lang": "en", "split": "tune"}
+{"q": "MR-2 kab lagta hai", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.4"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "second dose of measles rubella age", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.4"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "DPT booster 1 kab", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.4"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "OPV booster at what age", "cat": "ordinal", "kind": "answer", "primary": ["IMM-2.4"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "Td-2 pregnancy me kab lagta hai", "cat": "ordinal", "kind": "answer", "primary": ["IMM-4.1"], "also_ok": [], "must_not": ["IMM-2.5"], "lang": "en", "split": "tune"}
+{"q": "second Td dose in pregnancy when", "cat": "ordinal", "kind": "answer", "primary": ["IMM-4.1"], "also_ok": [], "must_not": ["IMM-2.5"], "lang": "en", "split": "tune"}
+{"q": "Td-1 kab dena hai pregnant ko", "cat": "ordinal", "kind": "answer", "primary": ["IMM-4.1"], "also_ok": [], "must_not": ["IMM-2.5"], "lang": "en", "split": "tune"}
+{"q": "Td booster pregnancy when", "cat": "ordinal", "kind": "answer", "primary": ["IMM-4.1"], "also_ok": [], "must_not": ["IMM-2.5"], "lang": "en", "split": "tune"}
+{"q": "minimum gap between Penta doses", "cat": "gap", "kind": "answer", "primary": ["IMM-2.6"], "also_ok": ["IMM-1.1"], "must_not": ["VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "fIPV doses ke beech minimum gap", "cat": "gap", "kind": "answer", "primary": ["IMM-2.6"], "also_ok": ["IMM-1.1"], "must_not": ["VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "PCV ke doses ke beech kitna gap chahiye", "cat": "gap", "kind": "answer", "primary": ["IMM-2.6"], "also_ok": ["IMM-1.1"], "must_not": ["VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "gap between OPV-3 and booster", "cat": "gap", "kind": "answer", "primary": ["IMM-2.6"], "also_ok": ["IMM-1.1"], "must_not": ["VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "MR-1 se MR-2 ke beech minimum gap kitna", "cat": "gap", "kind": "answer", "primary": ["IMM-2.6"], "also_ok": ["IMM-1.1"], "must_not": ["VIS-3.1"], "lang": "en", "split": "heldout"}
+{"q": "BCG kab lagta hai", "cat": "other", "kind": "answer", "primary": ["IMM-2.1"], "also_ok": [], "must_not": ["IMM-2.2"], "lang": "en", "split": "tune"}
+{"q": "at what age is BCG given", "cat": "other", "kind": "answer", "primary": ["IMM-2.1"], "also_ok": [], "must_not": ["IMM-2.2"], "lang": "en", "split": "tune"}
+{"q": "hepatitis B birth dose within how many hours", "cat": "other", "kind": "answer", "primary": ["IMM-2.1"], "also_ok": [], "must_not": ["IMM-2.2"], "lang": "en", "split": "tune"}
+{"q": "OPV-0 when is it given", "cat": "other", "kind": "answer", "primary": ["IMM-2.1"], "also_ok": [], "must_not": ["IMM-2.2"], "lang": "en", "split": "tune"}
+{"q": "BCG teeka eppudu veyali", "cat": "other", "kind": "answer", "primary": ["IMM-2.1"], "also_ok": [], "must_not": ["IMM-2.2"], "lang": "en", "split": "tune"}
+{"q": "HBNC visit days for institutional delivery", "cat": "other", "kind": "answer", "primary": ["HBNC-1.1"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "home delivery me HBNC visit kab kab hoti hai", "cat": "other", "kind": "answer", "primary": ["HBNC-1.1"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "how many HBNC home visits after hospital birth", "cat": "other", "kind": "answer", "primary": ["HBNC-1.1"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "HBYC visits kab hoti hai", "cat": "other", "kind": "answer", "primary": ["HBNC-4.1"], "also_ok": [], "must_not": [], "lang": "en", "split": "tune"}
+{"q": "how many HBYC visits are made", "cat": "other", "kind": "answer", "primary": ["HBNC-4.1"], "also_ok": [], "must_not": [], "lang": "en", "split": "tune"}
+{"q": "ANC-2 kitne din LMP ke baad khulta hai", "cat": "other", "kind": "answer", "primary": ["VIS-2.1"], "also_ok": ["ANC-1.2"], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "when does the ANC-3 window open in the visit list", "cat": "other", "kind": "answer", "primary": ["VIS-2.1"], "also_ok": ["ANC-1.2"], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "ANC-4 window closes how many days since LMP", "cat": "other", "kind": "answer", "primary": ["VIS-2.1"], "also_ok": ["ANC-1.2"], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "Penta-2 due from which age in days on the visit list", "cat": "other", "kind": "answer", "primary": ["VIS-3.1"], "also_ok": ["IMM-2.2"], "must_not": [], "lang": "en", "split": "tune"}
+{"q": "OPV-3 not after age in days visit list", "cat": "other", "kind": "answer", "primary": ["VIS-3.1"], "also_ok": ["IMM-2.2"], "must_not": [], "lang": "en", "split": "tune"}
+{"q": "A baby came late for Penta-2. Do I restart the series from Penta-1?", "cat": "situation", "kind": "answer", "primary": ["IMM-1.1"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "Penta-3 miss ho gaya to kya karen", "cat": "situation", "kind": "answer", "primary": ["IMM-1.1"], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "Which pregnant women should be mobilised for PMSMA check-up?", "cat": "situation", "kind": "answer", "primary": ["ANC-1.3"], "also_ok": [], "must_not": [], "lang": "en", "split": "tune"}
+{"q": "When is the typhoid vaccine given?", "cat": "unsupported", "kind": "unsupported", "primary": [], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "second dose of covid vaccine for adults", "cat": "unsupported", "kind": "unsupported", "primary": [], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "fifth ANC check-up at how many weeks", "cat": "unsupported", "kind": "unsupported", "primary": [], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "ANC check-up in a private hospital cost", "cat": "unsupported", "kind": "unsupported", "primary": [], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "rabies vaccine schedule", "cat": "unsupported", "kind": "unsupported", "primary": [], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "when is the dengue vaccine given", "cat": "unsupported", "kind": "unsupported", "primary": [], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "sixth dose of penta", "cat": "unsupported", "kind": "unsupported", "primary": [], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}
+{"q": "Td kab lagta hai bujurgon ko", "cat": "unsupported", "kind": "unsupported", "primary": [], "also_ok": [], "must_not": [], "lang": "en", "split": "heldout"}

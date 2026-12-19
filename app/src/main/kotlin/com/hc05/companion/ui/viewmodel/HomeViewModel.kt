@@ -15,6 +15,7 @@ import com.hc05.companion.core.model.PendingSms
 import com.hc05.companion.core.model.SmsDispatchStatus
 import com.hc05.companion.core.model.VisitPriority
 import com.hc05.companion.core.model.VisitStatus
+import com.hc05.companion.ui.sakhi.isUpcoming
 import com.hc05.companion.core.model.VisitTask
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.SharingStarted
@@ -84,7 +85,7 @@ class HomeViewModel(
         connectivityObserver.state,
         repository.observePendingSms()
     ) { inputs, connectivity, smsQueue ->
-        val visits = inputs.visits
+        val visits = inputs.visits.filterNot { it.status == VisitStatus.RESCHEDULED && it.isUpcoming() }
         val total = visits.size
         val completed = visits.count { it.status == VisitStatus.COMPLETED || it.status == VisitStatus.REFERRED }
         val remaining = visits.count { it.status == VisitStatus.PENDING || it.status == VisitStatus.RESCHEDULED }
@@ -161,7 +162,7 @@ class HomeViewModel(
                 destinationFacility = facility,
                 transportType = transportType,
                 notes = "Logged via HC-05 Emergency Shortcut",
-                recipientNumber = recipientNumber.ifBlank { "108" }
+                recipientNumber = recipientNumber.trim()
             )
         }
     }

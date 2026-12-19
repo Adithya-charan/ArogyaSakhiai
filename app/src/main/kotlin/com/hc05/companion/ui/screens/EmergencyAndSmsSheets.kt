@@ -85,9 +85,11 @@ fun EmergencyReferralSheet(
     val reducedMotion = LocalHcReducedMotion.current
     var patientName by remember { mutableStateOf("") }
     var reason by remember { mutableStateOf("") }
-    var recipientNumber by remember { mutableStateOf("108") }
+    var recipientNumber by remember { mutableStateOf("") }
     var showValidationError by remember { mutableStateOf(false) }
     val facility = hcString(LocR.string.referral_facility_default)
+    val noDialer = hcString(LocR.string.sk_em_no_dialer)
+    val noSmsApp = hcString(LocR.string.sk_em_no_sms_app)
 
     val call108Interaction = remember { MutableInteractionSource() }
     val call102Interaction = remember { MutableInteractionSource() }
@@ -122,7 +124,7 @@ fun EmergencyReferralSheet(
             Button(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:108")))
+                    context.openOrSay(Intent(Intent.ACTION_DIAL, Uri.parse("tel:108")), noDialer)
                 },
                 interactionSource = call108Interaction,
                 modifier = Modifier
@@ -140,7 +142,7 @@ fun EmergencyReferralSheet(
             OutlinedButton(
                 onClick = {
                     haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                    context.startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:102")))
+                    context.openOrSay(Intent(Intent.ACTION_DIAL, Uri.parse("tel:102")), noDialer)
                 },
                 interactionSource = call102Interaction,
                 modifier = Modifier
@@ -274,8 +276,7 @@ fun EmergencyReferralSheet(
                             ).apply {
                                 putExtra("sms_body", sms.messageBody)
                             }
-                            context.startActivity(smsIntent)
-                            onUpdateSmsStatus(sms.id, SmsDispatchStatus.DISPATCHED_TO_APP)
+                            if (context.openOrSay(smsIntent, noSmsApp)) onUpdateSmsStatus(sms.id, SmsDispatchStatus.DISPATCHED_TO_APP)
                         },
                         onMarkSent = { onUpdateSmsStatus(sms.id, SmsDispatchStatus.CONFIRMED_SENT) },
                         onDelete = { onDeleteSms(sms.id) }
@@ -297,6 +298,7 @@ fun SmsQueueSheet(
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
     val closeInteraction = remember { MutableInteractionSource() }
+    val noSmsApp = hcString(LocR.string.sk_em_no_sms_app)
 
     HcModalBottomSheet(onDismissRequest = onDismiss) {
         Column(
@@ -341,8 +343,7 @@ fun SmsQueueSheet(
                             ).apply {
                                 putExtra("sms_body", sms.messageBody)
                             }
-                            context.startActivity(smsIntent)
-                            onUpdateSmsStatus(sms.id, SmsDispatchStatus.DISPATCHED_TO_APP)
+                            if (context.openOrSay(smsIntent, noSmsApp)) onUpdateSmsStatus(sms.id, SmsDispatchStatus.DISPATCHED_TO_APP)
                         },
                         onMarkSent = { onUpdateSmsStatus(sms.id, SmsDispatchStatus.CONFIRMED_SENT) },
                         onDelete = { onDeleteSms(sms.id) }
@@ -399,7 +400,7 @@ private fun PendingSmsCard(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = "${sms.recipientNumber} · ${sms.recipientLabel}",
+                text = listOf(sms.recipientNumber, sms.recipientLabel).filter { it.isNotBlank() }.joinToString(" · "),
                 style = MaterialTheme.typography.labelLarge,
                 color = HcColors.TextPrimary,
                 modifier = Modifier.weight(1f)
@@ -465,4 +466,11 @@ private fun PendingSmsCard(
             }
         }
     }
+}
+
+/** Opens a dialler or SMS app. If the phone has none, says so and returns false instead of crashing. */
+private fun android.content.Context.openOrSay(intent: Intent, failure: String): Boolean {
+    val opened = runCatching { startActivity(intent) }.isSuccess
+    if (!opened) android.widget.Toast.makeText(this, failure, android.widget.Toast.LENGTH_LONG).show()
+    return opened
 }

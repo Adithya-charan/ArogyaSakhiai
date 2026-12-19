@@ -1,0 +1,45 @@
+{
+  "model_names": [
+    "none (no neural model): deterministic rule engine + BM25 + character n-gram TF-IDF + extractive answers"
+  ],
+  "model_size_mb": 0.0,
+  "protocol_corpus_mb": 0.065,
+  "peak_ram_mb": 37.9,
+  "median_latency_ms_cpu": 5.878,
+  "p95_latency_ms_cpu": 8.254,
+  "engine_load_ms": 160.9,
+  "offline": true,
+  "offline_evidence": "sockets were disabled for the whole run; no network call was made",
+  "device": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel | 14 cores / 20 threads | 15.7 GB RAM | Windows-10-10.0.26300-SP0 | Python 3.11.0 | CPU only",
+  "method": "Python reference engine, one process, warm engine, time.perf_counter per question over 200 questions; peak_ram_mb is the process peak working set (includes the Python runtime). This is a DESKTOP measurement; it is not a phone benchmark.",
+  "as_of": "2026-10-26",
+  "android_measurements": {
+    "date": "2026-12-16",
+    "method": "H5OfflineWorkflowTest, debug build, 40 dev questions through the app's production gateway, one run per phone; peak_rss_mb is the whole app process",
+    "phones": [
+      {
+        "device": "vivo I2407",
+        "android": "16",
+        "ram_gb": 7.2,
+        "offline": true,
+        "offline_method": "app networking disabled with `cmd connectivity`; Android reported no active network for the app",
+        "median_latency_ms_cpu": 87.6,
+        "p95_latency_ms_cpu": 337.4,
+        "first_question_incl_load_ms": 1533,
+        "visit_list_2234_members_ms": 719,
+        "peak_rss_mb": 277
+      },
+      {
+        "device": "motorola moto g(60)",
+        "android": "12",
+        "ram_gb": 5.5,
+        "offline": false,
+        "median_latency_ms_cpu": 114.1,
+        "p95_latency_ms_cpu": 388.5,
+        "first_question_incl_load_ms": 1188,
+        "visit_list_2234_members_ms": 620,
+        "peak_rss_mb": 347
+      }
+    ]
+  }
+}
