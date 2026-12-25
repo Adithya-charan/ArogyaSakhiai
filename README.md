@@ -194,7 +194,7 @@ Official `evaluate.py` on the public **dev** split:
 | Key-fact coverage | 0.794 |
 | Visit list F1 | 1.000 |
 
-The rules were developed against this split, so expect the hidden test score to be lower. Desktop timing of the Python engine (CPU only): median about 6 ms per question, peak memory about 40 MB. Details are in `submission/H5_footprint.json`.
+The rules were developed against this split, so expect the hidden test score to be lower. Desktop timing of the Python engine (CPU only): median under 10 ms per question, peak memory about 40 MB. Details are in `submission/H5_footprint.json`.
 
 ## 9. Run it yourself
 
